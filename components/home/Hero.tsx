@@ -68,7 +68,7 @@ export default function Hero() {
                 <div>
                   <p className="mono-label text-ink-60">To</p>
                   <p className="font-display text-2xl text-ink">Anywhere</p>
-                  <p className="text-xs text-ink-60">{siteConfig.stats.destinations} destinations</p>
+                  <p className="text-xs text-ink-60">{siteConfig.stats.destinations}+ countries</p>
                 </div>
               </div>
               <div className="mt-6 grid grid-cols-3 gap-4 border-t border-dashed border-ink/15 pt-5">

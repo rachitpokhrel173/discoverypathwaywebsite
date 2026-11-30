@@ -66,7 +66,7 @@ export default function Footer() {
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-paper/60">
               {siteConfig.tagline} An international education consultancy based in Banepa, guiding
-              Nepali students through admissions and visas for 16 study destinations.
+              Nepali students through admissions and visas in 16+ countries.
             </p>
             <div className="mt-6 flex gap-3">
               <a

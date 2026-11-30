@@ -11,6 +11,7 @@ import { siteConfig, cn } from "@/lib/utils";
 import Container from "@/components/ui/Container";
 import MobileNav from "@/components/layout/MobileNav";
 import SearchOverlay from "@/components/layout/SearchOverlay";
+import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -180,6 +181,7 @@ export default function Header() {
             >
               <Search size={18} />
             </button>
+            <LanguageSwitcher variant="header" />
             <a
               href={`tel:${siteConfig.phone}`}
               className="hidden h-11 items-center gap-2 rounded-full px-3 text-sm font-medium text-ink transition-colors hover:bg-ink/5 md:flex lg:hidden 2xl:flex"

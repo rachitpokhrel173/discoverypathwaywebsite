@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     url: `${siteConfig.url}/company-profile`,
     title: `Company Profile | ${siteConfig.name}`,
     description:
-      "16 destinations, one process. The full corporate profile of Discovery Pathway Pvt. Ltd., Banepa.",
+      "16+ countries, one process. The full corporate profile of Discovery Pathway Pvt. Ltd., Banepa.",
     images: [{ url: "/images/og-image.jpg", width: 1200, height: 630, alt: siteConfig.name }],
   },
 };

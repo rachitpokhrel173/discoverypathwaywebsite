@@ -296,7 +296,7 @@ export default function CompanyProfileView() {
         <Container>
           <Eyebrow>Where you could go</Eyebrow>
           <Heading>
-            16 destinations, <em className="text-brass">managed end to end.</em>
+            16+ countries, <em className="text-brass">managed end to end.</em>
           </Heading>
           <p className="mt-4 max-w-2xl text-ink/70">
             Every route below is one we handle ourselves — from institution selection through to visa filing.

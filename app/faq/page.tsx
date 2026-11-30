@@ -8,7 +8,7 @@ import { faqs } from "@/data/faqs";
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
   description:
-    "Searchable answers on admissions, visa disclosure, costs, scholarships, and life abroad — across all 16 destinations Discovery Pathway supports.",
+    "Searchable answers on admissions, visa disclosure, costs, scholarships, and life abroad — across the 16+ countries Discovery Pathway supports.",
   alternates: { canonical: "/faq" },
 };
 

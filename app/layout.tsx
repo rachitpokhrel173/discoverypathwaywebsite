@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import FloatingActions from "@/components/layout/FloatingActions";
 import StickyConsultCTA from "@/components/layout/StickyConsultCTA";
 import ScrollToTop from "@/components/layout/ScrollToTop";
+import GoogleTranslate from "@/components/layout/GoogleTranslate";
 import MotionProvider from "@/components/layout/MotionProvider";
 import { siteConfig } from "@/lib/utils";
 import "./globals.css";
@@ -267,6 +268,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <FloatingActions />
           <StickyConsultCTA />
           <ScrollToTop />
+        <GoogleTranslate />
           <Toaster position="top-center" richColors closeButton />
         </MotionProvider>
       </body>

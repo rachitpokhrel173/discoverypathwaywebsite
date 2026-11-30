@@ -15,7 +15,7 @@ export default function DestinationsPreview() {
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <SectionHeading
             eyebrow="Where you could go"
-            title="16 destinations. One process."
+            title="16+ countries. One process."
             description="Every stamp below is a real pathway we manage end-to-end — from admission to visa filing."
           />
           <Link href="/destinations" className="btn-secondary shrink-0">

@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { X, ChevronDown, Phone, MessageCircle } from "lucide-react";
 import { primaryNav } from "@/data/navigation";
 import { siteConfig, cn } from "@/lib/utils";
+import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
 
 export default function MobileNav({ onClose }: { onClose: () => void }) {
   const pathname = usePathname();
@@ -143,6 +144,7 @@ export default function MobileNav({ onClose }: { onClose: () => void }) {
         </nav>
 
         <div className="space-y-3 border-t border-ink/10 p-5">
+          <LanguageSwitcher variant="inline" className="pb-1" />
           <Link href="/contact" onClick={onClose} className="btn-primary w-full">
             Book Free Consultation
           </Link>

@@ -20,7 +20,7 @@ export default function DestinationsPage() {
         <Breadcrumbs items={[{ label: "Destinations" }]} />
         <div className="mt-6 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <SectionHeading
-            eyebrow="16 destinations, one process"
+            eyebrow="16+ countries, one process"
             title="Find where your degree takes you."
             description="Every destination below is a pathway we manage end-to-end — admissions, scholarships, and visa filing included."
           />

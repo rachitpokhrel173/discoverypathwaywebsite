@@ -35,7 +35,7 @@ export default function DepartureBoardStats() {
           <Stat target={siteConfig.stats.visasApproved} suffix="+" label="Visas Approved" />
           <Stat target={siteConfig.stats.successRate} suffix="%" label="Success Rate" decimals={1} />
           <Stat target={siteConfig.stats.universityPartners} suffix="+" label="University Partners" />
-          <Stat target={siteConfig.stats.destinations} suffix="" label="Destinations" />
+          <Stat target={siteConfig.stats.destinations} suffix="+" label="Countries" />
         </div>
       </Container>
     </section>

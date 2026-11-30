@@ -45,6 +45,7 @@ export const primaryNav: NavSection[] = [
     ],
   },
   { label: "Process", href: "/process" },
+  { label: "Classes", href: "/classes" },
   {
     label: "Resources",
     href: "/resources",
@@ -83,6 +84,7 @@ export const footerLinks = {
     { label: "Destinations", href: "/destinations" },
     { label: "Korea Universities", href: "/destinations/south-korea/universities" },
     { label: "Visa & Application Process", href: "/process" },
+    { label: "IELTS, PTE, Japanese & Korean Classes", href: "/classes" },
     { label: "Cost Calculator", href: "/tools/cost-calculator" },
     { label: "Course Finder", href: "/tools/course-finder" },
     { label: "Compare Countries", href: "/destinations/compare" },

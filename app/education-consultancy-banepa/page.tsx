@@ -69,8 +69,8 @@ const faqs = [
 ];
 
 const services = [
-  { icon: GraduationCap, title: "University & course selection", text: "Shortlists matched to your grades, budget and goals across 16 destinations." },
-  { icon: BookOpen, title: "IELTS, PTE & Japanese classes", text: "Taught in-house in Banepa. British Council IELTS registration on site." },
+  { icon: GraduationCap, title: "University & course selection", text: "Shortlists matched to your grades, budget and goals across 16+ countries." },
+  { icon: BookOpen, title: "IELTS, PTE, Japanese & Korean classes", text: "Taught in-house in Banepa, and free if you apply through us. British Council IELTS registration on site." },
   { icon: FileCheck, title: "Documents & visa filing", text: "Admission forms, financial documents, SOPs and visa applications prepared in one place." },
   { icon: ShieldCheck, title: "Honest disclosure", text: "Previous visa refusals are declared and addressed, never hidden." },
 ];

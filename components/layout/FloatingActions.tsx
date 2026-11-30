@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MessageCircle, Phone, CalendarCheck } from "lucide-react";
 import { siteConfig } from "@/lib/utils";
+import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
 
 // Tablets and desktops. On phones these actions live in the bottom bar (StickyConsultCTA).
 export default function FloatingActions() {
@@ -38,6 +39,7 @@ export default function FloatingActions() {
       >
         <Phone size={20} />
       </a>
+      <LanguageSwitcher variant="floating" />
     </div>
   );
 }
