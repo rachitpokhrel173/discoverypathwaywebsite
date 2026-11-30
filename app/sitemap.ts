@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/destinations/south-korea/universities",
     "/tools/cost-calculator",
     "/tools/course-finder",
+    "/japanese-practice",
     "/privacy-policy",
     "/terms",
   ].map((route) => ({

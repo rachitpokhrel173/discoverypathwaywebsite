@@ -65,8 +65,8 @@ export const classes: LanguageClass[] = [
       "Practice for your language school interview",
     ],
     instructorIds: ["urmila-rayamajhi"],
-    relatedHref: "/destinations/japan",
-    relatedLabel: "Study in Japan guide",
+    relatedHref: "/japanese-practice",
+    relatedLabel: "Try our free Japanese practice",
   },
   {
     id: "korean",

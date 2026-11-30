@@ -1,0 +1,342 @@
+/**
+ * Core JLPT N5 vocabulary for flashcard practice.
+ * Ported from the Learn Japanese app (content/vocabulary/core.ts).
+ */
+export type VocabCategory = "greetings" | "basics" | "school" | "family" | "food" | "shopping" | "transport" | "directions" | "time";
+
+export interface VocabItem {
+  id: string;
+  /** How the word is usually written (may contain kanji). */
+  word: string;
+  /** Kana reading. */
+  kana: string;
+  meaning: string;
+  type: string;
+  level: string;
+  category: VocabCategory;
+  /** Example sentence; `ja` uses ruby markup: 先生[せんせい]. */
+  example?: { ja: string; en: string };
+  note?: string;
+}
+
+interface EntryOptions {
+  id?: string;
+  level?: string;
+  ex?: [string, string];
+  col?: string[];
+  rel?: string[];
+  note?: string;
+  d?: 1 | 2 | 3;
+}
+
+type Entry = [word: string, kana: string, meaning: string, type: string, opts?: EntryOptions];
+
+function category(cat: VocabCategory, defaultLevel: string, entries: Entry[]): VocabItem[] {
+  return entries.map(([word, kana, meaning, type, opts = {}], i) => ({
+    id: `${cat}-${i}`,
+    word,
+    kana,
+    meaning,
+    type,
+    level: opts.level ?? defaultLevel,
+    category: cat,
+    example: opts.ex ? { ja: opts.ex[0], en: opts.ex[1] } : undefined,
+    note: opts.note,
+  }));
+}
+
+const greetings = category("greetings", "N5", [
+  ["おはようございます", "おはようございます", "good morning (polite)", "expression", { ex: ["先生[せんせい]、 おはようございます。", "Good morning, teacher."], note: "With friends you can shorten it to おはよう." }],
+  ["こんにちは", "こんにちは", "hello / good afternoon", "expression", { note: "The final は is pronounced \"wa\"." }],
+  ["こんばんは", "こんばんは", "good evening", "expression", { note: "The final は is pronounced \"wa\"." }],
+  ["さようなら", "さようなら", "goodbye", "expression", { note: "Sounds quite final; with friends people often say じゃあね or またね." }],
+  ["おやすみなさい", "おやすみなさい", "good night", "expression"],
+  ["ありがとうございます", "ありがとうございます", "thank you (polite)", "expression", { ex: ["てつだって くれて、 ありがとうございます。", "Thank you for helping me."] }],
+  ["すみません", "すみません", "excuse me / I'm sorry / thank you (for trouble)", "expression", { note: "Used to get attention, apologise lightly, or thank someone who went to some trouble." }],
+  ["ごめんなさい", "ごめんなさい", "I'm sorry", "expression", { note: "More personal than すみません; common with friends and family." }],
+  ["いただきます", "いただきます", "said before eating", "expression"],
+  ["ごちそうさまでした", "ごちそうさまでした", "said after eating (thanks for the meal)", "expression"],
+  ["はじめまして", "はじめまして", "nice to meet you (first meeting)", "expression"],
+  ["よろしくおねがいします", "よろしくおねがいします", "please treat me well / I look forward to working with you", "expression", { note: "Said after introducing yourself or when asking for a favour." }],
+  ["おねがいします", "おねがいします", "please (when requesting)", "expression", { ex: ["コーヒー を おねがいします。", "Coffee, please."] }],
+  ["どうぞ", "どうぞ", "please (go ahead / here you are)", "expression"],
+  ["どうも", "どうも", "thanks (casual) / hello", "expression"],
+  ["いってきます", "いってきます", "I'm off (said when leaving home)", "expression"],
+  ["いってらっしゃい", "いってらっしゃい", "see you later (reply to いってきます)", "expression"],
+  ["ただいま", "ただいま", "I'm home", "expression"],
+  ["おかえりなさい", "おかえりなさい", "welcome home", "expression"],
+  ["お元気ですか", "おげんきですか", "how are you?", "expression", { note: "Used when you have not seen someone for a while, not as an everyday greeting." }],
+  ["失礼します", "しつれいします", "excuse me (entering/leaving a room)", "expression", { note: "Say it when entering a teacher's office or leaving a meeting." }],
+  ["お疲れ様です", "おつかれさまです", "thanks for your hard work (greeting at work/school)", "expression", { level: "N4" }],
+  ["いいえ", "いいえ", "no / not at all", "expression"],
+  ["はい", "はい", "yes", "expression"],
+]);
+
+const basics = category("basics", "N5", [
+  ["私", "わたし", "I / me", "pronoun", { ex: ["私[わたし] は マリア です。", "I am Maria."] }],
+  ["あなた", "あなた", "you", "pronoun", { note: "Japanese speakers usually use the person's name + さん instead of あなた." }],
+  ["彼", "かれ", "he / boyfriend", "pronoun"],
+  ["彼女", "かのじょ", "she / girlfriend", "pronoun"],
+  ["これ", "これ", "this (near me)", "pronoun", { ex: ["これ は 本[ほん] です。", "This is a book."] }],
+  ["それ", "それ", "that (near you)", "pronoun"],
+  ["あれ", "あれ", "that (over there)", "pronoun"],
+  ["どれ", "どれ", "which one (of three or more)", "question"],
+  ["ここ", "ここ", "here", "pronoun"],
+  ["そこ", "そこ", "there (near you)", "pronoun"],
+  ["あそこ", "あそこ", "over there", "pronoun"],
+  ["どこ", "どこ", "where", "question", { ex: ["トイレ は どこ です か。", "Where is the toilet?"] }],
+  ["何", "なに", "what", "question", { note: "Read なん before です, the の particle, and counters: 何ですか (なんですか)." }],
+  ["誰", "だれ", "who", "question"],
+  ["いつ", "いつ", "when", "question"],
+  ["いくら", "いくら", "how much (price)", "question", { ex: ["これ は いくら です か。", "How much is this?"] }],
+  ["どう", "どう", "how", "question"],
+  ["どうして", "どうして", "why", "question"],
+  ["どちら", "どちら", "which (of two) / where (polite)", "question"],
+  ["人", "ひと", "person", "noun"],
+  ["物", "もの", "thing (physical)", "noun"],
+  ["ゼロ", "ゼロ", "zero", "number"],
+  ["一", "いち", "one", "number"],
+  ["二", "に", "two", "number"],
+  ["三", "さん", "three", "number"],
+  ["四", "よん", "four", "number", { note: "Also read し, but よん is safer in most situations." }],
+  ["五", "ご", "five", "number"],
+  ["六", "ろく", "six", "number"],
+  ["七", "なな", "seven", "number", { note: "Also read しち." }],
+  ["八", "はち", "eight", "number"],
+  ["九", "きゅう", "nine", "number", { note: "Also read く (as in 九時, くじ)." }],
+  ["十", "じゅう", "ten", "number"],
+  ["百", "ひゃく", "hundred", "number"],
+  ["千", "せん", "thousand", "number"],
+  ["万", "まん", "ten thousand", "number", { note: "Japanese groups large numbers by 万 (10,000): 1万円 = 10,000 yen." }],
+  ["一つ", "ひとつ", "one (thing)", "counter"],
+  ["二つ", "ふたつ", "two (things)", "counter"],
+  ["三つ", "みっつ", "three (things)", "counter"],
+  ["一人", "ひとり", "one person / alone", "counter"],
+  ["二人", "ふたり", "two people", "counter"],
+]);
+
+const school = category("school", "N5", [
+  ["学生", "がくせい", "student", "noun", { ex: ["私[わたし] は 学生[がくせい] です。", "I am a student."] }],
+  ["先生", "せんせい", "teacher", "noun", { note: "Also used as a title for doctors and teachers: 田中先生." }],
+  ["学校", "がっこう", "school", "noun", { ex: ["毎日[まいにち] 学校[がっこう] へ 行[い]きます。", "I go to school every day."] }],
+  ["教室", "きょうしつ", "classroom", "noun"],
+  ["宿題", "しゅくだい", "homework", "noun", { col: ["宿題をする (do homework)", "宿題を出す (hand in homework)"] }],
+  ["試験", "しけん", "exam", "noun"],
+  ["授業", "じゅぎょう", "class / lesson", "noun"],
+  ["質問", "しつもん", "question", "noun", { ex: ["質問[しつもん] が あります。", "I have a question."] }],
+  ["答え", "こたえ", "answer", "noun"],
+  ["本", "ほん", "book", "noun"],
+  ["ノート", "ノート", "notebook", "noun"],
+  ["鉛筆", "えんぴつ", "pencil", "noun"],
+  ["辞書", "じしょ", "dictionary", "noun"],
+  ["紙", "かみ", "paper", "noun"],
+  ["机", "つくえ", "desk", "noun"],
+  ["椅子", "いす", "chair", "noun"],
+  ["日本語", "にほんご", "Japanese (language)", "noun"],
+  ["英語", "えいご", "English (language)", "noun"],
+  ["漢字", "かんじ", "kanji (Chinese characters)", "noun"],
+  ["言葉", "ことば", "word / language", "noun"],
+  ["意味", "いみ", "meaning", "noun", { ex: ["この 言葉[ことば] の 意味[いみ] は 何[なん] です か。", "What is the meaning of this word?"] }],
+  ["留学生", "りゅうがくせい", "international student", "noun"],
+  ["大学", "だいがく", "university", "noun"],
+  ["クラス", "クラス", "class (group of students)", "noun"],
+  ["テスト", "テスト", "test", "noun"],
+  ["勉強", "べんきょう", "study", "noun", { ex: ["図書館[としょかん] で 勉強[べんきょう] します。", "I study at the library."], note: "Becomes a verb with する: 勉強する." }],
+  ["図書館", "としょかん", "library", "noun"],
+  ["休み", "やすみ", "break / holiday / day off", "noun"],
+  ["教える", "おしえる", "to teach / to tell", "verb-2"],
+  ["習う", "ならう", "to learn (from someone)", "verb-1"],
+  ["分かる", "わかる", "to understand", "verb-1", { ex: ["すみません、 分[わ]かりません。", "Sorry, I don't understand."], note: "Takes が: 日本語が分かります." }],
+  ["覚える", "おぼえる", "to memorise / to remember", "verb-2"],
+  ["忘れる", "わすれる", "to forget", "verb-2"],
+  ["練習", "れんしゅう", "practice", "noun", { level: "N4" }],
+  ["説明", "せつめい", "explanation", "noun", { level: "N4" }],
+  ["発音", "はつおん", "pronunciation", "noun", { level: "N4" }],
+]);
+
+const family = category("family", "N5", [
+  ["家族", "かぞく", "family", "noun", { ex: ["私[わたし] の 家族[かぞく] は 四人[よにん] です。", "There are four people in my family."] }],
+  ["父", "ちち", "(my) father", "noun", { note: "Use 父 for your own father and お父さん for someone else's (or when addressing your own)." }],
+  ["母", "はは", "(my) mother", "noun"],
+  ["お父さん", "おとうさん", "father (someone else's / addressing)", "noun"],
+  ["お母さん", "おかあさん", "mother (someone else's / addressing)", "noun"],
+  ["兄", "あに", "(my) older brother", "noun"],
+  ["姉", "あね", "(my) older sister", "noun"],
+  ["弟", "おとうと", "younger brother", "noun"],
+  ["妹", "いもうと", "younger sister", "noun"],
+  ["お兄さん", "おにいさん", "older brother (someone else's)", "noun"],
+  ["お姉さん", "おねえさん", "older sister (someone else's)", "noun"],
+  ["子供", "こども", "child", "noun"],
+  ["両親", "りょうしん", "parents", "noun"],
+  ["兄弟", "きょうだい", "siblings", "noun"],
+  ["夫", "おっと", "(my) husband", "noun", { level: "N4" }],
+  ["妻", "つま", "(my) wife", "noun", { level: "N4" }],
+  ["祖父", "そふ", "(my) grandfather", "noun", { level: "N4" }],
+  ["祖母", "そぼ", "(my) grandmother", "noun", { level: "N4" }],
+  ["赤ちゃん", "あかちゃん", "baby", "noun", { level: "N4" }],
+]);
+
+const food = category("food", "N5", [
+  ["食べ物", "たべもの", "food", "noun"],
+  ["飲み物", "のみもの", "drink", "noun", { ex: ["飲[の]み物[もの] は 何[なに] が いい です か。", "What would you like to drink?"] }],
+  ["ご飯", "ごはん", "cooked rice / meal", "noun"],
+  ["パン", "パン", "bread", "noun"],
+  ["肉", "にく", "meat", "noun"],
+  ["魚", "さかな", "fish", "noun"],
+  ["野菜", "やさい", "vegetables", "noun"],
+  ["果物", "くだもの", "fruit", "noun"],
+  ["卵", "たまご", "egg", "noun"],
+  ["水", "みず", "water", "noun", { ex: ["お水[みず] を ください。", "Water, please."] }],
+  ["お茶", "おちゃ", "tea (green tea)", "noun"],
+  ["コーヒー", "コーヒー", "coffee", "noun"],
+  ["牛乳", "ぎゅうにゅう", "milk", "noun"],
+  ["ジュース", "ジュース", "juice / soft drink", "noun"],
+  ["お酒", "おさけ", "alcohol / sake", "noun"],
+  ["朝ご飯", "あさごはん", "breakfast", "noun"],
+  ["昼ご飯", "ひるごはん", "lunch", "noun"],
+  ["晩ご飯", "ばんごはん", "dinner", "noun"],
+  ["弁当", "べんとう", "boxed meal (bento)", "noun"],
+  ["りんご", "りんご", "apple", "noun"],
+  ["おいしい", "おいしい", "delicious", "i-adj", { ex: ["この ラーメン は おいしい です。", "This ramen is delicious."] }],
+  ["まずい", "まずい", "tastes bad", "i-adj", { note: "Can sound rude about someone's cooking; あまり好きじゃない is gentler." }],
+  ["甘い", "あまい", "sweet", "i-adj"],
+  ["辛い", "からい", "spicy / hot", "i-adj"],
+  ["レストラン", "レストラン", "restaurant", "noun"],
+  ["メニュー", "メニュー", "menu", "noun"],
+  ["箸", "はし", "chopsticks", "noun"],
+  ["食べる", "たべる", "to eat", "verb-2", { ex: ["朝[あさ] パン を 食[た]べます。", "I eat bread in the morning."] }],
+  ["飲む", "のむ", "to drink", "verb-1"],
+  ["注文", "ちゅうもん", "order (food etc.)", "noun", { level: "N4" }],
+  ["お会計", "おかいけい", "the bill / paying", "noun", { level: "N4", ex: ["お会計[かいけい] を おねがいします。", "The bill, please."] }],
+  ["料理", "りょうり", "cooking / dish", "noun", { level: "N4" }],
+  ["塩", "しお", "salt", "noun", { level: "N4" }],
+  ["砂糖", "さとう", "sugar", "noun", { level: "N4" }],
+]);
+
+const shopping = category("shopping", "N5", [
+  ["店", "みせ", "shop / store", "noun"],
+  ["買い物", "かいもの", "shopping", "noun", { col: ["買い物をする (go shopping)"] }],
+  ["買う", "かう", "to buy", "verb-1", { ex: ["コンビニ で 水[みず] を 買[か]いました。", "I bought water at the convenience store."] }],
+  ["売る", "うる", "to sell", "verb-1", { level: "N4" }],
+  ["安い", "やすい", "cheap", "i-adj"],
+  ["高い", "たかい", "expensive / tall / high", "i-adj"],
+  ["コンビニ", "コンビニ", "convenience store", "noun"],
+  ["スーパー", "スーパー", "supermarket", "noun"],
+  ["デパート", "デパート", "department store", "noun"],
+  ["袋", "ふくろ", "bag (plastic/paper)", "noun", { ex: ["袋[ふくろ] は いりません。", "I don't need a bag."] }],
+  ["服", "ふく", "clothes", "noun"],
+  ["靴", "くつ", "shoes", "noun"],
+  ["傘", "かさ", "umbrella", "noun"],
+  ["鞄", "かばん", "bag", "noun", { note: "Usually written in hiragana: かばん." }],
+  ["時計", "とけい", "clock / watch", "noun"],
+  ["財布", "さいふ", "wallet", "noun", { level: "N4" }],
+  ["値段", "ねだん", "price", "noun", { level: "N4" }],
+  ["レシート", "レシート", "receipt", "noun", { level: "N4" }],
+  ["サイズ", "サイズ", "size", "noun", { level: "N4" }],
+  ["色", "いろ", "colour", "noun"],
+  ["ください", "ください", "please give me", "expression", { ex: ["これ を ください。", "I'll take this, please."] }],
+]);
+
+const transport = category("transport", "N5", [
+  ["駅", "えき", "station", "noun", { ex: ["駅[えき] は どこ です か。", "Where is the station?"] }],
+  ["電車", "でんしゃ", "train", "noun"],
+  ["地下鉄", "ちかてつ", "subway", "noun"],
+  ["バス", "バス", "bus", "noun"],
+  ["タクシー", "タクシー", "taxi", "noun"],
+  ["自転車", "じてんしゃ", "bicycle", "noun"],
+  ["車", "くるま", "car", "noun"],
+  ["飛行機", "ひこうき", "airplane", "noun"],
+  ["新幹線", "しんかんせん", "bullet train", "noun", { level: "N4" }],
+  ["切符", "きっぷ", "ticket", "noun"],
+  ["切手", "きって", "postage stamp", "noun"],
+  ["ホテル", "ホテル", "hotel", "noun"],
+  ["着く", "つく", "to arrive", "verb-1", { level: "N4", ex: ["駅[えき] に 着[つ]いたら、 電話[でんわ] して ください。", "Please call me when you arrive at the station."] }],
+  ["乗る", "のる", "to ride / to get on", "verb-1", { ex: ["電車[でんしゃ] に 乗[の]ります。", "I get on the train."], note: "The vehicle takes に: 電車に乗る." }],
+  ["降りる", "おりる", "to get off", "verb-2", { note: "The vehicle takes を: 電車を降りる." }],
+  ["乗り換える", "のりかえる", "to change (trains)", "verb-2", { level: "N4" }],
+  ["空港", "くうこう", "airport", "noun", { level: "N4" }],
+  ["道", "みち", "road / way", "noun"],
+  ["信号", "しんごう", "traffic light", "noun", { level: "N4" }],
+  ["改札", "かいさつ", "ticket gate", "noun", { level: "N4" }],
+  ["遅れる", "おくれる", "to be late / delayed", "verb-2", { level: "N4", ex: ["電車[でんしゃ] が 遅[おく]れて います。", "The train is delayed."] }],
+  ["近い", "ちかい", "near", "i-adj"],
+  ["遠い", "とおい", "far", "i-adj"],
+]);
+
+const directions = category("directions", "N5", [
+  ["右", "みぎ", "right", "noun"],
+  ["左", "ひだり", "left", "noun"],
+  ["まっすぐ", "まっすぐ", "straight ahead", "adverb", { ex: ["まっすぐ 行[い]って ください。", "Please go straight."] }],
+  ["前", "まえ", "front / before", "noun"],
+  ["後ろ", "うしろ", "behind / back", "noun"],
+  ["上", "うえ", "on / above", "noun"],
+  ["下", "した", "under / below", "noun"],
+  ["中", "なか", "inside / middle", "noun"],
+  ["外", "そと", "outside", "noun"],
+  ["隣", "となり", "next to (neighbouring)", "noun"],
+  ["近く", "ちかく", "nearby", "noun"],
+  ["横", "よこ", "beside / side", "noun"],
+  ["角", "かど", "corner", "noun", { level: "N4" }],
+  ["曲がる", "まがる", "to turn", "verb-1", { ex: ["次[つぎ] の 角[かど] を 右[みぎ] に 曲[ま]がって ください。", "Please turn right at the next corner."] }],
+  ["渡る", "わたる", "to cross", "verb-1"],
+  ["東", "ひがし", "east", "noun"],
+  ["西", "にし", "west", "noun"],
+  ["南", "みなみ", "south", "noun"],
+  ["北", "きた", "north", "noun"],
+  ["向こう", "むこう", "the other side / over there", "noun", { level: "N4" }],
+]);
+
+const time = category("time", "N5", [
+  ["今", "いま", "now", "noun", { ex: ["今[いま] 何時[なんじ] です か。", "What time is it now?"] }],
+  ["今日", "きょう", "today", "noun"],
+  ["明日", "あした", "tomorrow", "noun"],
+  ["昨日", "きのう", "yesterday", "noun"],
+  ["毎日", "まいにち", "every day", "noun"],
+  ["朝", "あさ", "morning", "noun"],
+  ["昼", "ひる", "noon / daytime", "noun"],
+  ["夜", "よる", "night", "noun"],
+  ["晩", "ばん", "evening", "noun"],
+  ["午前", "ごぜん", "a.m. / morning", "noun"],
+  ["午後", "ごご", "p.m. / afternoon", "noun"],
+  ["時間", "じかん", "time / hour(s)", "noun"],
+  ["半", "はん", "half (past)", "suffix", { ex: ["七時[しちじ] 半[はん] に 起[お]きます。", "I get up at seven thirty."] }],
+  ["今週", "こんしゅう", "this week", "noun"],
+  ["来週", "らいしゅう", "next week", "noun"],
+  ["先週", "せんしゅう", "last week", "noun"],
+  ["今月", "こんげつ", "this month", "noun"],
+  ["来月", "らいげつ", "next month", "noun"],
+  ["先月", "せんげつ", "last month", "noun"],
+  ["今年", "ことし", "this year", "noun"],
+  ["来年", "らいねん", "next year", "noun"],
+  ["去年", "きょねん", "last year", "noun"],
+  ["月曜日", "げつようび", "Monday", "noun"],
+  ["火曜日", "かようび", "Tuesday", "noun"],
+  ["水曜日", "すいようび", "Wednesday", "noun"],
+  ["木曜日", "もくようび", "Thursday", "noun"],
+  ["金曜日", "きんようび", "Friday", "noun"],
+  ["土曜日", "どようび", "Saturday", "noun"],
+  ["日曜日", "にちようび", "Sunday", "noun"],
+  ["誕生日", "たんじょうび", "birthday", "noun"],
+  ["毎朝", "まいあさ", "every morning", "noun"],
+  ["毎晩", "まいばん", "every evening", "noun"],
+  ["早い", "はやい", "early / fast", "i-adj"],
+  ["遅い", "おそい", "late / slow", "i-adj"],
+  ["春", "はる", "spring", "noun"],
+  ["夏", "なつ", "summer", "noun"],
+  ["秋", "あき", "autumn", "noun"],
+  ["冬", "ふゆ", "winter", "noun"],
+  ["週末", "しゅうまつ", "weekend", "noun", { level: "N4" }],
+  ["最近", "さいきん", "recently", "noun", { level: "N4" }],
+]);
+
+export const VOCAB_CATEGORIES: { id: VocabCategory; label: string; icon: string; items: VocabItem[] }[] = [
+  { id: "greetings", label: "Greetings", icon: "👋", items: greetings },
+  { id: "basics", label: "Basics & numbers", icon: "🔢", items: basics },
+  { id: "school", label: "School", icon: "🏫", items: school },
+  { id: "family", label: "Family", icon: "👪", items: family },
+  { id: "food", label: "Food & restaurants", icon: "🍙", items: food },
+  { id: "shopping", label: "Shopping", icon: "🛍️", items: shopping },
+  { id: "transport", label: "Transportation", icon: "🚃", items: transport },
+  { id: "directions", label: "Directions", icon: "🧭", items: directions },
+  { id: "time", label: "Time & dates", icon: "🕒", items: time },
+];
