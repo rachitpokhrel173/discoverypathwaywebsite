@@ -520,6 +520,7 @@ function StatStrip({ uni, className }: { uni: KoreaUniversity; className?: strin
 }
 
 function WhyChoose({ uni, className }: { uni: KoreaUniversity; className?: string }) {
+  if (!uni.whyChoose.length) return null;
   return (
     <div className={className}>
       <p className="mono-label flex items-center gap-1.5 text-brass-dark">
