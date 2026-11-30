@@ -14,7 +14,7 @@ import {
   ArrowUpRight,
   Quote,
 } from "lucide-react";
-import { team, teamGroups, teamRouting } from "@/data/team";
+import { team, teamGroups } from "@/data/team";
 import type { TeamMember } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -139,20 +139,26 @@ function MemberCard({ member, onOpen, index }: { member: TeamMember; onOpen: () 
 
 function MemberModal({
   member,
+  position,
+  total,
   onClose,
   onPrev,
   onNext,
 }: {
   member: TeamMember;
+  position: number;
+  total: number;
   onClose: () => void;
   onPrev: () => void;
   onNext: () => void;
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     closeRef.current?.focus();
+    scrollRef.current?.scrollTo({ top: 0 });
     setCopied(false);
   }, [member.id]);
 
@@ -181,6 +187,47 @@ function MemberModal({
     }
   };
 
+  const contactButtons = (dark: boolean) => (
+    <div className="flex flex-wrap items-center gap-2">
+      {member.whatsapp && (
+        <a
+          href={whatsappLink(member)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-full bg-route px-4 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-route-dark"
+        >
+          <MessageCircle size={16} /> WhatsApp {firstName(member.name)}
+        </a>
+      )}
+      {member.facebook && (
+        <a
+          href={member.facebook}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Facebook"
+          className={cn(
+            "flex h-10 w-10 items-center justify-center rounded-full border transition-colors",
+            dark ? "border-paper/25 text-paper/80 hover:border-paper hover:text-paper" : "border-ink/15 text-ink-60 hover:border-ink/40 hover:text-ink"
+          )}
+        >
+          <Facebook size={16} />
+        </a>
+      )}
+      <button
+        type="button"
+        onClick={copyLink}
+        aria-label="Copy link to this profile"
+        title="Copy link to this profile"
+        className={cn(
+          "flex h-10 w-10 items-center justify-center rounded-full border transition-colors",
+          dark ? "border-paper/25 text-paper/80 hover:border-paper hover:text-paper" : "border-ink/15 text-ink-60 hover:border-ink/40 hover:text-ink"
+        )}
+      >
+        {copied ? <Check size={16} /> : <Link2 size={16} />}
+      </button>
+    </div>
+  );
+
   return (
     <motion.div
       className="fixed inset-0 z-[90] flex items-end justify-center bg-ink/70 backdrop-blur-sm sm:items-center sm:p-6"
@@ -198,117 +245,100 @@ function MemberModal({
         exit={{ opacity: 0, y: 40 }}
         transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
         onClick={(e) => e.stopPropagation()}
-        className="relative grid max-h-[92vh] w-full max-w-4xl overflow-hidden rounded-t-pass bg-paper shadow-panel sm:rounded-pass md:grid-cols-[0.8fr_1.2fr]"
+        className="relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-t-pass bg-paper shadow-panel sm:max-h-[88dvh] sm:rounded-pass md:flex-row"
       >
+        {/* Left: photo, name, contact (tablet and desktop) */}
+        <aside className="hidden w-72 shrink-0 flex-col overflow-y-auto bg-ink p-6 text-paper md:flex">
+          <div className="relative">
+            <Photo member={member} sizes="240px" className="aspect-[4/5] w-full rounded-xl" />
+            {member.badge && (
+              <span className="mono-label absolute left-3 top-3 rounded-full bg-brass px-3 py-1 text-paper">
+                {member.badge}
+              </span>
+            )}
+          </div>
+          <h2 id="team-modal-name" className="mt-5 font-display text-2xl leading-tight text-paper">
+            {member.name}
+          </h2>
+          <p className="mono-label mt-2 text-brass-light">{member.role}</p>
+          {member.focus && (
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {member.focus.map((f) => (
+                <span key={f} className="rounded-full bg-paper/10 px-2.5 py-1 text-xs text-paper/75">
+                  {f}
+                </span>
+              ))}
+            </div>
+          )}
+          <div className="mt-auto pt-6">{contactButtons(true)}</div>
+        </aside>
+
+        {/* Right: message (scrolls) + navigation (always visible) */}
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+          {/* Phone header */}
+          <div className="flex shrink-0 items-center gap-4 border-b border-ink/10 p-5 pr-16 md:hidden">
+            <Photo member={member} sizes="64px" className="h-16 w-16 shrink-0 rounded-full" />
+            <div className="min-w-0">
+              <p className="font-display text-lg leading-tight text-ink">{member.name}</p>
+              <p className="mono-label mt-1 text-brass-dark">{member.role}</p>
+            </div>
+          </div>
+
+          <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-6 sm:p-8 md:pr-16">
+            <span className="mono-label text-brass-dark">{member.messageTitle}</span>
+            <div className="mt-4 space-y-4">
+              {member.message.map((p, i) => (
+                <p
+                  key={i}
+                  className={cn(
+                    "leading-relaxed",
+                    i === 0 ? "font-display text-lg text-ink sm:text-xl" : "text-sm text-ink-60 sm:text-[15px]"
+                  )}
+                >
+                  {p}
+                </p>
+              ))}
+            </div>
+            <p className="mt-6 font-display text-base italic text-ink">— {member.name}</p>
+
+            <div className="mt-8 rounded-xl bg-paper-dim p-5">
+              <p className="mono-label text-ink-60">What {firstName(member.name)} does</p>
+              <p className="mt-2 text-sm leading-relaxed text-ink-60">{member.bio}</p>
+            </div>
+
+            <div className="mt-6 md:hidden">{contactButtons(false)}</div>
+          </div>
+
+          <div className="flex shrink-0 items-center justify-between gap-3 border-t border-ink/10 bg-paper px-4 py-3 sm:px-8">
+            <button
+              type="button"
+              onClick={onPrev}
+              className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm text-ink-60 transition-colors hover:bg-paper-dim hover:text-ink"
+            >
+              <ChevronLeft size={16} /> Previous
+            </button>
+            <span className="mono-label text-ink-60">
+              {position} / {total}
+            </span>
+            <button
+              type="button"
+              onClick={onNext}
+              className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm text-ink-60 transition-colors hover:bg-paper-dim hover:text-ink"
+            >
+              Next <ChevronRight size={16} />
+            </button>
+          </div>
+        </div>
+
         <button
           ref={closeRef}
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-paper/90 text-ink shadow-stamp transition-colors hover:bg-ink hover:text-paper"
+          className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-paper text-ink shadow-stamp transition-colors hover:bg-ink hover:text-paper"
         >
           <X size={18} />
         </button>
-
-        <div className="relative hidden md:block">
-          <Photo member={member} sizes="360px" className="h-full w-full" />
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 via-ink/50 to-transparent p-6 pt-16">
-            {member.badge && (
-              <span className="mono-label mb-3 inline-block rounded-full bg-brass px-3 py-1 text-paper">{member.badge}</span>
-            )}
-            <p className="font-display text-2xl text-paper">{member.name}</p>
-            <p className="mono-label mt-1 text-brass-light">{member.role}</p>
-          </div>
-        </div>
-
-        <div className="flex min-h-0 flex-col">
-          <div className="overflow-y-auto p-6 sm:p-8">
-            <div className="flex items-center gap-4 md:hidden">
-              <Photo member={member} sizes="80px" className="h-20 w-20 shrink-0 rounded-full" />
-              <div>
-                <p className="font-display text-xl text-ink">{member.name}</p>
-                <p className="mono-label mt-1 text-brass-dark">{member.role}</p>
-              </div>
-            </div>
-
-            <span className="mono-label mt-6 inline-block text-brass-dark md:mt-0">{member.messageTitle}</span>
-            <h2 id="team-modal-name" className="sr-only">
-              {member.name}, {member.role}
-            </h2>
-            <div className="mt-4 space-y-4 border-l-2 border-brass/30 pl-5">
-              {member.message.map((p, i) => (
-                <p key={i} className={cn("leading-relaxed", i === 0 ? "font-display text-lg text-ink" : "text-sm text-ink-60 sm:text-base")}>
-                  {p}
-                </p>
-              ))}
-            </div>
-            <p className="mt-5 font-display text-base italic text-ink">— {member.name}</p>
-
-            <div className="mt-8 rounded-xl bg-paper-dim p-5">
-              <p className="mono-label text-ink-60">What {firstName(member.name)} does</p>
-              <p className="mt-2 text-sm leading-relaxed text-ink-60">{member.bio}</p>
-              {member.focus && (
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {member.focus.map((f) => (
-                    <span key={f} className="rounded-full bg-paper px-2.5 py-1 text-xs text-ink-60">
-                      {f}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 border-t border-ink/10 p-4 sm:px-8">
-            {member.whatsapp && (
-              <a
-                href={whatsappLink(member)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-route px-4 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-route-dark"
-              >
-                <MessageCircle size={16} /> WhatsApp {firstName(member.name)}
-              </a>
-            )}
-            {member.facebook && (
-              <a
-                href={member.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 text-ink-60 transition-colors hover:border-sky hover:text-sky-dark"
-              >
-                <Facebook size={16} />
-              </a>
-            )}
-            <button
-              type="button"
-              onClick={copyLink}
-              className="inline-flex h-10 items-center gap-1.5 rounded-full border border-ink/15 px-3.5 text-sm text-ink-60 transition-colors hover:border-ink/40 hover:text-ink"
-            >
-              {copied ? <Check size={15} className="text-route" /> : <Link2 size={15} />}
-              {copied ? "Copied" : "Copy link"}
-            </button>
-            <div className="ml-auto flex gap-2">
-              <button
-                type="button"
-                onClick={onPrev}
-                aria-label="Previous team member"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 text-ink transition-colors hover:bg-ink hover:text-paper"
-              >
-                <ChevronLeft size={18} />
-              </button>
-              <button
-                type="button"
-                onClick={onNext}
-                aria-label="Next team member"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 text-ink transition-colors hover:bg-ink hover:text-paper"
-              >
-                <ChevronRight size={18} />
-              </button>
-            </div>
-          </div>
-        </div>
       </motion.div>
     </motion.div>
   );
@@ -366,31 +396,8 @@ export default function TeamRoster() {
 
   return (
     <div>
-      {/* Who should I talk to? */}
-      <div className="rounded-pass bg-ink p-6 sm:p-8">
-        <p className="mono-label text-brass-light">Not sure who to ask?</p>
-        <p className="mt-2 font-display text-2xl text-paper">Pick what you need, and we&rsquo;ll show you the right person.</p>
-        <div className="mt-5 flex flex-wrap gap-2">
-          {teamRouting.map(({ need, memberId }) => {
-            const m = team.find((t) => t.id === memberId);
-            if (!m) return null;
-            return (
-              <button
-                key={need}
-                type="button"
-                onClick={() => open(memberId)}
-                className="group inline-flex items-center gap-2 rounded-full border border-paper/15 bg-paper/5 py-1.5 pl-1.5 pr-4 text-sm text-paper/85 transition-colors hover:border-brass-light hover:bg-paper/10 hover:text-paper"
-              >
-                <Photo member={m} sizes="28px" className="h-7 w-7 shrink-0 rounded-full" />
-                {need}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
       {/* Filters */}
-      <div className="mt-12 flex flex-wrap gap-2" role="tablist" aria-label="Filter team">
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter team">
         {teamGroups.map((g) => (
           <button
             key={g.id}
@@ -435,7 +442,17 @@ export default function TeamRoster() {
       )}
 
       <AnimatePresence>
-        {current && <MemberModal key="modal" member={current} onClose={close} onPrev={prev} onNext={next} />}
+        {current && (
+          <MemberModal
+            key="modal"
+            member={current}
+            position={team.findIndex((m) => m.id === current.id) + 1}
+            total={team.length}
+            onClose={close}
+            onPrev={prev}
+            onNext={next}
+          />
+        )}
       </AnimatePresence>
     </div>
   );

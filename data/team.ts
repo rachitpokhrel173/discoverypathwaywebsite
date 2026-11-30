@@ -40,14 +40,14 @@ export const team: TeamMember[] = [
     name: "Reewaz Adhikari",
     role: "Korea Manager",
     group: "desks",
-    bio: "Manages the South Korea desk end-to-end — university matching, IELTS-linked scholarship applications, and D-2/D-4 visa filing. A Korea-pathway graduate himself.",
+    bio: "Manages the South Korea desk end-to-end — university matching, IELTS-linked scholarship applications, and D-2/D-4 visa filing. He went to Korea through Discovery Pathway himself, so he knows the process from the student's side.",
     focus: ["South Korea", "D-2 / D-4 visas", "Scholarships"],
     photo: "/images/team/reewaz-adhikari.jpg",
     whatsapp: "9779851345539",
     facebook: "https://facebook.com/discoverypathway",
     messageTitle: "A note from the Korea desk",
     message: [
-      "I went through the Korea pathway myself, so I know how confusing the first few months can be: D-2 or D-4, which university, which intake, what the embassy actually wants to see.",
+      "I went to Korea through Discovery Pathway myself, so I know the process from the student's side, and how confusing the first few months can be: D-2 or D-4, which university, which intake, what the embassy actually wants to see.",
       "On the Korea desk, I match you with universities that fit your grades and budget, help you apply for the scholarships you qualify for, and prepare your visa file so nothing is left for an officer to question.",
       "If Korea is on your mind, come and talk to me. You'll leave knowing exactly which route suits you and what to do next.",
     ],
@@ -88,7 +88,7 @@ export const team: TeamMember[] = [
   {
     id: "nirmal-chaulagain",
     name: "Nirmal Chaulagain",
-    role: "Manager",
+    role: "Administrative Manager",
     group: "operations",
     bio: "Coordinates document processing, admission form preparation, and inter-desk workflow so every application moves without delay.",
     focus: ["Documents", "Admission forms", "Application workflow"],
@@ -141,14 +141,4 @@ export const teamGroups: { id: TeamMember["group"] | "all"; label: string }[] = 
   { id: "desks", label: "Destination desks" },
   { id: "teaching", label: "Teaching" },
   { id: "operations", label: "Operations" },
-];
-
-/** "Who should I talk to?" helper on the team page. */
-export const teamRouting: { need: string; memberId: string }[] = [
-  { need: "I want to study in South Korea", memberId: "reewaz-adhikari" },
-  { need: "I want to study in Japan", memberId: "arpan-poudel" },
-  { need: "I need IELTS preparation", memberId: "sangita-rayamajhi" },
-  { need: "I have questions about my documents", memberId: "nirmal-chaulagain" },
-  { need: "I want to book a visit", memberId: "urmila-rayamajhi" },
-  { need: "I'm not sure where to start", memberId: "urmila-rayamajhi" },
 ];
