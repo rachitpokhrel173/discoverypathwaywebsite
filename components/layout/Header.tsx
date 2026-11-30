@@ -128,13 +128,17 @@ export default function Header() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 8 }}
                       transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute left-1/2 top-full mt-2 w-[640px] -translate-x-1/2 rounded-pass border border-ink/10 bg-paper p-6 shadow-panel"
+                      className={cn(
+                        "absolute left-1/2 top-full mt-2 -translate-x-1/2 rounded-pass border border-ink/10 bg-paper p-6 shadow-panel",
+                        // Size the panel to its content: a one-column menu shouldn't be 640px of empty space.
+                        item.columns.length > 1 ? "w-[640px]" : "w-[440px]"
+                      )}
                     >
-                      <div className="grid grid-cols-3 gap-6">
+                      <div className={cn("grid gap-6", item.columns.length > 1 && "grid-cols-3")}>
                         {item.columns.map((col) => (
                           <div key={col.heading}>
                             <p className="mono-label mb-3 text-ink-60">{col.heading}</p>
-                            <ul className="space-y-3">
+                            <ul className={cn((item.columns?.length ?? 0) > 1 ? "space-y-3" : "grid grid-cols-2 gap-x-6 gap-y-3")}>
                               {col.links.map((link) => (
                                 <li key={link.href}>
                                   <Link

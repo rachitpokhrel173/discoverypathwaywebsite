@@ -9,6 +9,7 @@ import {
   Maximize2,
   Printer,
   LayoutGrid,
+  X,
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
@@ -708,7 +709,13 @@ function buildPages(contents: { i: number; title: string }[]): ProfilePage[] {
 /* ------------------------------------------------------------------ *
  * Flipbook
  * ------------------------------------------------------------------ */
-export default function CompanyProfileFlipbook() {
+export default function CompanyProfileFlipbook({
+  onClose,
+  autoPrint = false,
+}: {
+  onClose: () => void;
+  autoPrint?: boolean;
+}) {
   const contents = useMemo(
     () => [
       { i: 2, title: "About Us" },
@@ -752,6 +759,8 @@ export default function CompanyProfileFlipbook() {
   const [zoom, setZoom] = useState(1);
   const [fit, setFit] = useState(0.5);
   const [panel, setPanel] = useState<"none" | "thumbs" | "toc">("none");
+  const panelRef = useRef(panel);
+  panelRef.current = panel;
   const [thumbsReady, setThumbsReady] = useState(false);
   const [toast, setToast] = useState("");
   const [supportsZoom, setSupportsZoom] = useState(false);
@@ -765,6 +774,30 @@ export default function CompanyProfileFlipbook() {
   }, []);
 
   const rootRef = useRef<HTMLDivElement | null>(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+
+  /* opened as an overlay over the web page: lock page scroll, focus the close button */
+  useEffect(() => {
+    const { overflow } = document.body.style;
+    document.body.style.overflow = "hidden";
+    rootRef.current?.querySelector<HTMLButtonElement>(".dpcp-close")?.focus();
+    return () => {
+      document.body.style.overflow = overflow;
+    };
+  }, []);
+
+  /* "Print / save as PDF": print the booklet pages, then close again */
+  useEffect(() => {
+    if (!autoPrint) return;
+    const done = () => closeRef.current();
+    window.addEventListener("afterprint", done, { once: true });
+    const t = setTimeout(() => window.print(), 400);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("afterprint", done);
+    };
+  }, [autoPrint]);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const flipTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -859,7 +892,10 @@ export default function CompanyProfileFlipbook() {
       else if (e.key === "ArrowLeft" || e.key === "PageUp") turn(-1);
       else if (e.key === "Home") goTo(0);
       else if (e.key === "End") goTo(total - 1);
-      else if (e.key === "Escape") setPanel("none");
+      else if (e.key === "Escape") {
+        if (panelRef.current !== "none") setPanel("none");
+        else closeRef.current();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -914,7 +950,7 @@ export default function CompanyProfileFlipbook() {
   const currentPage = pages[view.page] ?? null;
 
   return (
-    <div className="dpcp-root" ref={rootRef}>
+    <div className="dpcp-root" ref={rootRef} role="dialog" aria-modal="true" aria-label="Company profile booklet">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
 
       {/* toolbar */}
@@ -965,8 +1001,12 @@ export default function CompanyProfileFlipbook() {
           <button className="dpcp-tool dpcp-tool--opt" onClick={() => window.print()} title="Print or save as PDF" aria-label="Print or save as PDF">
             <Printer size={18} />
           </button>
-          <button className="dpcp-tool" onClick={goFullscreen} title="Full screen" aria-label="Full screen">
+          <button className="dpcp-tool dpcp-tool--opt" onClick={goFullscreen} title="Full screen" aria-label="Full screen">
             <Maximize2 size={18} />
+          </button>
+          <span className="dpcp-divider" />
+          <button className="dpcp-tool dpcp-close" onClick={onClose} title="Close booklet (Esc)" aria-label="Close booklet">
+            <X size={18} />
           </button>
         </div>
       </div>
@@ -1086,7 +1126,7 @@ const CSS = `
   --display:var(--font-fraunces),Georgia,serif;
   --body:var(--font-inter),system-ui,sans-serif;
   --mono:var(--font-plex-mono),ui-monospace,monospace;
-  position:fixed; inset:0; z-index:60; display:flex; flex-direction:column;
+  position:fixed; inset:0; z-index:80; display:flex; flex-direction:column;
   background:radial-gradient(1100px 620px at 50% -12%,#1D3557 0%,transparent 62%),
              linear-gradient(180deg,#0B1522 0%,#0E1B2B 46%,#080F19 100%);
   color:#E9E5DB; font-family:var(--body);
@@ -1108,6 +1148,8 @@ const CSS = `
   display:grid;place-items:center;cursor:pointer;transition:background .16s,color .16s;flex:0 0 auto}
 .dpcp-tool:hover{background:rgba(255,255,255,.09);color:#F2EFE7}
 .dpcp-tool.is-on{background:var(--brand);color:#fff}
+.dpcp-close{color:#F2EFE7;background:rgba(255,255,255,.08)}
+.dpcp-close:hover{background:rgba(255,255,255,.18)}
 .dpcp-counter{font-family:var(--mono);font-size:11px;letter-spacing:.09em;color:#93A6BB;padding:0 9px;white-space:nowrap;flex:0 0 auto}
 .dpcp-divider{width:1px;height:20px;background:rgba(255,255,255,.14);margin:0 4px;flex:0 0 auto}
 @media (max-width:520px){.dpcp-tool--opt{display:none}}
@@ -1372,6 +1414,9 @@ const CSS = `
 .dpcp-print{display:none}
 @media print{
   @page{size:A4 landscape;margin:0}
+  body > *:not(main){display:none!important}
+  main{padding:0!important}
+  .cp-web{display:none!important}
   .dpcp-root{position:static!important;background:#fff!important;display:block!important}
   .dpcp-topbar,.dpcp-stage,.dpcp-panel,.dpcp-scrim,.dpcp-toast{display:none!important}
   .dpcp-print{display:block!important}

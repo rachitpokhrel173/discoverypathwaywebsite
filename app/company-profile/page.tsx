@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import CompanyProfileFlipbook from "@/components/company-profile/CompanyProfileFlipbook";
+import CompanyProfileView from "@/components/company-profile/CompanyProfileView";
 import { siteConfig } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -45,7 +45,7 @@ export default function CompanyProfilePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <CompanyProfileFlipbook />
+      <CompanyProfileView />
     </>
   );
 }

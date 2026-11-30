@@ -3,7 +3,8 @@
  *
  * Facts here are taken from Discovery Pathway's official Company Profile document
  * and from existing site data (lib/utils siteConfig, data/team.ts, data/destinations.ts).
- * Layout lives in components/company-profile/CompanyProfileFlipbook.tsx.
+ * Used by components/company-profile/CompanyProfileView.tsx (the web page) and
+ * CompanyProfileFlipbook.tsx (the printable booklet).
  */
 
 export interface ProfileStat {
