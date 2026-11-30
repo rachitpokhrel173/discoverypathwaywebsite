@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/utils";
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-paper">
+    <footer className="bg-ink pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-paper sm:pb-0">
       <div className="border-b border-paper/10 bg-ink-soft py-6">
         <Container className="flex flex-col items-center gap-4 text-center">
           <p className="mono-label text-paper/60">Accreditations</p>

@@ -6,7 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, ChevronDown, Phone, Search } from "lucide-react";
-import { primaryNav } from "@/data/navigation";
+import { primaryNav, type NavSection } from "@/data/navigation";
 import { siteConfig, cn } from "@/lib/utils";
 import Container from "@/components/ui/Container";
 import MobileNav from "@/components/layout/MobileNav";
@@ -40,6 +40,23 @@ export default function Header() {
     closeTimer.current = setTimeout(() => setOpenMenu(null), 150);
   };
 
+  // Close an open dropdown with Escape and return focus to its toggle.
+  useEffect(() => {
+    if (!openMenu) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpenMenu(null);
+      document.getElementById(`nav-toggle-${openMenu}`)?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [openMenu]);
+
+  const isActive = (item: NavSection) => {
+    if (item.href && item.href !== "/" && (pathname === item.href || pathname.startsWith(`${item.href}/`))) return true;
+    return !!item.columns?.some((c) => c.links.some((l) => pathname === l.href));
+  };
+
   return (
     <>
       <header
@@ -60,20 +77,53 @@ export default function Header() {
             />
           </Link>
 
-          <nav className="hidden items-center gap-1 lg:flex" onMouseLeave={handleLeave}>
+          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex" onMouseLeave={handleLeave}>
             {primaryNav.map((item) => (
-              <div key={item.label} className="relative" onMouseEnter={() => handleEnter(item.label)}>
-                <Link
-                  href={item.href ?? "#"}
-                  className="flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-ink/5"
-                >
-                  {item.label}
-                  {item.columns && <ChevronDown size={14} className={cn("transition-transform", openMenu === item.label && "rotate-180")} />}
-                </Link>
+              <div
+                key={item.label}
+                className="relative"
+                onMouseEnter={() => handleEnter(item.label)}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpenMenu(null);
+                }}
+              >
+                <div className="flex items-center">
+                  <Link
+                    href={item.href ?? "#"}
+                    aria-current={pathname === item.href ? "page" : undefined}
+                    className={cn(
+                      "flex items-center rounded-full py-2 text-sm font-medium transition-colors hover:bg-ink/5",
+                      item.columns ? "pl-4 pr-1" : "px-4",
+                      isActive(item) ? "text-brass-dark" : "text-ink"
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                  {item.columns && (
+                    <button
+                      type="button"
+                      id={`nav-toggle-${item.label}`}
+                      aria-expanded={openMenu === item.label}
+                      aria-controls={`nav-menu-${item.label}`}
+                      aria-label={`${item.label} menu`}
+                      onClick={() => setOpenMenu(openMenu === item.label ? null : item.label)}
+                      className={cn(
+                        "flex h-8 w-7 items-center justify-center rounded-full transition-colors hover:bg-ink/5",
+                        isActive(item) ? "text-brass-dark" : "text-ink"
+                      )}
+                    >
+                      <ChevronDown size={14} className={cn("transition-transform", openMenu === item.label && "rotate-180")} />
+                    </button>
+                  )}
+                </div>
+                {isActive(item) && (
+                  <span aria-hidden className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-brass" />
+                )}
 
                 <AnimatePresence>
                   {item.columns && openMenu === item.label && (
                     <motion.div
+                      id={`nav-menu-${item.label}`}
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 8 }}
@@ -89,9 +139,16 @@ export default function Header() {
                                 <li key={link.href}>
                                   <Link
                                     href={link.href}
-                                    className="group block"
+                                    aria-current={pathname === link.href ? "page" : undefined}
+                                    onClick={() => setOpenMenu(null)}
+                                    className="group -mx-2 block rounded-lg px-2 py-1 transition-colors hover:bg-ink/5"
                                   >
-                                    <span className="block text-sm font-semibold text-ink group-hover:text-brass-dark">
+                                    <span
+                                      className={cn(
+                                        "block text-sm font-semibold group-hover:text-brass-dark",
+                                        pathname === link.href ? "text-brass-dark" : "text-ink"
+                                      )}
+                                    >
                                       {link.label}
                                     </span>
                                     {link.description && (
@@ -121,7 +178,7 @@ export default function Header() {
             </button>
             <a
               href={`tel:${siteConfig.phone}`}
-              className="hidden h-11 items-center gap-2 rounded-full px-3 text-sm font-medium text-ink transition-colors hover:bg-ink/5 md:flex"
+              className="hidden h-11 items-center gap-2 rounded-full px-3 text-sm font-medium text-ink transition-colors hover:bg-ink/5 md:flex lg:hidden 2xl:flex"
             >
               <Phone size={16} />
               <span className="mono-label">{siteConfig.phone}</span>
@@ -132,6 +189,7 @@ export default function Header() {
             <button
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
+              aria-expanded={mobileOpen}
               className="flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-ink/5 lg:hidden"
             >
               <Menu size={22} />

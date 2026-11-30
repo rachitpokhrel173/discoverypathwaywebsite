@@ -75,9 +75,7 @@ export const primaryNav: NavSection[] = [
       },
     ],
   },
-  { label: "Team", href: "/team" },
   { label: "Gallery", href: "/gallery" },
-  { label: "Certificates", href: "/certificates" },
 ];
 
 export const footerLinks = {

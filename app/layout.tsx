@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import FloatingActions from "@/components/layout/FloatingActions";
 import StickyConsultCTA from "@/components/layout/StickyConsultCTA";
 import ScrollToTop from "@/components/layout/ScrollToTop";
+import MotionProvider from "@/components/layout/MotionProvider";
 import { siteConfig } from "@/lib/utils";
 import "./globals.css";
 
@@ -247,21 +248,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-brass focus:px-5 focus:py-3 focus:text-paper"
-        >
-          Skip to main content
-        </a>
-        <Header />
-        <main id="main-content" className="pt-[var(--header-height)]">
-          {children}
-        </main>
-        <Footer />
-        <FloatingActions />
-        <StickyConsultCTA />
-        <ScrollToTop />
-        <Toaster position="top-center" richColors closeButton />
+        <MotionProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-brass focus:px-5 focus:py-3 focus:text-paper"
+          >
+            Skip to main content
+          </a>
+          <Header />
+          <main id="main-content" className="pt-[var(--header-height)]">
+            {children}
+          </main>
+          <Footer />
+          <FloatingActions />
+          <StickyConsultCTA />
+          <ScrollToTop />
+          <Toaster position="top-center" richColors closeButton />
+        </MotionProvider>
       </body>
     </html>
   );

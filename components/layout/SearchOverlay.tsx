@@ -2,10 +2,13 @@
 
 import { useState, useMemo, useEffect, useRef } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { X, Search as SearchIcon, ArrowRight } from "lucide-react";
 import { destinations } from "@/data/destinations";
 import { faqs } from "@/data/faqs";
+import { footerLinks, primaryNav } from "@/data/navigation";
+import { siteConfig } from "@/lib/utils";
 
 interface SearchResult {
   title: string;
@@ -14,9 +17,34 @@ interface SearchResult {
   type: string;
 }
 
+// Every page in the menus, so searches like "cost", "korea universities" or "team" find a page.
+const pages: SearchResult[] = (() => {
+  const seen = new Map<string, SearchResult>();
+  const add = (title: string, href: string, description = "") => {
+    if (href.startsWith("/destinations/") && !href.includes("/universities") && href !== "/destinations/compare") return;
+    if (!seen.has(href)) seen.set(href, { title, description, href, type: "Page" });
+  };
+  for (const item of primaryNav) {
+    if (item.href) add(item.label, item.href);
+    item.columns?.forEach((c) => c.links.forEach((l) => add(l.label, l.href, l.description)));
+  }
+  Object.values(footerLinks).flat().forEach((l) => add(l.label, l.href));
+  add("IELTS Practice", "/ielts-practice", "Free IELTS reading practice tests");
+  add("Contact", "/contact", "Book a free consultation, office address & hours");
+  return [...seen.values()];
+})();
+
+const suggestions: SearchResult[] = [
+  { title: "Korea Universities", description: "Fees, scholarships & application dates", href: "/destinations/south-korea/universities", type: "Popular" },
+  { title: "Cost Calculator", description: "Estimate your study abroad budget", href: "/tools/cost-calculator", type: "Popular" },
+  { title: "Visa & Application Process", description: "Every step from consultation to departure", href: "/process", type: "Popular" },
+  { title: "Book Free Consultation", description: "Visit us in Banepa or talk on WhatsApp", href: "/contact", type: "Popular" },
+];
+
 export default function SearchOverlay({ onClose }: { onClose: () => void }) {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const router = useRouter();
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -31,7 +59,12 @@ export default function SearchOverlay({ onClose }: { onClose: () => void }) {
 
   const results: SearchResult[] = useMemo(() => {
     if (query.trim().length < 2) return [];
-    const q = query.toLowerCase();
+    const q = query.toLowerCase().trim();
+    const words = q.split(/\s+/);
+    const pageResults = pages.filter((p) => {
+      const text = `${p.title} ${p.description}`.toLowerCase();
+      return words.every((w) => text.includes(w));
+    });
     const destResults: SearchResult[] = destinations
       .filter((d) => d.name.toLowerCase().includes(q) || d.tagline.toLowerCase().includes(q))
       .map((d) => ({
@@ -51,7 +84,7 @@ export default function SearchOverlay({ onClose }: { onClose: () => void }) {
         type: "FAQ",
       }));
 
-    return [...destResults, ...faqResults];
+    return [...pageResults.slice(0, 5), ...destResults, ...faqResults];
   }, [query]);
 
   return (
@@ -63,6 +96,9 @@ export default function SearchOverlay({ onClose }: { onClose: () => void }) {
       onClick={onClose}
     >
       <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Search the site"
         initial={{ opacity: 0, y: -16 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -16 }}
@@ -76,6 +112,15 @@ export default function SearchOverlay({ onClose }: { onClose: () => void }) {
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              const first = results[0];
+              if (e.key === "Enter" && first) {
+                router.push(first.href);
+                onClose();
+              }
+            }}
+            type="search"
+            aria-label="Search the site"
             placeholder="Search destinations, FAQs, resources…"
             className="flex-1 bg-transparent text-base text-ink placeholder:text-ink-60 focus:outline-none"
           />
@@ -86,7 +131,21 @@ export default function SearchOverlay({ onClose }: { onClose: () => void }) {
 
         <div className="max-h-[60vh] overflow-y-auto p-2">
           {query.trim().length >= 2 && results.length === 0 && (
-            <p className="px-4 py-8 text-center text-sm text-ink-60">No results for &ldquo;{query}&rdquo;.</p>
+            <div className="px-4 py-8 text-center text-sm text-ink-60">
+              <p>No results for &ldquo;{query}&rdquo;.</p>
+              <p className="mt-2">
+                Ask us directly —{" "}
+                <a
+                  href={`https://wa.me/${siteConfig.whatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-brass-dark underline underline-offset-2"
+                >
+                  message us on WhatsApp
+                </a>
+                .
+              </p>
+            </div>
           )}
           {results.map((r) => (
             <Link
@@ -103,9 +162,22 @@ export default function SearchOverlay({ onClose }: { onClose: () => void }) {
               <ArrowRight size={16} className="mt-1 shrink-0 text-ink-60 opacity-0 transition-opacity group-hover:opacity-100" />
             </Link>
           ))}
-          {query.trim().length < 2 && (
-            <p className="px-4 py-8 text-center text-sm text-ink-60">Start typing to search the site.</p>
-          )}
+          {query.trim().length < 2 &&
+            suggestions.map((r) => (
+              <Link
+                key={r.href}
+                href={r.href}
+                onClick={onClose}
+                className="group flex items-start justify-between gap-4 rounded-xl px-4 py-3 hover:bg-ink/5"
+              >
+                <div>
+                  <span className="mono-label text-brass-dark">{r.type}</span>
+                  <p className="mt-1 text-sm font-semibold text-ink">{r.title}</p>
+                  <p className="line-clamp-1 text-xs text-ink-60">{r.description}</p>
+                </div>
+                <ArrowRight size={16} className="mt-1 shrink-0 text-ink-60 opacity-0 transition-opacity group-hover:opacity-100" />
+              </Link>
+            ))}
         </div>
       </motion.div>
     </motion.div>

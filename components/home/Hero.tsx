@@ -33,7 +33,7 @@ export default function Hero() {
             begins in <span className="text-brass-light">Banepa.</span>
           </h1>
           <p className="mt-6 max-w-lg text-base leading-relaxed text-paper/70 sm:text-lg">
-            Four years, {siteConfig.stats.visasApproved}+ visas approved, and a {siteConfig.stats.successRate}%
+            {siteConfig.stats.yearsActive} years, {siteConfig.stats.visasApproved}+ visas approved, and a {siteConfig.stats.successRate}%
             success rate — Discovery Pathway takes you from first consultation to boarding gate across
             South Korea, Japan, Australia, the UK, Canada, the USA, Germany, and Finland.
           </p>
@@ -68,7 +68,7 @@ export default function Hero() {
                 <div>
                   <p className="mono-label text-ink-60">To</p>
                   <p className="font-display text-2xl text-ink">Anywhere</p>
-                  <p className="text-xs text-ink-60">16 destinations</p>
+                  <p className="text-xs text-ink-60">{siteConfig.stats.destinations} destinations</p>
                 </div>
               </div>
               <div className="mt-6 grid grid-cols-3 gap-4 border-t border-dashed border-ink/15 pt-5">
@@ -82,10 +82,10 @@ export default function Hero() {
                 </div>
                 <div>
                   <p className="mono-label text-ink-60">Success</p>
-                  <p className="font-mono text-sm text-ink">97.9%</p>
+                  <p className="font-mono text-sm text-ink">{siteConfig.stats.successRate}%</p>
                 </div>
               </div>
-              <div className="relative mt-6 h-16 w-full overflow-hidden rounded-lg bg-ink/5">
+              <div aria-hidden className="relative mt-6 h-16 w-full overflow-hidden rounded-lg bg-ink/5">
                 <div className="absolute inset-0 flex items-center justify-center gap-1">
                   {Array.from({ length: 40 }).map((_, i) => (
                     <span

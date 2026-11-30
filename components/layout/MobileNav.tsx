@@ -1,14 +1,54 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { X, ChevronDown, Phone, MessageCircle } from "lucide-react";
 import { primaryNav } from "@/data/navigation";
-import { siteConfig } from "@/lib/utils";
+import { siteConfig, cn } from "@/lib/utils";
 
 export default function MobileNav({ onClose }: { onClose: () => void }) {
-  const [openSection, setOpenSection] = useState<string | null>(null);
+  const pathname = usePathname();
+  // Start with the section that contains the current page already open.
+  const [openSection, setOpenSection] = useState<string | null>(
+    () => primaryNav.find((i) => i.columns?.some((c) => c.links.some((l) => l.href === pathname)))?.label ?? null
+  );
+  const panelRef = useRef<HTMLDivElement>(null);
+  // Header passes a new onClose each render; keep the effect below from re-running.
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+
+  // Behave like a dialog: lock page scroll, close on Escape, keep Tab inside, restore focus.
+  useEffect(() => {
+    const previous = document.activeElement as HTMLElement | null;
+    const panel = panelRef.current;
+    panel?.querySelector<HTMLElement>("button")?.focus();
+    const { overflow } = document.body.style;
+    document.body.style.overflow = "hidden";
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return closeRef.current();
+      if (e.key !== "Tab" || !panel) return;
+      const items = panel.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!first || !last) return;
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = overflow;
+      previous?.focus();
+    };
+  }, []);
 
   return (
     <motion.div
@@ -23,6 +63,10 @@ export default function MobileNav({ onClose }: { onClose: () => void }) {
         animate={{ x: 0 }}
         exit={{ x: "100%" }}
         transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site menu"
         onClick={(e) => e.stopPropagation()}
         className="ml-auto flex h-full w-[86%] max-w-sm flex-col bg-paper shadow-panel"
       >
@@ -37,12 +81,14 @@ export default function MobileNav({ onClose }: { onClose: () => void }) {
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-5 py-4">
+        <nav aria-label="Main" className="flex-1 overflow-y-auto px-5 py-4">
           {primaryNav.map((item) => (
             <div key={item.label} className="border-b border-ink/10 py-1">
               {item.columns ? (
                 <>
                   <button
+                    type="button"
+                    aria-expanded={openSection === item.label}
                     className="flex min-h-[44px] w-full items-center justify-between py-3 text-left text-base font-medium text-ink"
                     onClick={() => setOpenSection(openSection === item.label ? null : item.label)}
                   >
@@ -63,7 +109,11 @@ export default function MobileNav({ onClose }: { onClose: () => void }) {
                                 <Link
                                   href={link.href}
                                   onClick={onClose}
-                                  className="block min-h-[44px] py-2 text-sm text-ink/80"
+                                  aria-current={pathname === link.href ? "page" : undefined}
+                                  className={cn(
+                                    "flex min-h-[44px] items-center py-2 text-sm",
+                                    pathname === link.href ? "font-semibold text-brass-dark" : "text-ink/80"
+                                  )}
                                 >
                                   {link.label}
                                 </Link>
@@ -79,7 +129,11 @@ export default function MobileNav({ onClose }: { onClose: () => void }) {
                 <Link
                   href={item.href ?? "#"}
                   onClick={onClose}
-                  className="flex min-h-[44px] items-center py-3 text-base font-medium text-ink"
+                  aria-current={pathname === item.href ? "page" : undefined}
+                  className={cn(
+                    "flex min-h-[44px] items-center py-3 text-base font-medium",
+                    pathname === item.href ? "text-brass-dark" : "text-ink"
+                  )}
                 >
                   {item.label}
                 </Link>
