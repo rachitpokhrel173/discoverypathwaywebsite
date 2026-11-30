@@ -120,7 +120,7 @@ export default function ClassesPage() {
       <section className="section-pad bg-paper">
         <Container className="space-y-8">
           {classes.map((c) => {
-            const instructor = c.instructorId ? team.find((m) => m.id === c.instructorId) : undefined;
+            const instructors = (c.instructorIds ?? []).map((id) => team.find((m) => m.id === id)).filter((m) => m !== undefined);
             return (
               <article
                 key={c.id}
@@ -145,23 +145,29 @@ export default function ClassesPage() {
                   <p className="mono-label mt-7 text-ink-60">Who it&rsquo;s for</p>
                   <p className="mt-2 text-sm leading-relaxed text-ink-60 sm:text-[15px]">{c.forWho}</p>
 
-                  {instructor && (
-                    <Link
-                      href={`/team#${instructor.id}`}
-                      className="mt-7 inline-flex items-center gap-3 rounded-full border border-ink/10 py-1.5 pl-1.5 pr-4 transition-colors hover:border-ink/30"
-                    >
-                      {instructor.photo && (
-                        <span className="relative h-9 w-9 overflow-hidden rounded-full">
-                          <Image src={instructor.photo} alt={instructor.name} fill sizes="36px" className="object-cover object-top" />
-                        </span>
-                      )}
-                      <span className="text-sm">
-                        <span className="text-ink-60">Taught by </span>
-                        <span className="font-medium text-ink">
-                          {instructor.name}
-                        </span>
-                      </span>
-                    </Link>
+                  {instructors.length > 0 && (
+                    <div className="mt-7">
+                      <p className="mono-label text-ink-60">Taught by</p>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {instructors.map((instructor) => (
+                          <Link
+                            key={instructor.id}
+                            href={`/team#${instructor.id}`}
+                            className="inline-flex items-center gap-3 rounded-full border border-ink/10 py-1.5 pl-1.5 pr-4 transition-colors hover:border-ink/30"
+                          >
+                            {instructor.photo && (
+                              <span className="relative h-9 w-9 overflow-hidden rounded-full">
+                                <Image src={instructor.photo} alt={instructor.name} fill sizes="36px" className="object-cover object-top" />
+                              </span>
+                            )}
+                            <span className="text-sm">
+                              <span className="block font-medium text-ink">{instructor.name}</span>
+                              <span className="block text-xs text-ink-60">{instructor.role}</span>
+                            </span>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
                   )}
                 </div>
 

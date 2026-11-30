@@ -11,8 +11,8 @@ export interface LanguageClass {
   fee: number;
   forWho: string;
   covers: string[];
-  /** Team member id of the instructor, if there is one on the team page. */
-  instructorId?: string;
+  /** Team member ids of the instructors (see data/team.ts). */
+  instructorIds?: string[];
   relatedHref?: string;
   relatedLabel?: string;
 }
@@ -32,7 +32,7 @@ export const classes: LanguageClass[] = [
       "Timed practice tests to track your progress",
       "Book your British Council IELTS test at our office",
     ],
-    instructorId: "sangita-rayamajhi",
+    instructorIds: ["sangita-rayamajhi", "amit-neupane"],
     relatedHref: "/ielts-practice",
     relatedLabel: "Try our free IELTS practice test",
   },
@@ -49,6 +49,7 @@ export const classes: LanguageClass[] = [
       "Practice on the computer, the same way you take the real test",
       "Pronunciation and fluency practice for the speaking section",
     ],
+    instructorIds: ["sangita-rayamajhi"],
   },
   {
     id: "japanese",
@@ -63,7 +64,7 @@ export const classes: LanguageClass[] = [
       "JLPT-track lessons",
       "Practice for your language school interview",
     ],
-    instructorId: "urmila-rayamajhi",
+    instructorIds: ["urmila-rayamajhi"],
     relatedHref: "/destinations/japan",
     relatedLabel: "Study in Japan guide",
   },
@@ -80,6 +81,7 @@ export const classes: LanguageClass[] = [
       "Phrases for university life and daily life in Korea",
       "Practice for your university and visa interviews",
     ],
+    instructorIds: ["nirmal-chaulagain"],
     relatedHref: "/destinations/south-korea",
     relatedLabel: "Study in South Korea guide",
   },
