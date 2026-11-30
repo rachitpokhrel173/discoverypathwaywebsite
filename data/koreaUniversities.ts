@@ -13,8 +13,8 @@
 
 export type StudyLevel = "Undergraduate" | "Master" | "MBA" | "PhD" | "Language program";
 export type Region = "Seoul" | "Gyeonggi" | "Busan" | "Other regions";
-/** ielts = IELTS needed · none = no IELTS/TOPIK needed · topik = TOPIK/Korean needed · tbc = not stated */
-export type LanguageRoute = "ielts" | "none" | "topik" | "tbc";
+/** ielts = IELTS needed · none = no IELTS needed · tbc = not stated */
+export type LanguageRoute = "ielts" | "none" | "tbc";
 
 export interface KoreaMajor {
   name: string;
@@ -63,7 +63,7 @@ export const koreaUniversities: KoreaUniversity[] = [
     city: "Busan",
     region: "Busan",
     whyChoose: [
-      "One of the lowest undergraduate fees on this list, from ₩3.11M per semester.",
+      "The lowest undergraduate fee on this list, from ₩3.11M per semester.",
       "No IELTS needed for the master's, and every master's applicant gets 40% off the first semester.",
       "Master's scholarships continue in semesters 2–4, with 40% guaranteed at a GPA of 3.0+.",
     ],
@@ -180,8 +180,8 @@ export const koreaUniversities: KoreaUniversity[] = [
     region: "Busan",
     whyChoose: [
       "A 100% undergraduate scholarship at IELTS 6.5, a lower bar than most universities here.",
-      "The scholarship works with IELTS or TOPIK, including a 30% tier for TOPIK 1–2.",
-      "Korean-taught Automotive & Mechanical Engineering that needs no TOPIK, and a master's from ₩2.95M per semester.",
+      "50% off the first semester already at IELTS 5.5.",
+      "A Korean-taught Automotive & Mechanical Engineering track with no language test required, and a master's from ₩2.95M per semester.",
     ],
     programs: [
       {
@@ -199,7 +199,7 @@ export const koreaUniversities: KoreaUniversity[] = [
           {
             name: "Automotive & Mechanical Engineering (Korean track)",
             tuition: 4256000,
-            requirement: "Korean track — no TOPIK required",
+            requirement: "Korean-taught track — no language test required",
             language: "none",
           },
           { name: "Advanced Materials & Semiconductor Engineering", tuition: 4256000 },
@@ -211,10 +211,6 @@ export const koreaUniversities: KoreaUniversity[] = [
           "IELTS 5.5 → 50% off",
           "IELTS 6.0 → 70% off",
           "IELTS 6.5+ → 100% off",
-          "TOPIK 1–2 (incl. TOPIK exemption) → 30% off",
-          "TOPIK 3 → 50% off",
-          "TOPIK 4 → 70% off",
-          "TOPIK 5+ → 100% off",
         ],
         maxScholarshipPct: 100,
       },
@@ -484,7 +480,7 @@ export const koreaUniversities: KoreaUniversity[] = [
     region: "Seoul",
     whyChoose: [
       "One of the lowest undergraduate fees in Seoul: ₩4.10M per semester.",
-      "A Korean Language Program (D-4-1) at ₩1.45M per semester, for students who want to learn Korean first.",
+      "Two application rounds: Apr 6–17 and May 25 – Jun 5.",
       "Up to 80% off the first undergraduate semester at IELTS 8.0 / TOEFL 112.",
     ],
     programs: [
@@ -499,23 +495,6 @@ export const koreaUniversities: KoreaUniversity[] = [
         majors: [{ name: "Global K-Business", tuition: 4103000 }],
         scholarship: ["IELTS 8.0 / TOEFL 112 → 80% off", "IELTS 7.0 / TOEFL 95 → 50% off", "IELTS 5.5 / TOEFL 59 → 30% off"],
         maxScholarshipPct: 80,
-      },
-      {
-        level: "Language program",
-        label: "Korean Language Program (KAP)",
-        visa: "Immigration VIN (D-4-1)",
-        requirements: ["TOPIK 2 or Korean Level 2+", "GPA 2.8/4.0", "Education gap ≤ 3 yrs"],
-        language: "topik",
-        schedule: ["Apply until Jul 15, 2026"],
-        majors: [
-          {
-            name: "Korean Language Studies",
-            tuition: 1450000,
-            tuitionNote: "One year (4 semesters) paid upfront",
-          },
-        ],
-        scholarship: [],
-        maxScholarshipPct: null,
       },
     ],
   },
@@ -647,7 +626,7 @@ export const koreaUniversities: KoreaUniversity[] = [
     region: "Other regions",
     whyChoose: [
       "Every undergraduate freshman gets at least 40% off, rising to 70% at IELTS 7.5.",
-      "A master's in Management or Tourism with no IELTS or TOPIK required.",
+      "A master's in Management or Tourism with no IELTS required.",
       "A D-2 Regional visa option with a lower GPA requirement (3.0).",
     ],
     programs: [
@@ -676,7 +655,7 @@ export const koreaUniversities: KoreaUniversity[] = [
         level: "Master",
         label: "Postgraduate (Master, 3 yrs)",
         visa: "E-Visa (without IELTS)",
-        requirements: ["No IELTS/TOPIK required", "GPA 2.8/4.0", "Education gap ≤ 5 yrs"],
+        requirements: ["No IELTS required", "GPA 2.8/4.0", "Education gap ≤ 5 yrs"],
         language: "none",
         schedule: TBC,
         majors: [
@@ -696,7 +675,7 @@ export const koreaUniversities: KoreaUniversity[] = [
     whyChoose: [
       "The cheapest no-IELTS master's on this list, from ₩3.37M per semester.",
       "50% off for every undergraduate freshman in Agriculture.",
-      "A 2-year Wellness Care (caregiver) track with up to 100% off the first semester at TOPIK 3.",
+      "Both levels on offer: an undergraduate Agriculture degree and master's in Business or Computer Software Engineering.",
     ],
     programs: [
       {
@@ -724,65 +703,6 @@ export const koreaUniversities: KoreaUniversity[] = [
         majors: [{ name: "Agriculture", tuition: 3811500 }],
         scholarship: ["All freshmen: 50% off"],
         maxScholarshipPct: 50,
-      },
-      {
-        level: "Undergraduate",
-        label: "Undergraduate — Caregiver track (2 yrs)",
-        visa: "Immigration VIN",
-        requirements: ["TOPIK 2+", "GPA 3.0/4.0", "Education gap ≤ 5 yrs"],
-        language: "topik",
-        schedule: TBC,
-        majors: [{ name: "Wellness Care", tuition: 3248000 }],
-        scholarship: ["TOPIK 2 → 50% off all semesters", "TOPIK 3 → 100% off 1st semester, then 50% off all semesters"],
-        maxScholarshipPct: 100,
-      },
-    ],
-  },
-  {
-    slug: "baekseok",
-    name: "Baekseok University",
-    city: "Cheonan-si, Chungcheongnam-do",
-    region: "Other regions",
-    whyChoose: [
-      "Every freshman gets 50% off, with extra discounts at TOPIK 3 and above.",
-      "A 4-year Global Senior Care degree for students heading into caregiving.",
-      "Two application rounds: Apr 1 – May 10 and Jun 22 – Jul 5.",
-    ],
-    programs: [
-      {
-        level: "Undergraduate",
-        label: "Undergraduate — Caregiver track (4 yrs)",
-        visa: "Immigration VIN",
-        requirements: ["TOPIK 2+", "GPA 2.8/4.0", "Education gap ≤ 3 yrs"],
-        language: "topik",
-        schedule: ["Round 1: Apr 1 – May 10", "Round 2: Jun 22 – Jul 5"],
-        majors: [{ name: "Global Senior Care", tuition: 3908000 }],
-        scholarship: ["All freshmen: 50% off", "TOPIK 3 → +30%", "TOPIK 4 → +40%", "TOPIK 5 → +45%", "TOPIK 6 → +50%"],
-        maxScholarshipPct: 50,
-      },
-    ],
-  },
-  {
-    slug: "chosun-college",
-    name: "Chosun College of Science & Technology",
-    city: "Gwangju",
-    region: "Other regions",
-    whyChoose: [
-      "The lowest undergraduate fee on this list: ₩3.03M per semester.",
-      "Every freshman gets ₩1,000,000 off, and TOPIK 4 means 100% off.",
-      "A 2-year program, so a shorter route to a qualification.",
-    ],
-    programs: [
-      {
-        level: "Undergraduate",
-        label: "Undergraduate (2 yrs)",
-        visa: "Root-Korean (CoA at local embassy)",
-        requirements: ["TOPIK 2+", "GPA 3.2/4.0", "Education gap ≤ 3 yrs"],
-        language: "topik",
-        schedule: ["Round 1: May 4–15", "Round 2: Jun 1–12"],
-        majors: [{ name: "Mechanical Convergence", tuition: 3033000 }],
-        scholarship: ["All freshmen: ₩1,000,000 scholarship", "TOPIK 3 → 50% off", "TOPIK 4 → 100% off"],
-        maxScholarshipPct: 100,
       },
     ],
   },
@@ -1047,10 +967,6 @@ export function lowestIelts(uni: KoreaUniversity): number | null {
 
 export function hasNoIeltsOption(uni: KoreaUniversity): boolean {
   return uni.programs.some((p) => p.majors.some((m) => majorLanguage(p, m) === "none"));
-}
-
-export function hasTopikRoute(uni: KoreaUniversity): boolean {
-  return uni.programs.some((p) => p.language === "topik");
 }
 
 export function levelsOffered(uni: KoreaUniversity): StudyLevel[] {

@@ -16,7 +16,7 @@ export default function ProcessTeaser() {
             light
             eyebrow="The journey"
             title="Six stages. One destination."
-            description="From your first free consultation to the day you board — every stage is planned before it starts."
+            description="From your first consultation (every one is free) to the day you board — every stage is planned before it starts."
           />
           <Link href="/process" className="btn-ghost-inverse shrink-0">
             See full process <ArrowUpRight size={16} />

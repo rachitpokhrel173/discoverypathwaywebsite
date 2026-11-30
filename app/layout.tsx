@@ -167,8 +167,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "10:00",
-        closes: "17:00",
+        opens: "06:00",
+        closes: "18:00",
       },
     ],
     sameAs: [siteConfig.social.facebook, siteConfig.social.instagram, siteConfig.social.tiktok],

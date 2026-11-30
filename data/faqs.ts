@@ -83,6 +83,6 @@ export const faqs: FAQItem[] = [
     category: "Costs & Scholarships",
     question: "Do you charge a consultation fee?",
     answer:
-      "No — the initial consultation is free. Service fees apply only once you decide to proceed with application processing, and are explained transparently before you commit to anything.",
+      "No — every consultation is free, not just the first one. Service fees apply only once you decide to proceed with application processing, and are explained transparently before you commit to anything.",
   },
 ];

@@ -20,7 +20,7 @@ export default function ContactPage() {
         <div className="mt-6">
           <SectionHeading
             eyebrow="Get in touch"
-            title="Your first consultation is free."
+            title="Every consultation is free."
             description="Tell us where you'd like to study and when — we'll respond within one business day with honest, specific guidance."
           />
         </div>

@@ -283,7 +283,7 @@ export const profileCommitments: string[] = [
 ];
 
 export const profileCtaChecks: string[] = [
-  "Free first consultation",
+  "All consultations free",
   "Realistic destination shortlist",
   "Full cost breakdown up front",
   "In-house IELTS, PTE & Japanese classes",

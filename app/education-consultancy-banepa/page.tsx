@@ -1,6 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, MapPin, Phone, Clock, ShieldCheck, GraduationCap, BookOpen, FileCheck } from "lucide-react";
+import {
+  ArrowRight,
+  MapPin,
+  Phone,
+  Clock,
+  ShieldCheck,
+  GraduationCap,
+  BookOpen,
+  FileCheck,
+  Landmark,
+  Users,
+  Award,
+  Building2,
+  TrendingUp,
+  BadgeCheck,
+  HelpCircle,
+} from "lucide-react";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Breadcrumbs from "@/components/shared/Breadcrumbs";
@@ -25,7 +41,7 @@ const faqs = [
   },
   {
     question: `Where is ${siteConfig.name} located in Banepa?`,
-    answer: `The office is at ${siteConfig.address}. It is open Sunday to Friday, 10:00 AM to 5:00 PM. Phone: ${siteConfig.phone}.`,
+    answer: `The office is at ${siteConfig.address}. It is open Sunday to Friday, 6:00 AM to 6:00 PM. Phone: ${siteConfig.phone}.`,
   },
   {
     question: `Which countries does ${siteConfig.name} help students go to?`,
@@ -39,12 +55,16 @@ const faqs = [
   {
     question: "Do I need to go to Kathmandu to apply for a student visa?",
     answer:
-      "No. Counselling, test preparation, document processing, university applications and visa filing are all handled from the Banepa office, so students from Banepa, Dhulikhel, Panauti and the rest of Kavrepalanchok do not need to travel to Kathmandu for each step.",
+      "No. Counselling, test preparation, document processing, university applications and visa filing are all handled from the Banepa office, so students from Banepa, Dhulikhel, Panauti and the rest of Kavrepalanchok do not need to travel to Kathmandu for each step. We also work with students from every other part of Nepal.",
   },
   {
-    question: "Is the first consultation free?",
+    question: "Do you only help students from Banepa and Kavrepalanchok?",
+    answer: `No. ${siteConfig.name} helps students from all over Nepal. Our office is in Banepa, but students come to us from across the country.`,
+  },
+  {
+    question: "Are consultations free?",
     answer:
-      "Yes. The first consultation is free. A counsellor reviews your academic background, budget and goals and suggests realistic country and university options.",
+      "Yes. Every consultation is free, not just the first one, so you can come back as often as you need. A counsellor reviews your academic background, budget and goals and suggests realistic country and university options.",
   },
 ];
 
@@ -53,6 +73,25 @@ const services = [
   { icon: BookOpen, title: "IELTS, PTE & Japanese classes", text: "Taught in-house in Banepa. British Council IELTS registration on site." },
   { icon: FileCheck, title: "Documents & visa filing", text: "Admission forms, financial documents, SOPs and visa applications prepared in one place." },
   { icon: ShieldCheck, title: "Honest disclosure", text: "Previous visa refusals are declared and addressed, never hidden." },
+];
+
+const credentials = [
+  { icon: Landmark, title: "Government registered", text: "Registered with the Bagmati Province Government." },
+  { icon: Users, title: "ECAN & KECAN member", text: "Member of the Education Consultancy Association of Nepal and KECAN." },
+  { icon: Award, title: "British Council IELTS centre", text: "Authorised British Council IELTS registration centre." },
+  { icon: BadgeCheck, title: "IDP top performer", text: "IDP IELTS top-performing partner for Banepa." },
+  {
+    icon: Building2,
+    title: "Korean university partner",
+    text: "Authorised recruitment partner of Far East University and authorised representative of Gimhae University.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Track record",
+    text: `${siteConfig.stats.successRate}% visa success rate and ${siteConfig.stats.universityPartners}+ university partnerships.`,
+  },
+  { icon: GraduationCap, title: "TITI-trained counsellors", text: "Counsellors trained by the Training Institute for Technical Instruction." },
+  { icon: ShieldCheck, title: "Documents you can check", text: "Every registration and partnership certificate is published on our site." },
 ];
 
 export default function BanepaConsultancyPage() {
@@ -73,16 +112,17 @@ export default function BanepaConsultancyPage() {
       <div className="bg-ink pb-14 pt-8 sm:pb-20">
         <Container>
           <Breadcrumbs items={[{ label: "Education Consultancy in Banepa" }]} />
-          <div className="mt-6 max-w-3xl">
+          <div className="mt-6 grid items-center gap-10 lg:grid-cols-[1.4fr_1fr] xl:gap-16">
+          <div>
             <span className="mono-label mb-4 inline-block text-brass-light">Banepa · Kavrepalanchok</span>
             <h1 className="text-4xl text-paper sm:text-5xl">
               Education consultancy in Banepa for students going abroad
             </h1>
             <p className="mt-5 text-base leading-relaxed text-paper/70 sm:text-lg">
               {siteConfig.name} is a government-registered, ECAN-member study abroad consultancy on
-              Tindobato Margh, Banepa-8. We help students from Banepa, Dhulikhel, Panauti and across
-              Kavrepalanchok apply to universities in South Korea, Japan, Australia, the UK, Canada, the
-              USA, Germany and Finland, without needing to travel to Kathmandu.
+              Tindobato Margh, Banepa-8. We help students from all over Nepal apply to universities in South Korea, Japan,
+              Australia, the UK, Canada, the USA, Germany and Finland. Students from Banepa, Dhulikhel,
+              Panauti and across Kavrepalanchok can do every step locally, without travelling to Kathmandu.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/contact" className="btn-primary">
@@ -92,6 +132,28 @@ export default function BanepaConsultancyPage() {
                 <Phone size={16} /> {siteConfig.phone}
               </a>
             </div>
+          </div>
+
+          <aside className="rounded-pass border border-paper/15 bg-ink-soft p-6 sm:p-8">
+            <p className="mono-label text-brass-light">At a glance</p>
+            <dl className="mt-5 grid grid-cols-2 gap-4">
+              {[
+                { value: `${siteConfig.stats.successRate}%`, label: "Visa success rate" },
+                { value: `${siteConfig.stats.universityPartners}+`, label: "University partners" },
+                { value: "8", label: "Study destinations" },
+                { value: "Free", label: "Every consultation" },
+              ].map((s) => (
+                <div key={s.label} className="rounded-xl bg-paper/5 p-4">
+                  <dt className="text-xs text-paper/60">{s.label}</dt>
+                  <dd className="mt-1 font-display text-2xl text-paper sm:text-3xl">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-6 space-y-3 border-t border-paper/10 pt-5 text-sm text-paper/75">
+              <p className="flex items-start gap-3"><MapPin size={16} className="mt-0.5 shrink-0 text-brass-light" /> {siteConfig.address}</p>
+              <p className="flex items-start gap-3"><Clock size={16} className="mt-0.5 shrink-0 text-brass-light" /> Sunday–Friday, 6:00 AM – 6:00 PM</p>
+            </div>
+          </aside>
           </div>
         </Container>
       </div>
@@ -103,15 +165,17 @@ export default function BanepaConsultancyPage() {
             title="Registered, accredited, and local"
             className="mb-8"
           />
-          <ul className="grid max-w-4xl gap-3 text-sm leading-relaxed text-ink-60 sm:text-base">
-            <li>• Registered with the Bagmati Province Government.</li>
-            <li>• Member of ECAN (Education Consultancy Association of Nepal) and KECAN.</li>
-            <li>• Authorised British Council IELTS registration centre.</li>
-            <li>• IDP IELTS top-performing partner for Banepa.</li>
-            <li>• Authorised recruitment partner of Far East University and authorised representative of Gimhae University, South Korea.</li>
-            <li>• {siteConfig.stats.successRate}% visa success rate and {siteConfig.stats.universityPartners}+ university partnerships.</li>
-            <li>• Counsellors trained by TITI (Training Institute for Technical Instruction).</li>
-          </ul>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {credentials.map(({ icon: Icon, title, text }) => (
+              <div key={title} className="rounded-pass border border-ink/10 bg-paper-dim/50 p-6 transition-shadow hover:shadow-stamp">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brass/10">
+                  <Icon size={20} className="text-brass-dark" />
+                </div>
+                <h3 className="mt-4 font-body text-base font-semibold text-ink">{title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-60">{text}</p>
+              </div>
+            ))}
+          </div>
           <p className="mt-6 text-sm text-ink-60">
             See the documents yourself on our{" "}
             <Link href="/certificates" className="underline text-brass-dark hover:text-ink">certificates page</Link>.
@@ -151,14 +215,14 @@ export default function BanepaConsultancyPage() {
             <SectionHeading eyebrow="Visit us" title="Find our Banepa office" />
             <div className="mt-6 space-y-4 text-sm text-ink-60 sm:text-base">
               <p className="flex items-start gap-3"><MapPin size={18} className="mt-0.5 shrink-0 text-brass-dark" /> {siteConfig.address}</p>
-              <p className="flex items-start gap-3"><Clock size={18} className="mt-0.5 shrink-0 text-brass-dark" /> Sunday–Friday, 10:00 AM – 5:00 PM</p>
+              <p className="flex items-start gap-3"><Clock size={18} className="mt-0.5 shrink-0 text-brass-dark" /> Sunday–Friday, 6:00 AM – 6:00 PM</p>
               <p className="flex items-start gap-3"><Phone size={18} className="mt-0.5 shrink-0 text-brass-dark" /> <a href={`tel:${siteConfig.phone}`} className="hover:text-brass-dark">{siteConfig.phone}</a></p>
             </div>
           </div>
           <iframe
             title={`${siteConfig.name} office location in Banepa`}
             src="https://www.google.com/maps?q=27.630841,85.5190126&output=embed"
-            className="h-72 w-full rounded-pass border border-ink/10"
+            className="h-80 w-full rounded-pass border border-ink/10 lg:h-full lg:min-h-[320px]"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />
@@ -168,11 +232,14 @@ export default function BanepaConsultancyPage() {
       <section className="section-pad bg-paper-dim">
         <Container>
           <SectionHeading eyebrow="FAQ" title="Questions students in Banepa ask us" className="mb-8" />
-          <div className="max-w-3xl space-y-6">
+          <div className="grid gap-5 lg:grid-cols-2">
             {faqs.map((f) => (
-              <div key={f.question}>
-                <h3 className="text-lg text-ink">{f.question}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-60 sm:text-base">{f.answer}</p>
+              <div key={f.question} className="rounded-pass border border-ink/10 bg-paper p-6 sm:p-7">
+                <h3 className="flex items-start gap-3 text-lg leading-snug text-ink">
+                  <HelpCircle size={20} className="mt-0.5 shrink-0 text-brass-dark" />
+                  {f.question}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink-60 sm:text-base">{f.answer}</p>
               </div>
             ))}
           </div>

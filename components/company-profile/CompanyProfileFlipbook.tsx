@@ -233,7 +233,7 @@ function buildPages(contents: { i: number; title: string }[]): ProfilePage[] {
             <div className="dpcp-note dpcp-note--cyan">
               <h4>Who we serve</h4>
               <p>
-                Students and families across Kavrepalanchok and the wider Bagmati province, and partner institutions
+                Students and families from all over Nepal, and partner institutions
                 abroad who need reliably prepared, verified applicant files from Nepal.
               </p>
             </div>

@@ -100,8 +100,8 @@ export default function AboutPage() {
               <MapPin size={24} className="text-brass-dark" />
               <h3 className="mt-3 text-lg text-ink">Rooted in Kavrepalanchok</h3>
               <p className="mt-2 text-sm text-ink-60">
-                Based in Banepa, serving students across the district without requiring a trip to
-                Kathmandu for every step.
+                Based in Banepa and serving students from all over Nepal. Students in Kavrepalanchok
+                never need a trip to Kathmandu for any step.
               </p>
             </div>
           </div>

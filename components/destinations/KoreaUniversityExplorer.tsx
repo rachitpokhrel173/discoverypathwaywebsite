@@ -1,13 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import {
+  ArrowRight,
   CalendarDays,
   Check,
-  ChevronDown,
   GraduationCap,
   Languages,
   MapPin,
+  Maximize2,
   Percent,
   Plus,
   Scale,
@@ -20,7 +23,6 @@ import {
   formatKRW,
   formatKRWShort,
   hasNoIeltsOption,
-  hasTopikRoute,
   koreaUniversities,
   levelsOffered,
   lowestIelts,
@@ -37,7 +39,7 @@ import {
   type StudyLevel,
 } from "@/data/koreaUniversities";
 
-type LanguageFilter = "all" | "ielts" | "none" | "topik";
+type LanguageFilter = "all" | "ielts" | "none";
 type SortKey = "tuition" | "scholarship" | "name";
 
 const MAX_COMPARE = 3;
@@ -50,10 +52,9 @@ const budgetOptions = [
 ];
 
 const languageOptions: { value: LanguageFilter; label: string }[] = [
-  { value: "all", label: "Any language route" },
+  { value: "all", label: "Any" },
   { value: "ielts", label: "I have IELTS" },
   { value: "none", label: "No IELTS needed" },
-  { value: "topik", label: "TOPIK / Korean route" },
 ];
 
 const selectClass =
@@ -103,7 +104,6 @@ function languageSummary(uni: KoreaUniversity): string {
   const ielts = lowestIelts(uni);
   if (ielts !== null) parts.push(`IELTS ${ielts.toFixed(1)}+`);
   if (hasNoIeltsOption(uni)) parts.push("No-IELTS option");
-  if (hasTopikRoute(uni)) parts.push("TOPIK route");
   if (!parts.length) parts.push("Ask us");
   return parts.join(" · ");
 }
@@ -117,6 +117,9 @@ export default function KoreaUniversityExplorer() {
   const [budget, setBudget] = useState("all");
   const [sort, setSort] = useState<SortKey>("tuition");
   const [compare, setCompare] = useState<string[]>([]);
+  const [openSlug, setOpenSlug] = useState<string | null>(null);
+  const openUni = koreaUniversities.find((u) => u.slug === openSlug) ?? null;
+  const closeModal = useCallback(() => setOpenSlug(null), []);
 
   const results = useMemo(() => {
     const budgetValue = budget === "all" ? null : Number(budget);
@@ -236,7 +239,7 @@ export default function KoreaUniversityExplorer() {
             </div>
             <div>
               <label htmlFor="ku-language" className={labelClass}>
-                English / Korean
+                English test
               </label>
               <select id="ku-language" value={language} onChange={(e) => setLanguage(e.target.value as LanguageFilter)} className={selectClass}>
                 {languageOptions.map((o) => (
@@ -300,6 +303,7 @@ export default function KoreaUniversityExplorer() {
                   selected={compare.includes(uni.slug)}
                   compareFull={compare.length >= MAX_COMPARE}
                   onToggleCompare={() => toggleCompare(uni.slug)}
+                  onOpen={() => setOpenSlug(uni.slug)}
                 />
               ))}
             </div>
@@ -327,6 +331,19 @@ export default function KoreaUniversityExplorer() {
       ) : (
         <CompareView selected={compare} setSelected={setCompare} onBrowse={() => setView("browse")} />
       )}
+
+      <AnimatePresence>
+        {openUni && (
+          <UniversityModal
+            key={openUni.slug}
+            uni={openUni}
+            selected={compare.includes(openUni.slug)}
+            compareFull={compare.length >= MAX_COMPARE}
+            onToggleCompare={() => toggleCompare(openUni.slug)}
+            onClose={closeModal}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -338,16 +355,15 @@ function UniversityCard({
   selected,
   compareFull,
   onToggleCompare,
+  onOpen,
 }: {
   uni: KoreaUniversity;
   selected: boolean;
   compareFull: boolean;
   onToggleCompare: () => void;
+  onOpen: () => void;
 }) {
-  const [open, setOpen] = useState(false);
-  const fromTuition = tuitionFrom(uni.programs);
-  const scholarship = maxScholarship(uni);
-  const panelId = `programs-${uni.slug}`;
+  const majorCount = uni.programs.reduce((n, p) => n + p.majors.length, 0);
 
   return (
     <article
@@ -359,50 +375,19 @@ function UniversityCard({
       <header className="flex items-start justify-between gap-4">
         <div>
           <h3 className="font-display text-xl leading-tight text-ink sm:text-2xl">
-            {uni.name}
+            <button onClick={onOpen} className="text-left hover:text-brass-dark">
+              {uni.name}
+            </button>
             {uni.shortName && <span className="ml-2 align-middle font-mono text-xs text-ink-60">{uni.shortName}</span>}
           </h3>
           <p className="mt-1 flex items-center gap-1.5 text-sm text-ink-60">
             <MapPin size={14} className="text-brass-dark" /> {uni.city}
           </p>
         </div>
-        <button
-          onClick={onToggleCompare}
-          disabled={!selected && compareFull}
-          aria-pressed={selected}
-          title={!selected && compareFull ? `You can compare up to ${MAX_COMPARE} universities` : undefined}
-          className={cn(
-            "flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40",
-            selected ? "border-brass bg-brass text-paper" : "border-ink/15 text-ink hover:border-brass hover:text-brass-dark"
-          )}
-        >
-          {selected ? <Check size={14} /> : <Plus size={14} />}
-          {selected ? "Comparing" : "Compare"}
-        </button>
+        <CompareToggle selected={selected} disabled={!selected && compareFull} onToggle={onToggleCompare} />
       </header>
 
-      <dl className="mt-5 grid grid-cols-3 gap-2 rounded-xl bg-paper-dim p-3 text-center">
-        <div>
-          <dt className="mono-label text-[10px] text-ink-60">Tuition from</dt>
-          <dd className="mt-1 text-sm font-semibold text-ink">
-            {fromTuition.value !== null ? formatKRWShort(fromTuition.value) : "Ask us"}
-            <span className="block text-[11px] font-normal text-ink-60">
-              {fromTuition.afterScholarship ? "after scholarship" : "per semester"}
-            </span>
-          </dd>
-        </div>
-        <div>
-          <dt className="mono-label text-[10px] text-ink-60">Scholarship</dt>
-          <dd className="mt-1 text-sm font-semibold text-ink">
-            {scholarship !== null ? `Up to ${scholarship}%` : "Ask us"}
-            <span className="block text-[11px] font-normal text-ink-60">1st semester</span>
-          </dd>
-        </div>
-        <div>
-          <dt className="mono-label text-[10px] text-ink-60">Language</dt>
-          <dd className="mt-1 text-xs font-semibold leading-snug text-ink">{languageSummary(uni)}</dd>
-        </div>
-      </dl>
+      <StatStrip uni={uni} className="mt-5" />
 
       <div className="mt-4 flex flex-wrap gap-1.5">
         {levelsOffered(uni).map((l) => (
@@ -412,38 +397,237 @@ function UniversityCard({
         ))}
       </div>
 
-      <div className="mt-5">
-        <p className="mono-label flex items-center gap-1.5 text-brass-dark">
-          <Sparkles size={13} /> Why choose {uni.shortName ?? uni.name.split(" ")[0]}
-        </p>
-        <ul className="mt-2 space-y-1.5">
-          {uni.whyChoose.map((w) => (
-            <li key={w} className="flex gap-2 text-sm leading-relaxed text-ink/80">
-              <Check size={15} className="mt-0.5 shrink-0 text-route" />
-              {w}
-            </li>
-          ))}
-        </ul>
-      </div>
+      <WhyChoose uni={uni} className="mt-5 flex-1" />
 
       <button
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        aria-controls={panelId}
-        className="mt-5 flex min-h-[44px] items-center justify-between rounded-lg border-t border-dashed border-ink/15 pt-3 text-sm font-semibold text-ink hover:text-brass-dark"
+        onClick={onOpen}
+        aria-haspopup="dialog"
+        className="mt-5 flex min-h-[48px] items-center justify-between gap-3 rounded-xl bg-ink px-5 text-sm font-semibold text-paper transition-colors hover:bg-brass-dark"
       >
-        {open ? "Hide" : "View"} programs, fees &amp; scholarships
-        <ChevronDown size={18} className={cn("transition-transform", open && "rotate-180")} />
+        <span>
+          View programs, fees &amp; scholarships
+          <span className="ml-2 font-normal text-paper/60">
+            {majorCount} {majorCount === 1 ? "course" : "courses"}
+          </span>
+        </span>
+        <Maximize2 size={16} />
       </button>
-
-      {open && (
-        <div id={panelId} className="mt-3 space-y-5">
-          {uni.programs.map((p, i) => (
-            <ProgramBlock key={`${p.label}-${i}`} program={p} />
-          ))}
-        </div>
-      )}
     </article>
+  );
+}
+
+function CompareToggle({
+  selected,
+  disabled,
+  onToggle,
+  inverse = false,
+}: {
+  selected: boolean;
+  disabled: boolean;
+  onToggle: () => void;
+  inverse?: boolean;
+}) {
+  return (
+    <button
+      onClick={onToggle}
+      disabled={disabled}
+      aria-pressed={selected}
+      title={disabled ? `You can compare up to ${MAX_COMPARE} universities` : undefined}
+      className={cn(
+        "flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40",
+        selected
+          ? "border-brass bg-brass text-paper"
+          : inverse
+            ? "border-paper/30 text-paper hover:border-paper"
+            : "border-ink/15 text-ink hover:border-brass hover:text-brass-dark"
+      )}
+    >
+      {selected ? <Check size={14} /> : <Plus size={14} />}
+      {selected ? "Comparing" : "Compare"}
+    </button>
+  );
+}
+
+function StatStrip({ uni, className }: { uni: KoreaUniversity; className?: string }) {
+  const fromTuition = tuitionFrom(uni.programs);
+  const scholarship = maxScholarship(uni);
+  return (
+    <dl className={cn("grid grid-cols-3 gap-2 rounded-xl bg-paper-dim p-3 text-center", className)}>
+      <div>
+        <dt className="mono-label text-[10px] text-ink-60">Tuition from</dt>
+        <dd className="mt-1 text-sm font-semibold text-ink sm:text-base">
+          {fromTuition.value !== null ? formatKRWShort(fromTuition.value) : "Ask us"}
+          <span className="block text-[11px] font-normal text-ink-60">
+            {fromTuition.afterScholarship ? "after scholarship" : "per semester"}
+          </span>
+        </dd>
+      </div>
+      <div>
+        <dt className="mono-label text-[10px] text-ink-60">Scholarship</dt>
+        <dd className="mt-1 text-sm font-semibold text-ink sm:text-base">
+          {scholarship !== null ? `Up to ${scholarship}%` : "Ask us"}
+          <span className="block text-[11px] font-normal text-ink-60">1st semester</span>
+        </dd>
+      </div>
+      <div>
+        <dt className="mono-label text-[10px] text-ink-60">English</dt>
+        <dd className="mt-1 text-xs font-semibold leading-snug text-ink sm:text-sm">{languageSummary(uni)}</dd>
+      </div>
+    </dl>
+  );
+}
+
+function WhyChoose({ uni, className }: { uni: KoreaUniversity; className?: string }) {
+  return (
+    <div className={className}>
+      <p className="mono-label flex items-center gap-1.5 text-brass-dark">
+        <Sparkles size={13} /> Why choose {uni.shortName ?? uni.name.split(" ")[0]}
+      </p>
+      <ul className="mt-2 space-y-1.5">
+        {uni.whyChoose.map((w) => (
+          <li key={w} className="flex gap-2 text-sm leading-relaxed text-ink/80">
+            <Check size={15} className="mt-0.5 shrink-0 text-route" />
+            {w}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// ---------- details popup ----------
+
+function UniversityModal({
+  uni,
+  selected,
+  compareFull,
+  onToggleCompare,
+  onClose,
+}: {
+  uni: KoreaUniversity;
+  selected: boolean;
+  compareFull: boolean;
+  onToggleCompare: () => void;
+  onClose: () => void;
+}) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const titleId = `uni-modal-${uni.slug}`;
+
+  useEffect(() => {
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const { overflow } = document.body.style;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (e.key !== "Tab" || !panelRef.current) return;
+      const focusable = panelRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), select, input, [tabindex]:not([tabindex="-1"])'
+      );
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = overflow;
+      previouslyFocused?.focus();
+    };
+  }, [onClose]);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+      onClick={onClose}
+      className="fixed inset-0 z-[90] flex items-end justify-center bg-ink/70 backdrop-blur-sm sm:items-center sm:p-6"
+    >
+      <motion.div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        initial={{ y: 40, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        exit={{ y: 40, opacity: 0 }}
+        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+        onClick={(e) => e.stopPropagation()}
+        className="flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-t-pass bg-paper shadow-panel sm:max-h-[90vh] sm:rounded-pass"
+      >
+        <header className="flex items-start justify-between gap-4 bg-ink px-5 py-5 text-paper sm:px-8">
+          <div>
+            <p className="mono-label flex items-center gap-1.5 text-brass-light">
+              <MapPin size={13} /> {uni.city} · {regionLabels[uni.region]}
+            </p>
+            <h2 id={titleId} className="mt-2 font-display text-2xl leading-tight text-paper sm:text-3xl">
+              {uni.name}
+              {uni.shortName && <span className="ml-3 align-middle font-mono text-sm text-paper/60">{uni.shortName}</span>}
+            </h2>
+          </div>
+          <div className="flex shrink-0 items-center gap-2">
+            <CompareToggle selected={selected} disabled={!selected && compareFull} onToggle={onToggleCompare} inverse />
+            <button
+              ref={closeRef}
+              onClick={onClose}
+              aria-label="Close"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-paper/10 hover:bg-paper/20"
+            >
+              <X size={20} />
+            </button>
+          </div>
+        </header>
+
+        <div className="overflow-y-auto px-5 py-6 sm:px-8 sm:py-8">
+          <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
+            <div className="space-y-4">
+              <StatStrip uni={uni} />
+              <div className="flex flex-wrap gap-1.5">
+                {levelsOffered(uni).map((l) => (
+                  <span key={l} className="rounded-full border border-ink/15 px-3 py-1 text-xs text-ink">
+                    {l}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <WhyChoose uni={uni} className="rounded-xl border border-route/20 bg-route/5 p-4" />
+          </div>
+
+          <h3 className="mt-8 font-display text-xl text-ink">
+            Programs &amp; fees <span className="font-body text-sm text-ink-60">({uni.programs.length})</span>
+          </h3>
+          <div className={cn("mt-4 grid items-start gap-5", uni.programs.length > 1 && "lg:grid-cols-2")}>
+            {uni.programs.map((p, i) => (
+              <ProgramBlock key={`${p.label}-${i}`} program={p} />
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-xl bg-paper-dim p-5 sm:flex-row sm:items-center">
+            <p className="max-w-xl text-xs leading-relaxed text-ink-60">
+              Tuition is per semester in Korean won, before scholarship unless marked. Fees, requirements and dates
+              change each cycle, so confirm with a counsellor before you apply.
+            </p>
+            <Link href="/contact" className="btn-primary shrink-0">
+              Ask about {uni.shortName ?? uni.name.split(" ")[0]} <ArrowRight size={16} />
+            </Link>
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
   );
 }
 
@@ -587,7 +771,6 @@ function CompareView({
       },
     },
     { label: "No-IELTS option", values: (u) => ({ text: hasNoIeltsOption(u) ? "Yes" : "No" }) },
-    { label: "TOPIK / Korean route", values: (u) => ({ text: hasTopikRoute(u) ? "Yes" : "No" }) },
     { label: "Visa routes", values: (u) => ({ text: Array.from(new Set(u.programs.map((p) => p.visa))).join("; ") }) },
   ];
 

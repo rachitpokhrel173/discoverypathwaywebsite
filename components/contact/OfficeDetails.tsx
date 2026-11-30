@@ -60,7 +60,7 @@ export default function OfficeDetails() {
           <Clock size={18} className="mt-0.5 shrink-0 text-brass-dark" />
           <div>
             <p className="text-sm font-semibold text-ink">Office Hours</p>
-            <p className="text-sm text-ink-60">Sunday – Friday, 10:00 AM – 5:00 PM</p>
+            <p className="text-sm text-ink-60">Sunday – Friday, 6:00 AM – 6:00 PM</p>
           </div>
         </div>
       </div>

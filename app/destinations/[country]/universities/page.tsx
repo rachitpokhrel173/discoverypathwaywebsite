@@ -18,7 +18,7 @@ export function generateStaticParams() {
   return SUPPORTED.map((country) => ({ country }));
 }
 
-const description = `Compare ${koreaUniversities.length} South Korean universities we work with: tuition per semester, IELTS and TOPIK requirements, scholarships and 2026 application dates.`;
+const description = `Compare ${koreaUniversities.length} South Korean universities we work with: tuition per semester, IELTS requirements, scholarships and 2026 application dates.`;
 
 export const metadata: Metadata = {
   title: "South Korea Universities — Fees, Requirements & Scholarships",
@@ -64,7 +64,7 @@ export default async function UniversitiesPage({ params }: { params: Promise<{ c
         <Container className="flex flex-col items-center gap-5 text-center">
           <h2 className="max-w-xl text-2xl text-paper sm:text-3xl">Not sure which university fits you?</h2>
           <p className="max-w-lg text-paper/80">
-            Tell us your grades, IELTS or TOPIK score and budget. We&rsquo;ll shortlist the universities you can get into
+            Tell us your grades, IELTS score and budget. We&rsquo;ll shortlist the universities you can get into
             and the scholarships you qualify for.
           </p>
           <Link href="/contact" className="btn-secondary border-transparent bg-ink text-paper hover:bg-ink/85 hover:text-paper">
