@@ -130,7 +130,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       { "@type": "Person", "@id": `${siteConfig.url}/team#amit-neupane`, name: "Amit Neupane", jobTitle: "Founder & Chief Executive Officer" },
       { "@type": "Person", "@id": `${siteConfig.url}/team#suman-gautam`, name: "Suman Kumar Gautam", jobTitle: "Founder & Managing Director" },
     ],
-    hasMap: "https://www.google.com/maps?q=27.630841,85.5190126",
+    hasMap: siteConfig.mapUrl,
     areaServed: [
       { "@type": "City", name: "Banepa" },
       { "@type": "City", name: "Dhulikhel" },

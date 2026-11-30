@@ -7,7 +7,7 @@ export default function OfficeDetails() {
       <div className="overflow-hidden rounded-pass border border-ink/10">
         <iframe
           title="Discovery Pathway office location"
-          src="https://www.google.com/maps?q=Banepa,Kavrepalanchok,Nepal&output=embed"
+          src={siteConfig.mapEmbedUrl}
           width="100%"
           height="280"
           style={{ border: 0 }}
@@ -22,6 +22,14 @@ export default function OfficeDetails() {
           <div>
             <p className="text-sm font-semibold text-ink">Office</p>
             <p className="text-sm text-ink-60">{siteConfig.address}</p>
+            <a
+              href={siteConfig.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 inline-block text-sm font-medium text-brass-dark underline-offset-2 hover:underline"
+            >
+              Get directions on Google Maps →
+            </a>
           </div>
         </div>
         <div className="flex items-start gap-3">

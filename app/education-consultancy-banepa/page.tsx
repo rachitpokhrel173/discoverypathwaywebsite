@@ -214,14 +214,14 @@ export default function BanepaConsultancyPage() {
           <div>
             <SectionHeading eyebrow="Visit us" title="Find our Banepa office" />
             <div className="mt-6 space-y-4 text-sm text-ink-60 sm:text-base">
-              <p className="flex items-start gap-3"><MapPin size={18} className="mt-0.5 shrink-0 text-brass-dark" /> {siteConfig.address}</p>
+              <p className="flex items-start gap-3"><MapPin size={18} className="mt-0.5 shrink-0 text-brass-dark" /> <a href={siteConfig.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-brass-dark">{siteConfig.address} <span className="whitespace-nowrap font-medium text-brass-dark">· Get directions →</span></a></p>
               <p className="flex items-start gap-3"><Clock size={18} className="mt-0.5 shrink-0 text-brass-dark" /> Sunday–Friday, 6:00 AM – 6:00 PM</p>
               <p className="flex items-start gap-3"><Phone size={18} className="mt-0.5 shrink-0 text-brass-dark" /> <a href={`tel:${siteConfig.phone}`} className="hover:text-brass-dark">{siteConfig.phone}</a></p>
             </div>
           </div>
           <iframe
             title={`${siteConfig.name} office location in Banepa`}
-            src="https://www.google.com/maps?q=27.630841,85.5190126&output=embed"
+            src={siteConfig.mapEmbedUrl}
             className="h-80 w-full rounded-pass border border-ink/10 lg:h-full lg:min-h-[320px]"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
