@@ -36,6 +36,7 @@ export const primaryNav: NavSection[] = [
       {
         heading: "Tools",
         links: [
+          { label: "Korea Universities", href: "/destinations/south-korea/universities", description: "Fees, scholarships & intakes" },
           { label: "Compare Countries", href: "/destinations/compare", description: "Side-by-side comparison" },
           { label: "Cost Calculator", href: "/tools/cost-calculator", description: "Estimate your budget" },
           { label: "Course Finder", href: "/tools/course-finder", description: "Filter by field & budget" },
@@ -82,6 +83,7 @@ export const primaryNav: NavSection[] = [
 export const footerLinks = {
   services: [
     { label: "Destinations", href: "/destinations" },
+    { label: "Korea Universities", href: "/destinations/south-korea/universities" },
     { label: "Visa & Application Process", href: "/process" },
     { label: "Cost Calculator", href: "/tools/cost-calculator" },
     { label: "Course Finder", href: "/tools/course-finder" },
@@ -97,6 +99,7 @@ export const footerLinks = {
   ],
   company: [
     { label: "About Us", href: "/about" },
+    { label: "Education Consultancy in Banepa", href: "/education-consultancy-banepa" },
     { label: "Our Team", href: "/team" },
     { label: "Contact", href: "/contact" },
     { label: "Privacy Policy", href: "/privacy-policy" },

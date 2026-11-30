@@ -6,6 +6,7 @@ import { siteConfig } from "@/lib/utils";
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
+    "/education-consultancy-banepa",
     "/about",
     "/company-profile",
     "/contact",
@@ -19,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/success-stories",
     "/destinations",
     "/destinations/compare",
+    "/destinations/south-korea/universities",
     "/tools/cost-calculator",
     "/tools/course-finder",
     "/privacy-policy",
@@ -27,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${siteConfig.url}${route}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
-    priority: route === "" ? 1 : 0.8,
+    priority: route === "" ? 1 : route === "/education-consultancy-banepa" ? 0.95 : 0.8,
   }));
 
   const destinationRoutes = destinations.map((d) => ({

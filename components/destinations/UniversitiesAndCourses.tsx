@@ -1,5 +1,6 @@
 import { Destination } from "@/types";
-import { Landmark, BookOpen } from "lucide-react";
+import Link from "next/link";
+import { Landmark, BookOpen, ArrowRight } from "lucide-react";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 
@@ -20,6 +21,11 @@ export default function UniversitiesAndCourses({ destination }: { destination: D
               </li>
             ))}
           </ul>
+          {destination.slug === "south-korea" && (
+            <Link href="/destinations/south-korea/universities" className="btn-primary mt-6">
+              See all universities, fees &amp; scholarships <ArrowRight size={16} />
+            </Link>
+          )}
         </div>
 
         <div>
