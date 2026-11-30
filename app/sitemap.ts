@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 import { destinations } from "@/data/destinations";
 import { resources } from "@/data/resources";
 import { siteConfig } from "@/lib/utils";
+import { testGuides } from "@/data/testGuides";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
@@ -48,5 +49,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...destinationRoutes, ...resourceRoutes];
+  const guideRoutes = testGuides.map((g) => ({
+    url: `${siteConfig.url}/classes/${g.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...destinationRoutes, ...resourceRoutes, ...guideRoutes];
 }

@@ -187,6 +187,12 @@ export default function ClassesPage() {
                     <Link href="/contact" className="btn-primary w-full justify-center">
                       Join the next batch <ArrowRight size={16} />
                     </Link>
+                    <Link
+                      href={`/classes/${c.id}`}
+                      className="btn-secondary w-full justify-center border-paper/30 text-paper hover:border-paper hover:bg-paper hover:text-ink"
+                    >
+                      Full {c.short} score guide
+                    </Link>
                     {c.relatedHref && (
                       <Link
                         href={c.relatedHref}

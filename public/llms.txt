@@ -26,6 +26,10 @@
 - [Study in Japan](https://www.discoverypathway.edu.np/destinations/japan)
 - [Study in Australia](https://www.discoverypathway.edu.np/destinations/australia)
 - [Classes](https://www.discoverypathway.edu.np/classes): IELTS, PTE, Japanese and Korean classes with fees
+- [IELTS score guide](https://www.discoverypathway.edu.np/classes/ielts): raw score to band tables, overall band rounding, calculator
+- [PTE score guide](https://www.discoverypathway.edu.np/classes/pte): PTE to IELTS comparison (Pearson, July 2025)
+- [JLPT guide](https://www.discoverypathway.edu.np/classes/japanese): JLPT levels and pass marks
+- [TOPIK guide](https://www.discoverypathway.edu.np/classes/korean): TOPIK levels and scores
 - [Process](https://www.discoverypathway.edu.np/process): admission and visa steps
 - [FAQ](https://www.discoverypathway.edu.np/faq)
 - [Contact](https://www.discoverypathway.edu.np/contact)
