@@ -6,19 +6,22 @@ import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Breadcrumbs from "@/components/shared/Breadcrumbs";
 import KoreaUniversityExplorer from "@/components/destinations/KoreaUniversityExplorer";
-import { koreaUniversities } from "@/data/koreaUniversities";
+import { getKoreaUniversities } from "@/lib/getKoreaUniversities";
 
 // Only South Korea has a university directory so far. Add a country here
 // (and its data) to publish another one.
 const SUPPORTED = ["south-korea"] as const;
 
 export const dynamicParams = false;
+// Rebuild the page at most once an hour so changes in the Google Sheet show up.
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return SUPPORTED.map((country) => ({ country }));
 }
 
-const description = `Compare ${koreaUniversities.length} South Korean universities we work with: tuition per semester, IELTS requirements, scholarships and 2026 application dates.`;
+const description =
+  "Compare the South Korean universities we work with: tuition per semester, IELTS requirements, scholarships and current application dates.";
 
 export const metadata: Metadata = {
   title: "South Korea Universities — Fees, Requirements & Scholarships",
@@ -33,6 +36,7 @@ export const metadata: Metadata = {
 export default async function UniversitiesPage({ params }: { params: Promise<{ country: string }> }) {
   const { country } = await params;
   if (!(SUPPORTED as readonly string[]).includes(country)) notFound();
+  const { universities, fetchedAt } = await getKoreaUniversities();
 
   return (
     <>
@@ -47,12 +51,12 @@ export default async function UniversitiesPage({ params }: { params: Promise<{ c
           />
           <div className="mt-6 mb-10">
             <SectionHeading
-              eyebrow="South Korea · 2026 intake"
+              eyebrow="South Korea · Partner universities"
               title="Find the right Korean university."
-              description="Fees per semester, entry requirements, scholarships and application rounds for every university we place students at. Filter by level, city, budget or your English score, then compare up to three side by side."
+              description="Fees per semester, entry requirements, scholarships and application rounds for every university we place students at. Filter by level, city, budget or your English score, see which are open for applications, then compare up to three side by side."
             />
           </div>
-          <KoreaUniversityExplorer />
+          <KoreaUniversityExplorer universities={universities} now={fetchedAt} />
           <p className="mt-10 max-w-3xl text-xs leading-relaxed text-ink-60">
             Tuition is shown in Korean won (₩) per semester, before scholarship unless marked otherwise. Scholarship
             figures are for the first semester unless stated. Universities update fees, requirements and dates each

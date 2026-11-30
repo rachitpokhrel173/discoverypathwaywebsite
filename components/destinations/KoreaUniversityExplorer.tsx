@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   CalendarDays,
   Check,
+  Clock,
   GraduationCap,
   Languages,
   MapPin,
@@ -22,14 +23,19 @@ import { cn } from "@/lib/utils";
 import {
   formatKRW,
   formatKRWShort,
+  formatDate,
+  formatRound,
   hasNoIeltsOption,
-  koreaUniversities,
   levelsOffered,
   lowestIelts,
   lowestTuition,
   majorLanguage,
   maxScholarship,
+  programWindow,
   regionLabels,
+  roundStatus,
+  universityWindow,
+  type ProgramWindow,
   regions,
   studyLevels,
   type KoreaProgram,
@@ -43,6 +49,10 @@ type LanguageFilter = "all" | "ielts" | "none";
 type SortKey = "tuition" | "scholarship" | "name";
 
 const MAX_COMPARE = 3;
+
+/** The university list and the current time, shared by every part of the directory. */
+const Directory = createContext<{ universities: KoreaUniversity[]; now: number }>({ universities: [], now: 0 });
+const useDirectory = () => useContext(Directory);
 
 const budgetOptions = [
   { value: "all", label: "Any budget" },
@@ -108,7 +118,18 @@ function languageSummary(uni: KoreaUniversity): string {
   return parts.join(" · ");
 }
 
-export default function KoreaUniversityExplorer() {
+export default function KoreaUniversityExplorer({
+  universities,
+  now: serverNow,
+}: {
+  universities: KoreaUniversity[];
+  /** ISO time the page was generated; replaced by the visitor's clock after load. */
+  now: string;
+}) {
+  const [now, setNow] = useState(() => Date.parse(serverNow));
+  useEffect(() => setNow(Date.now()), []);
+  const directory = useMemo(() => ({ universities, now }), [universities, now]);
+  const [openOnly, setOpenOnly] = useState(false);
   const [view, setView] = useState<"browse" | "compare">("browse");
   const [query, setQuery] = useState("");
   const [level, setLevel] = useState<StudyLevel | "all">("all");
@@ -118,25 +139,26 @@ export default function KoreaUniversityExplorer() {
   const [sort, setSort] = useState<SortKey>("tuition");
   const [compare, setCompare] = useState<string[]>([]);
   const [openSlug, setOpenSlug] = useState<string | null>(null);
-  const openUni = koreaUniversities.find((u) => u.slug === openSlug) ?? null;
+  const openUni = universities.find((u) => u.slug === openSlug) ?? null;
   const closeModal = useCallback(() => setOpenSlug(null), []);
 
   const results = useMemo(() => {
     const budgetValue = budget === "all" ? null : Number(budget);
-    const list = koreaUniversities
+    const list = universities
       .filter((u) => region === "all" || u.region === region)
       .map((u) => filterUniversity(u, { query, level, language, budget: budgetValue }))
-      .filter((u): u is KoreaUniversity => u !== null);
+      .filter((u): u is KoreaUniversity => u !== null)
+      .filter((u) => !openOnly || ["open", "upcoming"].includes(universityWindow(u, now).state));
 
     return list.sort((a, b) => {
       if (sort === "name") return a.name.localeCompare(b.name);
       if (sort === "scholarship") return (maxScholarship(b) ?? -1) - (maxScholarship(a) ?? -1);
       return (tuitionFrom(a.programs).value ?? Infinity) - (tuitionFrom(b.programs).value ?? Infinity);
     });
-  }, [query, level, region, language, budget, sort]);
+  }, [universities, now, openOnly, query, level, region, language, budget, sort]);
 
   const filtersActive =
-    query !== "" || level !== "all" || region !== "all" || language !== "all" || budget !== "all";
+    query !== "" || level !== "all" || region !== "all" || language !== "all" || budget !== "all" || openOnly;
 
   const resetFilters = () => {
     setQuery("");
@@ -144,6 +166,7 @@ export default function KoreaUniversityExplorer() {
     setRegion("all");
     setLanguage("all");
     setBudget("all");
+    setOpenOnly(false);
   };
 
   const toggleCompare = (slug: string) =>
@@ -156,7 +179,7 @@ export default function KoreaUniversityExplorer() {
     );
 
   return (
-    <div>
+    <Directory.Provider value={directory}>
       {/* View switch */}
       <div role="tablist" aria-label="View" className="mb-6 inline-flex rounded-full border border-ink/15 bg-paper-dim p-1">
         <button
@@ -265,13 +288,28 @@ export default function KoreaUniversityExplorer() {
 
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-ink-60" aria-live="polite">
-              <span className="font-semibold text-ink">{results.length}</span> of {koreaUniversities.length} universities
+              <span className="font-semibold text-ink">{results.length}</span> of {universities.length} universities
               {filtersActive && (
                 <button onClick={resetFilters} className="ml-3 text-brass-dark underline-offset-2 hover:underline">
                   Clear filters
                 </button>
               )}
             </p>
+            <div className="flex flex-wrap items-center gap-3">
+            <label
+              className={cn(
+                "flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors",
+                openOnly ? "border-route bg-route/10 text-route-dark" : "border-ink/15 text-ink-60 hover:text-ink"
+              )}
+            >
+              <input
+                type="checkbox"
+                checked={openOnly}
+                onChange={(e) => setOpenOnly(e.target.checked)}
+                className="h-4 w-4 accent-[#2F6F5E]"
+              />
+              Open or opening soon
+            </label>
             <label className="flex items-center gap-2 text-sm text-ink-60">
               Sort by
               <select
@@ -284,6 +322,7 @@ export default function KoreaUniversityExplorer() {
                 <option value="name">Name (A–Z)</option>
               </select>
             </label>
+            </div>
           </div>
 
           {results.length === 0 ? (
@@ -344,7 +383,7 @@ export default function KoreaUniversityExplorer() {
           />
         )}
       </AnimatePresence>
-    </div>
+    </Directory.Provider>
   );
 }
 
@@ -363,6 +402,7 @@ function UniversityCard({
   onToggleCompare: () => void;
   onOpen: () => void;
 }) {
+  const { now } = useDirectory();
   const majorCount = uni.programs.reduce((n, p) => n + p.majors.length, 0);
 
   return (
@@ -387,7 +427,9 @@ function UniversityCard({
         <CompareToggle selected={selected} disabled={!selected && compareFull} onToggle={onToggleCompare} />
       </header>
 
-      <StatStrip uni={uni} className="mt-5" />
+      <WindowBadge window={universityWindow(uni, now)} className="mt-3 self-start" />
+
+      <StatStrip uni={uni} className="mt-4" />
 
       <div className="mt-4 flex flex-wrap gap-1.5">
         {levelsOffered(uni).map((l) => (
@@ -495,6 +537,38 @@ function WhyChoose({ uni, className }: { uni: KoreaUniversity; className?: strin
   );
 }
 
+// ---------- application status ----------
+
+function windowText(w: ProgramWindow): string {
+  switch (w.state) {
+    case "open":
+      return `Open · closes ${formatDate(w.round.end, false)} (${w.daysLeft} ${w.daysLeft === 1 ? "day" : "days"} left)`;
+    case "upcoming":
+      return `Opens ${formatDate(w.round.start ?? w.round.end)}`;
+    case "closed":
+      return "Closed · next intake dates coming soon";
+    default:
+      return "Dates to be announced";
+  }
+}
+
+function WindowBadge({ window: w, className, inverse = false }: { window: ProgramWindow; className?: string; inverse?: boolean }) {
+  const tone =
+    w.state === "open"
+      ? "bg-route/15 text-route-dark"
+      : w.state === "upcoming"
+        ? "bg-sky/20 text-ink"
+        : inverse
+          ? "bg-paper/10 text-paper/70"
+          : "bg-ink/5 text-ink-60";
+  return (
+    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold", tone, inverse && w.state === "open" && "bg-route-light/25 text-paper", inverse && w.state === "upcoming" && "text-paper", className)}>
+      <Clock size={13} />
+      {windowText(w)}
+    </span>
+  );
+}
+
 // ---------- details popup ----------
 
 function UniversityModal({
@@ -510,6 +584,7 @@ function UniversityModal({
   onToggleCompare: () => void;
   onClose: () => void;
 }) {
+  const { now } = useDirectory();
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const titleId = `uni-modal-${uni.slug}`;
@@ -578,6 +653,7 @@ function UniversityModal({
               {uni.name}
               {uni.shortName && <span className="ml-3 align-middle font-mono text-sm text-paper/60">{uni.shortName}</span>}
             </h2>
+            <WindowBadge window={universityWindow(uni, now)} className="mt-3" inverse />
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <CompareToggle selected={selected} disabled={!selected && compareFull} onToggle={onToggleCompare} inverse />
@@ -632,6 +708,8 @@ function UniversityModal({
 }
 
 function ProgramBlock({ program: p }: { program: KoreaProgram }) {
+  const { now } = useDirectory();
+  const win = programWindow(p, now);
   return (
     <section className="rounded-xl border border-ink/10 p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -661,11 +739,30 @@ function ProgramBlock({ program: p }: { program: KoreaProgram }) {
           <p className="mono-label flex items-center gap-1.5 text-[10px] text-ink-60">
             <CalendarDays size={12} /> Application schedule
           </p>
-          <ul className="mt-1 space-y-0.5 text-ink/80">
-            {p.schedule.map((s) => (
-              <li key={s}>{s}</li>
+          <ul className="mt-1 space-y-1 text-ink/80">
+            {p.rounds.map((r, i) => {
+              const status = roundStatus(r, now);
+              return (
+                <li key={i} className={cn("flex flex-wrap items-center gap-x-2", status === "closed" && "text-ink-60 line-through decoration-ink/30")}>
+                  {formatRound(r)}
+                  {status === "open" && <span className="rounded-full bg-route/15 px-2 text-[11px] font-semibold text-route-dark no-underline">Open now</span>}
+                  {status === "upcoming" && <span className="rounded-full bg-sky/20 px-2 text-[11px] font-semibold text-ink">Upcoming</span>}
+                </li>
+              );
+            })}
+            {p.scheduleNotes.map((n) => (
+              <li key={n} className="text-xs text-ink-60">
+                {n}
+              </li>
             ))}
           </ul>
+          {(win.state === "closed" || win.state === "tba") && (
+            <p className="mt-2 rounded-lg bg-brass/10 px-3 py-2 text-xs text-brass-dark">
+              {win.state === "closed"
+                ? "These rounds have closed. Next intake dates are coming soon — fees shown are from the last intake, so check with us."
+                : "Dates not announced yet — ask us and we'll tell you as soon as they're out."}
+            </p>
+          )}
         </div>
       </div>
 
@@ -678,8 +775,8 @@ function ProgramBlock({ program: p }: { program: KoreaProgram }) {
             </tr>
           </thead>
           <tbody>
-            {p.majors.map((m) => (
-              <tr key={m.name} className="border-b border-ink/5 last:border-0 align-top">
+            {p.majors.map((m, i) => (
+              <tr key={`${m.name}-${i}`} className="border-b border-ink/5 last:border-0 align-top">
                 <td className="py-2 pr-3 text-ink">
                   {m.name}
                   {m.requirement && <span className="block text-xs text-route">{m.requirement}</span>}
@@ -723,10 +820,11 @@ function CompareView({
   setSelected: React.Dispatch<React.SetStateAction<string[]>>;
   onBrowse: () => void;
 }) {
+  const { universities, now } = useDirectory();
   const unis = selected
-    .map((slug) => koreaUniversities.find((u) => u.slug === slug))
+    .map((slug) => universities.find((u) => u.slug === slug))
     .filter((u): u is KoreaUniversity => u !== undefined);
-  const available = koreaUniversities.filter((u) => !selected.includes(u.slug));
+  const available = universities.filter((u) => !selected.includes(u.slug));
 
   // Fees quoted after scholarship are shown but not ranked against full fees.
   const tuitionCell = (u: KoreaUniversity, levels: StudyLevel[]) => {
@@ -743,6 +841,7 @@ function CompareView({
     best?: Best;
   }[] = [
     { label: "Location", values: (u) => ({ text: u.city }) },
+    { label: "Applications", values: (u) => ({ text: windowText(universityWindow(u, now)) }) },
     { label: "Study levels", values: (u) => ({ text: levelsOffered(u).join(", ") }) },
     {
       label: "Undergraduate tuition from",

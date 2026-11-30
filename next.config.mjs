@@ -9,6 +9,11 @@ const nextConfig = {
       { protocol: "https", hostname: "www.discoverypathway.edu.np" },
     ],
   },
+  // Import .csv files as text (used for the backup Korea university list).
+  webpack(config) {
+    config.module.rules.push({ test: /\.csv$/, type: "asset/source" });
+    return config;
+  },
   async headers() {
     return [
       {
