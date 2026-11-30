@@ -148,7 +148,7 @@ function buildPages(contents: { i: number; title: string }[]): ProfilePage[] {
             <div className="dpcp-stubrow">
               <em>To</em>
               <b>
-                Anywhere <span>8 destinations</span>
+                Anywhere <span>16 destinations</span>
               </b>
             </div>
             <div className="dpcp-stubrow">
@@ -349,7 +349,7 @@ function buildPages(contents: { i: number; title: string }[]): ProfilePage[] {
     node: (
       <PageShell section="Where You Could Go" folio="07" note="Route availability varies by intake and profile">
         <h2 className="dpcp-t2">
-          Eight destinations, <em>managed end to end.</em>
+          16 destinations, <em>managed end to end.</em>
         </h2>
         <p className="dpcp-lede dpcp-lede--tight">
           Every route below is one we handle ourselves — from institution selection through to visa filing.
