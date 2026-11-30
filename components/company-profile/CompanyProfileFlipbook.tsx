@@ -1392,6 +1392,7 @@ const CSS = `
 .dpcp-dcard h4{font-family:var(--display);font-size:18px;font-weight:500;margin:0;line-height:1.15}
 .dpcp-dcard p{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;line-height:1.5;color:var(--ink-60);margin:0}
 .dpcp-dcard--lead p{color:#A8B9CA}
+.dpcp-dcard--lead h4{color:#fff}
 .dpcp-tag{position:absolute;top:-9px;right:11px;background:var(--cyan-dark);color:#fff;font-family:var(--mono);font-size:8px;
   letter-spacing:.15em;text-transform:uppercase;padding:3px 8px;border-radius:2px}
 

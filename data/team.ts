@@ -86,6 +86,14 @@ export const team: TeamMember[] = [
     ],
   },
   {
+    id: "manju-timalsina",
+    name: "Manju Timalsina",
+    role: "Educational Counselor · TITI Registered",
+    group: "counselling",
+    bio: "TITI-registered educational counselor who helps students choose the right country, course and university for their grades, budget and goals, and guides them through each step of the application.",
+    focus: ["Student counselling", "Course & country selection", "TITI registered"],
+  },
+  {
     id: "urmila-rayamajhi",
     name: "Urmila Rayamajhi",
     role: "Office Coordinator & Japanese Instructor",
@@ -139,6 +147,7 @@ export const teamGroups: { id: TeamMember["group"] | "all"; label: string }[] = 
   { id: "all", label: "Everyone" },
   { id: "leadership", label: "Founders" },
   { id: "desks", label: "Destination desks" },
+  { id: "counselling", label: "Counselling" },
   { id: "teaching", label: "Teaching" },
   { id: "operations", label: "Operations" },
 ];

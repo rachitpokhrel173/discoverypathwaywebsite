@@ -24,7 +24,7 @@ export default function TeamPage() {
       name: m.name,
       jobTitle: m.role,
       description: m.bio,
-      image: `${siteConfig.url}${m.photo}`,
+      ...(m.photo ? { image: `${siteConfig.url}${m.photo}` } : {}),
       worksFor: { "@id": `${siteConfig.url}/#organization` },
     })),
   };
@@ -40,7 +40,7 @@ export default function TeamPage() {
           <SectionHeading
             eyebrow="Who you'll work with"
             title="One counselor, start to finish."
-            description={`${count} people in Banepa who handle every visa file, test class, and admission form personally — not a call center. Click anyone to read their message.`}
+            description={`${count} people in Banepa who handle every visa file, test class, and admission form personally — not a call center. Click a profile to read their message.`}
           />
         </div>
         <div className="mt-12">

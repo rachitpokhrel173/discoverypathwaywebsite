@@ -73,7 +73,7 @@ function LeaderCard({ member, onOpen }: { member: TeamMember; onOpen: () => void
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.55 }}
       className="group grid overflow-hidden rounded-pass border border-ink/10 bg-paper text-left shadow-stamp transition-shadow hover:shadow-panel focus-visible:outline focus-visible:outline-2 focus-visible:outline-brass sm:grid-cols-[0.85fr_1fr]"
-      aria-label={`${member.name}, ${member.role}. Read the ${member.messageTitle}`}
+      aria-label={`${member.name}, ${member.role}. Read the ${member.messageTitle ?? "message"}`}
     >
       <div className="relative">
         <Photo member={member} sizes="(min-width: 1024px) 260px, (min-width: 640px) 40vw, 100vw" className="aspect-[4/5] h-full w-full" priority />
@@ -86,7 +86,7 @@ function LeaderCard({ member, onOpen }: { member: TeamMember; onOpen: () => void
       <div className="flex flex-col p-6 sm:p-7">
         <Quote size={26} className="text-brass/30" aria-hidden />
         <p className="mt-2 line-clamp-4 font-display text-lg leading-snug text-ink">
-          {member.message[0]}
+          {member.message?.[0]}
         </p>
         <div className="mt-auto pt-6">
           <h3 className="text-xl text-ink sm:text-2xl">{member.name}</h3>
@@ -102,17 +102,20 @@ function LeaderCard({ member, onOpen }: { member: TeamMember; onOpen: () => void
 }
 
 function MemberCard({ member, onOpen, index }: { member: TeamMember; onOpen: () => void; index: number }) {
+  const hasProfile = Boolean(member.message?.length);
+  const Tag = hasProfile ? motion.button : motion.div;
   return (
-    <motion.button
-      type="button"
+    <Tag
+      {...(hasProfile ? { type: "button" as const, onClick: onOpen, "aria-label": `${member.name}, ${member.role}. Open profile` } : {})}
       layout
-      onClick={onOpen}
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.97 }}
       transition={{ duration: 0.4, delay: (index % 3) * 0.05 }}
-      className="group flex flex-col overflow-hidden rounded-pass border border-ink/10 bg-paper text-left transition-shadow hover:shadow-panel focus-visible:outline focus-visible:outline-2 focus-visible:outline-brass"
-      aria-label={`${member.name}, ${member.role}. Open profile`}
+      className={cn(
+        "group flex flex-col overflow-hidden rounded-pass border border-ink/10 bg-paper text-left",
+        hasProfile && "transition-shadow hover:shadow-panel focus-visible:outline focus-visible:outline-2 focus-visible:outline-brass"
+      )}
     >
       <Photo member={member} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" className="aspect-[4/3] w-full" />
       <div className="flex flex-1 flex-col p-5 sm:p-6">
@@ -128,12 +131,14 @@ function MemberCard({ member, onOpen, index }: { member: TeamMember; onOpen: () 
             ))}
           </div>
         )}
-        <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-brass-dark">
-          View profile & message
-          <ArrowUpRight size={15} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </span>
+        {hasProfile && (
+          <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-brass-dark">
+            View profile & message
+            <ArrowUpRight size={15} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </span>
+        )}
       </div>
-    </motion.button>
+    </Tag>
   );
 }
 
@@ -287,7 +292,7 @@ function MemberModal({
           <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-6 sm:p-8 md:pr-16">
             <span className="mono-label text-brass-dark">{member.messageTitle}</span>
             <div className="mt-4 space-y-4">
-              {member.message.map((p, i) => (
+              {(member.message ?? []).map((p, i) => (
                 <p
                   key={i}
                   className={cn(
@@ -349,6 +354,7 @@ export default function TeamRoster() {
   const [filter, setFilter] = useState<(typeof teamGroups)[number]["id"]>("all");
   const lastFocused = useRef<HTMLElement | null>(null);
 
+  const withProfile = team.filter((m) => m.message?.length);
   const leaders = team.filter((m) => m.group === "leadership");
   const others = team.filter((m) => m.group !== "leadership");
   const visible = filter === "all" ? others : others.filter((m) => m.group === filter);
@@ -369,8 +375,8 @@ export default function TeamRoster() {
   const step = useCallback(
     (dir: 1 | -1) => {
       setOpenId((current) => {
-        const i = team.findIndex((m) => m.id === current);
-        const target = team[(i + dir + team.length) % team.length];
+        const i = withProfile.findIndex((m) => m.id === current);
+        const target = withProfile[(i + dir + withProfile.length) % withProfile.length];
         if (!target) return current;
         history.replaceState(null, "", `#${target.id}`);
         return target.id;
@@ -385,14 +391,14 @@ export default function TeamRoster() {
   useEffect(() => {
     const fromHash = () => {
       const id = window.location.hash.slice(1);
-      if (team.some((m) => m.id === id)) setOpenId(id);
+      if (withProfile.some((m) => m.id === id)) setOpenId(id);
     };
     fromHash();
     window.addEventListener("hashchange", fromHash);
     return () => window.removeEventListener("hashchange", fromHash);
   }, []);
 
-  const current = team.find((m) => m.id === openId);
+  const current = withProfile.find((m) => m.id === openId);
 
   return (
     <div>
@@ -446,8 +452,8 @@ export default function TeamRoster() {
           <MemberModal
             key="modal"
             member={current}
-            position={team.findIndex((m) => m.id === current.id) + 1}
-            total={team.length}
+            position={withProfile.findIndex((m) => m.id === current.id) + 1}
+            total={withProfile.length}
             onClose={close}
             onPrev={prev}
             onNext={next}
