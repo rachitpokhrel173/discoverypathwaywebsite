@@ -14,7 +14,7 @@ export const siteConfig = {
   tagline: "Turning paperwork into possibilities.",
   description:
     "Discovery Pathway is a Banepa-based international education consultancy helping Nepali students study in South Korea, Japan, Australia, the UK, Canada, the USA, Germany, and Finland — with visa guidance, university admissions, test preparation, and end-to-end support.",
-  url: "https://discoverypathway.edu.np",
+  url: "https://www.discoverypathway.edu.np",
   phone: "+977-011-665659",
   whatsapp: "9779851345539",
   email: "info@discoverypathway.edu.np",

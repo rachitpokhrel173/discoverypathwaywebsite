@@ -6,6 +6,7 @@ const nextConfig = {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "discoverypathway.edu.np" },
+      { protocol: "https", hostname: "www.discoverypathway.edu.np" },
     ],
   },
   async headers() {

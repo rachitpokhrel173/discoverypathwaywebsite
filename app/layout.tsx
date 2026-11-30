@@ -99,6 +99,14 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true },
   },
+  verification: {
+    // Set these in your hosting env vars after adding the site in
+    // Google Search Console and Bing Webmaster Tools (HTML-tag method).
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
   icons: {
     icon: "/favicon.ico",
     apple: "/apple-touch-icon.png",
@@ -109,7 +117,34 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": ["EducationalOrganization", "LocalBusiness"],
+    "@id": `${siteConfig.url}/#organization`,
     name: siteConfig.name,
+    alternateName: [
+      "Discovery Pathway Education Consultancy",
+      "Discovery Pathway Banepa",
+      "Discovery Consultancy Banepa",
+    ],
+    logo: `${siteConfig.url}/images/brand/logo-full-white.png`,
+    hasMap: "https://www.google.com/maps?q=27.630841,85.5190126",
+    areaServed: [
+      { "@type": "City", name: "Banepa" },
+      { "@type": "City", name: "Dhulikhel" },
+      { "@type": "City", name: "Panauti" },
+      { "@type": "AdministrativeArea", name: "Kavrepalanchok" },
+      { "@type": "Country", name: "Nepal" },
+    ],
+    knowsAbout: [
+      "Study abroad counselling",
+      "Student visa applications",
+      "South Korea D-2 and D-4 visas",
+      "Japan student visa",
+      "Australia Subclass 500 visa",
+      "IELTS preparation",
+      "PTE preparation",
+      "Japanese language classes",
+      "University admissions",
+      "Scholarship applications",
+    ],
     url: siteConfig.url,
     description: siteConfig.description,
     telephone: siteConfig.phone,
@@ -189,12 +224,26 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     ],
   };
 
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteConfig.url}/#website`,
+    url: siteConfig.url,
+    name: siteConfig.name,
+    publisher: { "@id": `${siteConfig.url}/#organization` },
+    inLanguage: "en",
+  };
+
   return (
     <html lang="en" className={`${fraunces.variable} ${inter.variable} ${plexMono.variable}`}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
       <body>
