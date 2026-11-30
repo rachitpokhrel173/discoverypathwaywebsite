@@ -173,6 +173,17 @@ function FullTestSteps({ current, results }: { current: SectionId; results: Test
 }
 
 function Home({ onFull, onSingle }: { onFull: () => void; onSingle: (s: SectionId) => void }) {
+  // The page renders after hydration, so the browser's own jump to #practice
+  // happens before this section exists; do it here instead.
+  useEffect(() => {
+    const jump = () => {
+      if (window.location.hash === "#practice") document.getElementById("practice")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    jump();
+    window.addEventListener("hashchange", jump);
+    return () => window.removeEventListener("hashchange", jump);
+  }, []);
+
   return (
     <div className="space-y-8">
       <div className={cn(panel, "grid gap-6 border-brass/30 lg:grid-cols-[1.4fr_1fr] lg:items-center")}>
@@ -202,7 +213,7 @@ function Home({ onFull, onSingle }: { onFull: () => void; onSingle: (s: SectionI
         </ol>
       </div>
 
-      <div>
+      <div id="practice" className="scroll-mt-28">
         <h3 className="font-display text-xl text-ink">Or practise one section</h3>
         <p className="mt-1 text-sm text-ink-60">Same questions and timers. In practice mode you can replay the Listening recordings.</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

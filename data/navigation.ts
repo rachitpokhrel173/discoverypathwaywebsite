@@ -59,6 +59,14 @@ export const primaryNav: NavSection[] = [
           { label: "FAQ", href: "/faq", description: "Searchable answers" },
         ],
       },
+      {
+        heading: "Free Practice",
+        links: [
+          { label: "IELTS Mock Test", href: "/ielts-practice", description: "Full test, all 4 sections" },
+          { label: "IELTS Section Practice", href: "/ielts-practice#practice", description: "Listening, Reading, Writing or Speaking" },
+          { label: "Japanese Practice", href: "/japanese-practice", description: "Kana, N5 words & JLPT mocks" },
+        ],
+      },
     ],
   },
   {

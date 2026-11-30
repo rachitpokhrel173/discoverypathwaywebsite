@@ -132,10 +132,10 @@ export default function Header() {
                       className={cn(
                         "absolute left-1/2 top-full mt-2 -translate-x-1/2 rounded-pass border border-ink/10 bg-paper p-6 shadow-panel",
                         // Size the panel to its content: a one-column menu shouldn't be 640px of empty space.
-                        item.columns.length > 1 ? "w-[640px]" : "w-[440px]"
+                        item.columns.length > 2 ? "w-[640px]" : item.columns.length === 2 ? "w-[540px]" : "w-[440px]"
                       )}
                     >
-                      <div className={cn("grid gap-6", item.columns.length > 1 && "grid-cols-3")}>
+                      <div className={cn("grid gap-6", item.columns.length > 2 ? "grid-cols-3" : item.columns.length === 2 && "grid-cols-2")}>
                         {item.columns.map((col) => (
                           <div key={col.heading}>
                             <p className="mono-label mb-3 text-ink-60">{col.heading}</p>
