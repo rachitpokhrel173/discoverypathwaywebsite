@@ -29,7 +29,7 @@ const pages: SearchResult[] = (() => {
     item.columns?.forEach((c) => c.links.forEach((l) => add(l.label, l.href, l.description)));
   }
   Object.values(footerLinks).flat().forEach((l) => add(l.label, l.href));
-  add("IELTS Practice", "/ielts-practice", "Free IELTS reading practice tests");
+  add("IELTS Practice", "/ielts-practice", "Free full IELTS mock test: listening, reading, writing & speaking");
   add("Japanese Practice", "/japanese-practice", "Free hiragana, katakana, N5 vocabulary & JLPT mock exams");
   add("Contact", "/contact", "Book a free consultation, office address & hours");
   return [...seen.values()];

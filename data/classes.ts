@@ -34,7 +34,7 @@ export const classes: LanguageClass[] = [
     ],
     instructorIds: ["sangita-rayamajhi", "amit-neupane"],
     relatedHref: "/ielts-practice",
-    relatedLabel: "Try our free IELTS practice test",
+    relatedLabel: "Take our free IELTS mock test",
   },
   {
     id: "pte",
