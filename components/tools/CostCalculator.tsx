@@ -137,6 +137,8 @@ export default function CostCalculator() {
           </span>
         </div>
 
+        {/* Keyed so Google Translate re-translates fresh nodes instead of showing stale values */}
+        <div key={`${level}-${years}-${Math.round(breakdown.total)}`}>
         <div className="mt-6 space-y-4 font-mono text-sm">
           <div className="flex justify-between">
             <span className="text-paper/60">Tuition ({level}, ×{years}yr)</span>
@@ -161,6 +163,7 @@ export default function CostCalculator() {
         <p className="mt-2 font-mono text-xs text-paper/40">
           ≈ NPR {formatNumber(Math.round(breakdown.total / years))} / year average
         </p>
+        </div>
 
         <p className="mt-6 text-xs leading-relaxed text-paper/50">
           This is a planning estimate based on typical ranges — not a quote. Actual costs vary by

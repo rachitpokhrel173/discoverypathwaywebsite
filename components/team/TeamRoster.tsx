@@ -268,6 +268,7 @@ function MemberModal({
       onClick={onClose}
     >
       <motion.div
+        key={member.id}
         role="dialog"
         aria-modal="true"
         aria-labelledby="team-modal-name"

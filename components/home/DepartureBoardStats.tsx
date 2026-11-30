@@ -18,7 +18,7 @@ function Stat({
   const { ref, value } = useCountUp(target, 1400, decimals);
   return (
     <div ref={ref} className="flex flex-col items-center border-r border-paper/10 px-4 py-8 text-center last:border-r-0 sm:py-10">
-      <span className="font-mono text-4xl font-semibold text-brass-light sm:text-5xl">
+      <span translate="no" className="notranslate font-mono text-4xl font-semibold text-brass-light sm:text-5xl">
         {value}
         {suffix}
       </span>
