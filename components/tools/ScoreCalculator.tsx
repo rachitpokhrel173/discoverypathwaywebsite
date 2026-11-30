@@ -239,56 +239,11 @@ function JlptCalculator() {
   );
 }
 
-function TopikCalculator() {
-  const [test, setTest] = useState<"I" | "II">("II");
-  const [listening, setListening] = useState(58);
-  const [writing, setWriting] = useState(42);
-  const [reading, setReading] = useState(60);
-  const total = listening + reading + (test === "II" ? writing : 0);
-  const thresholds = test === "I" ? [80, 140] : [120, 150, 190, 230];
-  const firstLevel = test === "I" ? 1 : 3;
-  const reached = thresholds.filter((t) => total >= t).length;
-  const level = reached === 0 ? "No level" : `Level ${firstLevel + reached - 1}`;
-  const next = thresholds.find((t) => t > total);
-  const pointsToNext = next ? next - total : 0;
-
-  return (
-    <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="sm:col-span-2">
-          <SelectField
-            label="Test"
-            value={test}
-            onChange={setTest}
-            options={[
-              { value: "I", label: "TOPIK I (levels 1–2)" },
-              { value: "II", label: "TOPIK II (levels 3–6)" },
-            ]}
-          />
-        </div>
-        <NumberField label="Listening" value={listening} onChange={setListening} max={100} />
-        <NumberField label="Reading" value={reading} onChange={setReading} max={100} />
-        {test === "II" && <NumberField label="Writing" value={writing} onChange={setWriting} max={100} />}
-      </div>
-      <Result big={level} label={`TOPIK ${test}: ${total} / ${test === "I" ? 200 : 300}`} tone={level === "No level" ? "fail" : "pass"}>
-        {pointsToNext > 0 ? (
-          <p>
-            {pointsToNext} more points for Level {firstLevel + reached}.
-          </p>
-        ) : (
-          <p>Highest level for this test.</p>
-        )}
-      </Result>
-    </div>
-  );
-}
-
-export default function ScoreCalculator({ type }: { type: "ielts" | "pte" | "jlpt" | "topik" }) {
+export default function ScoreCalculator({ type }: { type: "ielts" | "pte" | "jlpt" }) {
   const titles = {
     ielts: "IELTS band calculator",
     pte: "PTE to IELTS converter",
     jlpt: "JLPT pass checker",
-    topik: "TOPIK level checker",
   } as const;
   return (
     <div className="rounded-pass border border-ink/10 bg-paper-dim p-6 sm:p-8">
@@ -300,7 +255,6 @@ export default function ScoreCalculator({ type }: { type: "ielts" | "pte" | "jlp
         {type === "ielts" && <IeltsCalculator />}
         {type === "pte" && <PteCalculator />}
         {type === "jlpt" && <JlptCalculator />}
-        {type === "topik" && <TopikCalculator />}
       </div>
     </div>
   );

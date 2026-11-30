@@ -8,7 +8,6 @@
  * - PTE: score scale from pearsonpte.com; IELTS concordance from Pearson, "Establishing score
  *   concordance between the enhanced PTE Academic and IELTS Academic", July 2025, Table 8.
  * - JLPT: pass marks from jlpt.jp (Japan Foundation / JEES).
- * - TOPIK: PBT level bands from NIIED / Study in Korea.
  */
 
 export interface GuideTable {
@@ -49,7 +48,11 @@ export interface TestGuide {
   targets: { label: string; value: string }[];
   targetsNote: string;
   tips: string[];
-  calculator: "ielts" | "pte" | "jlpt" | "topik";
+  calculator?: "ielts" | "pte" | "jlpt";
+  /** "score" guides explain a test; "basics" guides explain a language class. */
+  kind: "score" | "basics";
+  /** Section headings, when they differ from the score-guide defaults. */
+  headings?: { scoring?: string; tables?: string; tablesEyebrow?: string; examples?: string; examplesEyebrow?: string };
   sourceNote: string;
 }
 
@@ -95,6 +98,7 @@ export const testGuides: TestGuide[] = [
   {
     id: "ielts",
     slug: "ielts",
+    kind: "score",
     testName: "IELTS",
     title: "IELTS score guide: how band scores work",
     metaDescription:
@@ -162,6 +166,7 @@ export const testGuides: TestGuide[] = [
   {
     id: "pte",
     slug: "pte",
+    kind: "score",
     testName: "PTE Academic",
     title: "PTE Academic score guide: scores, sections and IELTS equivalents",
     metaDescription:
@@ -233,6 +238,7 @@ export const testGuides: TestGuide[] = [
   {
     id: "japanese",
     slug: "japanese",
+    kind: "score",
     testName: "JLPT / NAT-TEST",
     title: "Japanese test guide: JLPT levels, pass marks and scoring",
     metaDescription:
@@ -296,71 +302,104 @@ export const testGuides: TestGuide[] = [
   {
     id: "korean",
     slug: "korean",
-    testName: "TOPIK",
-    title: "Korean test guide: TOPIK levels and scores",
+    kind: "basics",
+    testName: "Korean",
+    title: "Korean basics: what you learn before you go to Korea",
     metaDescription:
-      "TOPIK I and II explained: sections, scores, the points needed for levels 1 to 6, worked examples, and a level checker. Korean language classes in Banepa.",
+      "Learn Korean basics in Banepa before you go to South Korea: Hangul alphabet, pronunciation, everyday phrases and basic grammar. Korean class Rs. 10,000, free if you apply through Discovery Pathway.",
     intro:
-      "TOPIK (Test of Proficiency in Korean) is the official Korean language test. TOPIK I gives level 1 or 2; TOPIK II gives level 3, 4, 5 or 6. Your level comes from your total score; there is no separate pass or fail.",
+      "Our Korean class gives you a strong start before you fly to Korea: reading and writing Hangul, correct pronunciation, everyday conversation and basic grammar, so your first weeks in Korea, and your language programme, are much easier.",
     facts: [
-      { label: "Tests", value: "TOPIK I (levels 1–2) · TOPIK II (levels 3–6)" },
-      { label: "TOPIK I score", value: "0–200" },
-      { label: "TOPIK II score", value: "0–300" },
-      { label: "Validity", value: "2 years from results" },
-      { label: "Format", value: "Paper test; an internet-based version uses a different scale" },
+      { label: "Level", value: "Complete beginner" },
+      { label: "Alphabet", value: "Hangul: 14 basic consonants, 10 basic vowels" },
+      { label: "Focus", value: "Reading, speaking and everyday Korean" },
+      { label: "Useful for", value: "D-2 (degree) and D-4 (language) students" },
+      { label: "Where", value: "Our Banepa office" },
     ],
     sections: [
-      { name: "TOPIK I", time: "100 minutes", detail: "Listening (100 points) and Reading (100 points). Total 200." },
-      { name: "TOPIK II", time: "180 minutes", detail: "Listening (100), Writing (100) and Reading (100). Total 300. Writing includes short answers and essays." },
+      { name: "Hangul", time: "First lessons", detail: "Read and write the Korean alphabet. Hangul is built from simple consonants and vowels, so most students can read it within a few weeks." },
+      { name: "Pronunciation", time: "Throughout", detail: "How each letter sounds, and how sounds change when letters meet, so people in Korea understand you." },
+      { name: "Basic grammar", time: "Step by step", detail: "Sentence order (subject, object, verb), polite endings, and the most common particles." },
+      { name: "Everyday Korean", time: "Every class", detail: "Greetings, introducing yourself, numbers, shopping, directions, and phrases for university and daily life." },
     ],
     scoring: [
-      "Your level is decided by your total score across the sections of the test you take.",
-      "There is no minimum per section in TOPIK: only the total matters for your level.",
-      "Scores below level 1 (TOPIK I) or level 3 (TOPIK II) receive no level.",
-      "The internet-based TOPIK II (IBT) is scored out of 600 with different level bands. Don't compare IBT scores with the paper-test table below.",
+      "We start from zero. You don't need to know any Korean before the first class.",
+      "Every lesson mixes reading, speaking and listening, so you practise using Korean, not just memorising it.",
+      "We prepare you for daily life and your first weeks in Korea, and help you practise for your university and visa interviews.",
+      "Korean classes are Rs. 10,000 for the whole course, and completely free if you study and apply through Discovery Pathway.",
     ],
     tables: [
       {
-        title: "TOPIK levels (paper test)",
-        columns: ["Test", "Level", "Total score needed"],
+        title: "Basic consonants",
+        columns: ["Letter", "Sound"],
         rows: [
-          ["TOPIK I", "Level 1", "80–139 / 200"],
-          ["TOPIK I", "Level 2", "140–200 / 200"],
-          ["TOPIK II", "Level 3", "120–149 / 300"],
-          ["TOPIK II", "Level 4", "150–189 / 300"],
-          ["TOPIK II", "Level 5", "190–229 / 300"],
-          ["TOPIK II", "Level 6", "230–300 / 300"],
+          ["ㄱ", "g / k"], ["ㄴ", "n"], ["ㄷ", "d / t"], ["ㄹ", "r / l"], ["ㅁ", "m"], ["ㅂ", "b / p"], ["ㅅ", "s"],
+          ["ㅇ", "silent at the start, ng at the end"], ["ㅈ", "j"], ["ㅊ", "ch"], ["ㅋ", "k"], ["ㅌ", "t"], ["ㅍ", "p"], ["ㅎ", "h"],
         ],
-        highlight: 2,
+        highlight: 1,
+      },
+      {
+        title: "Basic vowels",
+        columns: ["Letter", "Sound"],
+        rows: [
+          ["ㅏ", "a"], ["ㅑ", "ya"], ["ㅓ", "eo"], ["ㅕ", "yeo"], ["ㅗ", "o"], ["ㅛ", "yo"], ["ㅜ", "u"], ["ㅠ", "yu"], ["ㅡ", "eu"], ["ㅣ", "i"],
+          ["ㅐ", "ae"], ["ㅔ", "e"],
+        ],
+        highlight: 1,
+      },
+      {
+        title: "First phrases",
+        columns: ["Korean", "Say it", "Meaning"],
+        rows: [
+          ["안녕하세요", "annyeonghaseyo", "Hello"],
+          ["감사합니다", "gamsahamnida", "Thank you"],
+          ["죄송합니다", "joesonghamnida", "I'm sorry"],
+          ["네 / 아니요", "ne / aniyo", "Yes / No"],
+          ["저는 네팔 사람입니다", "jeoneun nepal saramimnida", "I am Nepali"],
+          ["이름이 뭐예요?", "ireumi mwoyeyo?", "What is your name?"],
+          ["얼마예요?", "eolmayeyo?", "How much is it?"],
+          ["화장실이 어디예요?", "hwajangsiri eodiyeyo?", "Where is the restroom?"],
+        ],
+        highlight: 1,
       },
     ],
     examples: [
       {
-        title: "TOPIK II: 160 / 300",
-        lines: ["Listening 58 + Writing 42 + Reading 60 = 160", "160 is between 150 and 189"],
-        result: "Level 4",
-        pass: true,
+        title: "Read your first word: 한국",
+        lines: ["한 = ㅎ (h) + ㅏ (a) + ㄴ (n) → han", "국 = ㄱ (g) + ㅜ (u) + ㄱ (k) → guk"],
+        result: "한국 = Hanguk, “Korea”",
       },
       {
-        title: "TOPIK I: 135 / 200",
-        lines: ["Listening 70 + Reading 65 = 135", "135 is between 80 and 139"],
-        result: "Level 1 (5 more points would be Level 2)",
-        pass: true,
+        title: "Write 네팔",
+        lines: ["네 = ㄴ (n) + ㅔ (e) → ne", "팔 = ㅍ (p) + ㅏ (a) + ㄹ (l) → pal"],
+        result: "네팔 = Nepal",
+      },
+      {
+        title: "How a syllable block works",
+        lines: ["Every block starts with a consonant (ㅇ if silent)", "then a vowel, then sometimes a final consonant"],
+        result: "아 = ㅇ (silent) + ㅏ → “a”",
       },
     ],
     targets: [
-      { label: "D-4 Korean language programme", value: "No TOPIK needed to start" },
-      { label: "Korean-taught degree (D-2)", value: "Usually TOPIK 3 or higher to apply" },
-      { label: "Graduation (many universities)", value: "Often TOPIK 4" },
-      { label: "English-taught degree", value: "IELTS instead; TOPIK can help with scholarships" },
+      { label: "D-4 Korean language programme", value: "Starts from basic level; our class gives you a head start" },
+      { label: "D-2 English-taught degree", value: "IELTS is what matters: see our IELTS guide" },
+      { label: "D-2 Korean-taught degree", value: "Each university sets its own Korean requirement; we check it for you" },
+      { label: "Daily life in Korea", value: "Hangul, numbers and polite phrases make the first months much easier" },
     ],
-    targetsNote: "Each university sets its own requirement. We check the rules for your university and intake.",
+    targetsNote: "Requirements are set by each university and can change by intake. We check the rules for your university before you apply.",
     tips: [
-      "Master Hangul first: you can learn to read it in a few weeks.",
-      "In TOPIK II, the writing section is where most students lose points. Practise the essay format early.",
-      "Because only the total counts, strong listening and reading can make up for weaker writing.",
+      "Learn Hangul first: everything else becomes easier once you can read.",
+      "Say every new word out loud. Korean pronunciation changes when letters meet.",
+      "Use polite endings (-요 / -니다) with teachers and strangers in Korea.",
+      "Practise 15 minutes every day rather than one long session a week.",
     ],
-    calculator: "topik",
-    sourceNote: "Level bands: NIIED / Study in Korea (paper-based TOPIK).",
+    headings: {
+      scoring: "How our Korean class works",
+      tablesEyebrow: "Hangul basics",
+      tables: "The Korean alphabet and first phrases",
+      examplesEyebrow: "Try it",
+      examples: "Reading Korean, block by block",
+    },
+    sourceNote: "Romanisation follows the Revised Romanization of Korean.",
   },
 ];

@@ -53,7 +53,7 @@ export default async function TestGuidePage({ params }: { params: Promise<{ test
           <Breadcrumbs items={[{ label: "Classes", href: "/classes" }, { label: guide.testName }]} />
           <div className="mt-6 grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:items-end">
             <div>
-              <span className="mono-label mb-4 inline-block text-brass-light">Score guide · {guide.testName}</span>
+              <span className="mono-label mb-4 inline-block text-brass-light">{guide.kind === "basics" ? "Class guide" : "Score guide"} · {guide.testName}</span>
               <h1 className="text-4xl text-paper sm:text-5xl">{guide.title}</h1>
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-paper/70 sm:text-lg">{guide.intro}</p>
             </div>
@@ -93,7 +93,11 @@ export default async function TestGuidePage({ params }: { params: Promise<{ test
       {/* Test format */}
       <section className="section-pad bg-paper">
         <Container>
-          <SectionHeading eyebrow="Test format" title={`What's in the ${guide.testName}`} className="mb-8" />
+          <SectionHeading
+            eyebrow={guide.kind === "basics" ? "What you learn" : "Test format"}
+            title={guide.kind === "basics" ? "What the class covers" : `What's in the ${guide.testName}`}
+            className="mb-8"
+          />
           <div className={cn("grid gap-4", guide.sections.length >= 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-2 lg:grid-cols-3")}>
             {guide.sections.map((s) => (
               <div key={s.name} className="rounded-pass border border-ink/10 bg-paper p-5">
@@ -109,7 +113,7 @@ export default async function TestGuidePage({ params }: { params: Promise<{ test
       {/* How scoring works */}
       <section className="section-pad bg-paper-dim">
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
-          <SectionHeading eyebrow="Scoring" title="How your score is calculated" />
+          <SectionHeading eyebrow={guide.kind === "basics" ? "The class" : "Scoring"} title={guide.headings?.scoring ?? "How your score is calculated"} />
           <ol className="space-y-4">
             {guide.scoring.map((p, i) => (
               <li key={i} className="flex gap-4">
@@ -126,7 +130,7 @@ export default async function TestGuidePage({ params }: { params: Promise<{ test
       {/* Tables */}
       <section className="section-pad bg-paper">
         <Container>
-          <SectionHeading eyebrow="Score tables" title="Find your score" className="mb-8" />
+          <SectionHeading eyebrow={guide.headings?.tablesEyebrow ?? "Score tables"} title={guide.headings?.tables ?? "Find your score"} className="mb-8" />
           <div className={cn("grid gap-6", guide.tables.length > 1 && "lg:grid-cols-3")}>
             {guide.tables.map((t) => (
               <div key={t.title} className="overflow-hidden rounded-pass border border-ink/10">
@@ -175,7 +179,7 @@ export default async function TestGuidePage({ params }: { params: Promise<{ test
       {/* Worked examples */}
       <section className="section-pad bg-paper-dim">
         <Container>
-          <SectionHeading eyebrow="Worked examples" title="See how it adds up" className="mb-8" />
+          <SectionHeading eyebrow={guide.headings?.examplesEyebrow ?? "Worked examples"} title={guide.headings?.examples ?? "See how it adds up"} className="mb-8" />
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {guide.examples.map((ex) => (
               <div key={ex.title} className="flex flex-col rounded-pass border border-ink/10 bg-paper p-6">
@@ -201,11 +205,13 @@ export default async function TestGuidePage({ params }: { params: Promise<{ test
       </section>
 
       {/* Calculator */}
-      <section className="section-pad bg-paper">
-        <Container>
-          <ScoreCalculator type={guide.calculator} />
-        </Container>
-      </section>
+      {guide.calculator && (
+        <section className="section-pad bg-paper">
+          <Container>
+            <ScoreCalculator type={guide.calculator} />
+          </Container>
+        </section>
+      )}
 
       {/* Targets + tips */}
       <section className="section-pad bg-paper-dim">
@@ -257,7 +263,7 @@ export default async function TestGuidePage({ params }: { params: Promise<{ test
                     href={`/classes/${g.slug}`}
                     className="rounded-full border border-paper/20 px-4 py-2 text-sm text-paper/80 transition-colors hover:border-paper hover:text-paper"
                   >
-                    {g.testName} guide
+                    {g.kind === "basics" ? `${g.testName} basics` : `${g.testName} guide`}
                   </Link>
                 ))}
             </div>
