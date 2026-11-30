@@ -21,8 +21,12 @@ import { cn } from "@/lib/utils";
 
 const firstName = (name: string) => name.split(" ")[0];
 
+/** Respectful form of address, e.g. "Amit Sir" or "Urmila Ma'am". */
+const addressAs = (member: TeamMember) =>
+  member.honorific ? `${firstName(member.name)} ${member.honorific}` : member.name;
+
 function whatsappLink(member: TeamMember) {
-  const text = `Hi ${firstName(member.name)}, I found you on the Discovery Pathway website and would like some help.`;
+  const text = `Namaste ${addressAs(member)}, I found your profile on the Discovery Pathway website and would be grateful for your guidance.`;
   return `https://wa.me/${member.whatsapp}?text=${encodeURIComponent(text)}`;
 }
 
@@ -210,7 +214,7 @@ function MemberModal({
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-full bg-route px-4 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-route-dark"
         >
-          <MessageCircle size={16} /> WhatsApp {firstName(member.name)}
+          <MessageCircle size={16} /> WhatsApp {addressAs(member)}
         </a>
       )}
       {member.email && (
@@ -329,7 +333,7 @@ function MemberModal({
             <p className="mt-6 font-display text-base italic text-ink">— {member.name}</p>
 
             <div className="mt-8 rounded-xl bg-paper-dim p-5">
-              <p className="mono-label text-ink-60">What {firstName(member.name)} does</p>
+              <p className="mono-label text-ink-60">Role & responsibilities</p>
               <p className="mt-2 text-sm leading-relaxed text-ink-60">{member.bio}</p>
             </div>
 

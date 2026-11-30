@@ -37,6 +37,8 @@ export interface TeamMember {
   email?: string;
   /** Section on the team page. */
   group: "leadership" | "desks" | "counselling" | "teaching" | "operations";
+  /** How visitors address this person, e.g. "Sir" or "Ma'am". */
+  honorific?: "Sir" | "Ma'am";
   /** Shown as a badge, e.g. "Founder". */
   badge?: string;
   /** Short tags for what this person handles. */
