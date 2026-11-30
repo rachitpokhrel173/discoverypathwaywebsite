@@ -18,6 +18,7 @@ export const team: TeamMember[] = [
     focus: ["Strategy", "Student counselling", "Quality of every file"],
     photo: "/images/team/amit-neupane.jpg",
     whatsapp: "9779861281539",
+    email: "amit@discoverypathway.edu.np",
     facebook: "https://facebook.com/discoverypathway",
     messageTitle: "Message from the CEO",
     message: profileMessage.paragraphs,
@@ -32,6 +33,7 @@ export const team: TeamMember[] = [
     focus: ["Operations", "University partnerships", "Visa compliance"],
     photo: "/images/team/suman-gautam.jpg",
     whatsapp: "9779851223025",
+    email: "suman@discoverypathway.edu.np",
     messageTitle: "Message from the Managing Director",
     message: profileMessageMD.paragraphs,
   },
@@ -44,6 +46,7 @@ export const team: TeamMember[] = [
     focus: ["Documents", "Admission forms", "Application workflow"],
     photo: "/images/team/nirmal-chaulagain.jpg",
     whatsapp: "9779840850077",
+    email: "info@discoverypathway.edu.np",
     messageTitle: "A note from the office",
     message: [
       "A strong application can still fail because of one missing document or one wrong date. My job is to make sure that never happens to you.",
@@ -86,14 +89,6 @@ export const team: TeamMember[] = [
     ],
   },
   {
-    id: "manju-timalsina",
-    name: "Manju Timalsina",
-    role: "Educational Counselor · TITI Registered",
-    group: "counselling",
-    bio: "TITI-registered educational counselor who helps students choose the right country, course and university for their grades, budget and goals, and guides them through each step of the application.",
-    focus: ["Student counselling", "Course & country selection", "TITI registered"],
-  },
-  {
     id: "urmila-rayamajhi",
     name: "Urmila Rayamajhi",
     role: "Office Coordinator & Japanese Instructor",
@@ -102,6 +97,7 @@ export const team: TeamMember[] = [
     focus: ["Front office", "Appointments", "Japanese classes", "JLPT"],
     photo: "/images/team/urmila-rayamajhi.jpg",
     whatsapp: "9779849786870",
+    email: "info@discoverypathway.edu.np",
     messageTitle: "A note from Urmila",
     message: [
       "When you walk into our office or call us for the first time, you'll most likely speak with me. I book your consultations, keep track of your appointments and follow-ups, and make sure you're always talking to the right person on our team.",
@@ -134,12 +130,30 @@ export const team: TeamMember[] = [
     focus: ["Website", "Online enquiries", "Student tools"],
     photo: "/images/team/rachit-pokhrel.jpg",
     whatsapp: "9779843044854",
+    email: "rachitpokhrel123@gmail.com",
     messageTitle: "A note from digital operations",
     message: [
       "Many students first meet us online, so I want everything you find on our website to be accurate, up to date and easy to use.",
       "I look after the website, online enquiries and the tools on it, like the cost calculator, course finder and IELTS practice, so you can research on your own time and reach us when you're ready.",
       "If something on the site doesn't work or isn't clear, tell me. I'll fix it.",
     ],
+  },
+  {
+    id: "swikriti-sapkota",
+    name: "Swikriti Sapkota",
+    role: "Receptionist",
+    group: "operations",
+    bio: "Welcomes students and parents at the Banepa office, answers phone and walk-in enquiries, and books consultations with the right member of the team.",
+    focus: ["Front desk", "Enquiries", "Appointments"],
+    email: "info@discoverypathway.edu.np",
+  },
+  {
+    id: "manju-timalsina",
+    name: "Manju Timalsina",
+    role: "Educational Counselor · TITI Registered",
+    group: "counselling",
+    bio: "TITI-registered educational counselor who helps students choose the right country, course and university for their grades, budget and goals, and guides them through each step of the application.",
+    focus: ["Student counselling", "Course & country selection", "TITI registered"],
   },
 ];
 

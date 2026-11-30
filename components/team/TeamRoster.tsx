@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
+  Mail,
   MessageCircle,
   Facebook,
   X,
@@ -131,6 +132,14 @@ function MemberCard({ member, onOpen, index }: { member: TeamMember; onOpen: () 
             ))}
           </div>
         )}
+        {!hasProfile && member.email && (
+          <a
+            href={`mailto:${member.email}`}
+            className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-brass-dark hover:underline"
+          >
+            <Mail size={15} /> {member.email}
+          </a>
+        )}
         {hasProfile && (
           <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-brass-dark">
             View profile & message
@@ -202,6 +211,19 @@ function MemberModal({
           className="inline-flex items-center gap-2 rounded-full bg-route px-4 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-route-dark"
         >
           <MessageCircle size={16} /> WhatsApp {firstName(member.name)}
+        </a>
+      )}
+      {member.email && (
+        <a
+          href={`mailto:${member.email}`}
+          aria-label={`Email ${member.email}`}
+          title={member.email}
+          className={cn(
+            "flex h-10 w-10 items-center justify-center rounded-full border transition-colors",
+            dark ? "border-paper/25 text-paper/80 hover:border-paper hover:text-paper" : "border-ink/15 text-ink-60 hover:border-ink/40 hover:text-ink"
+          )}
+        >
+          <Mail size={16} />
         </a>
       )}
       {member.facebook && (
