@@ -9,7 +9,7 @@ import DepartureBoardStats from "@/components/home/DepartureBoardStats";
 export const metadata: Metadata = {
   title: "About Discovery Pathway",
   description:
-    "Discovery Pathway is a government-registered, ECAN-member education consultancy in Banepa, Kavrepalanchok — 747+ visas approved, 97.9% success rate, and authorized partnerships for South Korea, Japan, Australia, and IELTS testing.",
+    "Discovery Pathway is a government-registered, ECAN-member education consultancy in Banepa, Kavrepalanchok — 849+ visas approved, 97.9% success rate, and authorized partnerships for South Korea, Japan, Australia, and IELTS testing.",
   alternates: { canonical: "/about" },
 };
 
@@ -39,7 +39,7 @@ export default function AboutPage() {
         <Container>
           <p className="max-w-3xl text-sm leading-relaxed text-ink-60 sm:text-base">
             Discovery Pathway is a government-registered, ECAN-member education consultancy based in
-            Banepa, Kavrepalanchok. As of 2026, we have supported <strong className="text-ink">747+ students</strong> to
+            Banepa, Kavrepalanchok. As of 2026, we have supported <strong className="text-ink">849+ students</strong> to
             visa approval, with a <strong className="text-ink">97.9% success rate</strong> across{" "}
             <strong className="text-ink">50+ university partnerships</strong> in South Korea, Japan, Australia, the
             UK, the USA, Canada, Germany, and Finland. We are an authorized British Council IELTS

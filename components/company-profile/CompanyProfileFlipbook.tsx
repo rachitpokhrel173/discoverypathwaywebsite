@@ -755,6 +755,9 @@ export default function CompanyProfileFlipbook({
 
   const [view, setView] = useState({ spread: 0, page: 0 });
   const [flipping, setFlipping] = useState<number | null>(null);
+  // Jumps (opening at a page, contents, thumbnails) skip the flip animation;
+  // otherwise every leaf in between would flip at once.
+  const [instant, setInstant] = useState(true);
   const [single, setSingle] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [fit, setFit] = useState(0.5);
@@ -763,15 +766,6 @@ export default function CompanyProfileFlipbook({
   panelRef.current = panel;
   const [thumbsReady, setThumbsReady] = useState(false);
   const [toast, setToast] = useState("");
-  const [supportsZoom, setSupportsZoom] = useState(false);
-
-  /* CSS `zoom` renders text at its true final size instead of rasterizing
-   * it full-size and photo-scaling it down (which is what makes the
-   * shrunk-to-fit pages look blurry on small screens). Feature-detect it
-   * since a few older browsers still don't support it. */
-  useEffect(() => {
-    setSupportsZoom(typeof window !== "undefined" && !!window.CSS?.supports?.("zoom", "1"));
-  }, []);
 
   const rootRef = useRef<HTMLDivElement | null>(null);
   const closeRef = useRef(onClose);
@@ -809,10 +803,11 @@ export default function CompanyProfileFlipbook({
     const measure = () => {
       const isSingle = window.innerWidth < 900;
       setSingle(isSingle);
-      const w = Math.max(160, el.clientWidth - 32);
-      const h = Math.max(160, el.clientHeight - 32);
+      const pad = isSingle ? 24 : 48;
+      const w = Math.max(160, el.clientWidth - pad);
+      const h = Math.max(160, el.clientHeight - pad);
       const bookW = isSingle ? PAGE_W : PAGE_W * 2;
-      setFit(Math.max(0.1, Math.min(w / bookW, h / PAGE_H)));
+      setFit(Math.max(0.1, Math.floor(Math.min(w / bookW, h / PAGE_H) * 1000) / 1000));
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -865,6 +860,7 @@ export default function CompanyProfileFlipbook({
         }
         const s = v.spread + dir;
         if (s < 0 || s > leafCount) return v;
+        setInstant(false);
         const leaf = Math.min(v.spread, s);
         setFlipping(leaf);
         if (flipTimer.current) clearTimeout(flipTimer.current);
@@ -879,6 +875,7 @@ export default function CompanyProfileFlipbook({
     (p: number) => {
       const clamped = Math.max(0, Math.min(total - 1, p));
       setFlipping(null);
+      setInstant(true);
       setView({ page: single ? clamped : leadPage(spreadOfPage(clamped)), spread: spreadOfPage(clamped) });
       setPanel("none");
     },
@@ -975,15 +972,15 @@ export default function CompanyProfileFlipbook({
             <List size={18} />
           </button>
 
-          <span className="dpcp-divider" />
+          <span className="dpcp-divider dpcp-wide" />
 
-          <button className="dpcp-tool" onClick={() => turn(-1)} title="Previous page" aria-label="Previous page">
+          <button className="dpcp-tool dpcp-wide" onClick={() => turn(-1)} title="Previous page" aria-label="Previous page">
             <ChevronLeft size={18} />
           </button>
-          <span className="dpcp-counter">
+          <span className="dpcp-counter dpcp-wide">
             {view.page + 1} / {total}
           </span>
-          <button className="dpcp-tool" onClick={() => turn(1)} title="Next page" aria-label="Next page">
+          <button className="dpcp-tool dpcp-wide" onClick={() => turn(1)} title="Next page" aria-label="Next page">
             <ChevronRight size={18} />
           </button>
 
@@ -1012,17 +1009,25 @@ export default function CompanyProfileFlipbook({
       </div>
 
       {/* stage */}
-      <div className="dpcp-stage" ref={stageRef} onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
+      <div
+        className={`dpcp-stage${zoom > 1 ? " is-zoomed" : ""}`}
+        ref={stageRef}
+        onPointerDown={onPointerDown}
+        onPointerUp={onPointerUp}
+      >
         {single ? (
-          <div
-            className="dpcp-solo"
-            style={supportsZoom ? { zoom: scale } : { transform: `scale(${scale})` }}
-            key={view.page}
-          >
-            {currentPage?.node}
+          <div className="dpcp-sizer" style={{ width: PAGE_W * scale, height: PAGE_H * scale }}>
+            <div
+              className="dpcp-solo"
+              style={{ transform: `scale(${scale})`, transformOrigin: "0 0" }}
+              key={view.page}
+            >
+              {currentPage?.node}
+            </div>
           </div>
         ) : (
-          <div className="dpcp-book" style={{ transform: `scale(${scale}) translateX(${shift}px)` }}>
+          <div className="dpcp-sizer" style={{ width: PAGE_W * 2 * scale, height: PAGE_H * scale }}>
+          <div className={`dpcp-book${instant ? " is-instant" : ""}`} style={{ transform: `scale(${scale}) translateX(${shift}px)` }}>
             {leafPairs.map((leaf, i) => {
               const isTurned = i < view.spread;
               const z = flipping === i ? leafCount + 4 : isTurned ? i + 1 : leafCount - i;
@@ -1045,11 +1050,32 @@ export default function CompanyProfileFlipbook({
               );
             })}
           </div>
+          </div>
         )}
 
         <button className="dpcp-edge dpcp-edge--prev" onClick={() => turn(-1)} aria-label="Previous page" />
         <button className="dpcp-edge dpcp-edge--next" onClick={() => turn(1)} aria-label="Next page" />
-        <p className="dpcp-hint">Click the page edges, swipe, or use ← → to turn pages</p>
+      </div>
+
+      {/* bottom bar: page controls that never sit on top of the page */}
+      <div className="dpcp-foot">
+        <button className="dpcp-navbtn" onClick={() => turn(-1)} disabled={view.page === 0} aria-label="Previous page">
+          <ChevronLeft size={18} /> <span>Previous</span>
+        </button>
+        <span className="dpcp-foot__title">
+          <b>{currentPage?.title}</b>
+          <i>
+            Page {view.page + 1} of {total}
+          </i>
+        </span>
+        <button
+          className="dpcp-navbtn"
+          onClick={() => turn(1)}
+          disabled={single ? view.page >= total - 1 : view.spread >= leafCount}
+          aria-label="Next page"
+        >
+          <span>Next</span> <ChevronRight size={18} />
+        </button>
       </div>
 
       {/* panels */}
@@ -1153,6 +1179,8 @@ const CSS = `
 .dpcp-counter{font-family:var(--mono);font-size:11px;letter-spacing:.09em;color:#93A6BB;padding:0 9px;white-space:nowrap;flex:0 0 auto}
 .dpcp-divider{width:1px;height:20px;background:rgba(255,255,255,.14);margin:0 4px;flex:0 0 auto}
 @media (max-width:520px){.dpcp-tool--opt{display:none}}
+/* phones: page turning lives in the bottom bar, so the top bar only keeps what fits */
+@media (max-width:640px){.dpcp-wide{display:none!important}.dpcp-brandmark b{display:none}}
 @media (max-width:400px){
   .dpcp-topbar{padding:9px 10px;gap:8px}
   .dpcp-brandmark b{font-size:14px}
@@ -1160,15 +1188,20 @@ const CSS = `
 }
 
 /* ---- stage / book ---- */
-.dpcp-stage{flex:1 1 auto;position:relative;display:grid;place-items:center;overflow:auto;padding:16px;touch-action:pan-y}
-.dpcp-book{position:relative;width:calc(var(--pw)*2);height:var(--ph);flex:0 0 auto;
+.dpcp-stage{flex:1 1 auto;min-height:0;position:relative;display:flex;overflow:hidden;padding:24px;touch-action:pan-y}
+.dpcp-stage.is-zoomed{overflow:auto;touch-action:auto}
+/* the sizer has the page's real on-screen size, so nothing overflows; margin:auto centres it */
+.dpcp-sizer{position:relative;margin:auto;flex:0 0 auto}
+.dpcp-book{position:absolute;top:0;left:0;width:calc(var(--pw)*2);height:var(--ph);transform-origin:0 0;
   perspective:2600px;transition:transform .45s cubic-bezier(.22,.8,.28,1)}
-.dpcp-solo{width:var(--pw);height:var(--ph);flex:0 0 auto;box-shadow:0 26px 60px -22px rgba(0,0,0,.75);
+.dpcp-solo{position:absolute;top:0;left:0;width:var(--pw);height:var(--ph);box-shadow:0 26px 60px -22px rgba(0,0,0,.75);
   animation:dpcp-in .3s cubic-bezier(.2,.8,.3,1)}
-@keyframes dpcp-in{from{opacity:0;transform:scale(var(--s,1)) translateY(10px)}}
+@media (max-width:899px){.dpcp-stage{padding:12px}}
+@keyframes dpcp-in{from{opacity:0}}
 .dpcp-leaf{position:absolute;top:0;left:var(--pw);width:var(--pw);height:var(--ph);
   transform-style:preserve-3d;transform-origin:left center;
   transition:transform .72s cubic-bezier(.42,0,.28,1);will-change:transform}
+.dpcp-book.is-instant,.dpcp-book.is-instant .dpcp-leaf{transition:none}
 .dpcp-face{position:absolute;inset:0;overflow:hidden;background:var(--paper);
   backface-visibility:hidden;-webkit-backface-visibility:hidden;
   box-shadow:0 26px 60px -24px rgba(0,0,0,.7),0 2px 8px rgba(0,0,0,.3)}
@@ -1182,10 +1215,19 @@ const CSS = `
 .dpcp-edge--next{right:0}
 .dpcp-edge:hover{opacity:1;background:linear-gradient(90deg,rgba(255,255,255,.05),transparent)}
 .dpcp-edge--next:hover{background:linear-gradient(270deg,rgba(255,255,255,.05),transparent)}
-.dpcp-hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);margin:0;
-  font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#7C8FA4;
-  pointer-events:none;z-index:3;animation:dpcp-fade 7s forwards}
-@keyframes dpcp-fade{0%,72%{opacity:1}100%{opacity:0}}
+.dpcp-foot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 16px;padding-bottom:max(10px,env(safe-area-inset-bottom));
+  border-top:1px solid rgba(255,255,255,.09);background:rgba(8,14,23,.55)}
+.dpcp-foot__title{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}
+.dpcp-foot__title b{font-family:var(--display);font-weight:500;font-size:15px;color:#F2EFE7;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dpcp-foot__title i{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#7C8FA4;margin-top:2px}
+.dpcp-navbtn{appearance:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:99px;
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#E9E5DB;font:500 13px var(--body);
+  cursor:pointer;transition:background .16s,border-color .16s;flex:0 0 auto}
+.dpcp-navbtn:hover:not(:disabled){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}
+.dpcp-navbtn:disabled{opacity:.35;cursor:default}
+@media (max-width:520px){.dpcp-navbtn span{display:none}.dpcp-navbtn{padding:0 12px}}
 
 /* ---- panels ---- */
 .dpcp-panel{position:absolute;top:0;bottom:0;left:0;width:min(340px,84vw);z-index:80;
@@ -1196,7 +1238,7 @@ const CSS = `
   font-family:var(--mono);font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:#93A6BB}
 .dpcp-panel__body{overflow:auto;padding:13px;flex:1}
 .dpcp-thumbs{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-@media (max-width:900px){.dpcp-thumbs{grid-template-columns:1fr}}
+
 .dpcp-thumb{appearance:none;padding:0;border:1px solid rgba(255,255,255,.12);background:#0B1421;border-radius:4px;
   overflow:hidden;cursor:pointer;position:relative;aspect-ratio:${PAGE_W}/${PAGE_H}}
 .dpcp-thumb.is-current{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(69,196,221,.35)}

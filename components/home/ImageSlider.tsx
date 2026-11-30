@@ -22,7 +22,7 @@ const slides: Slide[] = [
   {
     src: "/images/slider/slide-2-team.jpg",
     alt: "Discovery Pathway staff at the branch office",
-    caption: "747+ visas approved by a team that knows the pathway",
+    caption: "849+ visas approved by a team that knows the pathway",
     location: "Discovery Pathway, Banepa",
   },
   {

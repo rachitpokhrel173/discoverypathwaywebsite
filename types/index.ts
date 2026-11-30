@@ -35,6 +35,16 @@ export interface TeamMember {
   whatsapp?: string;
   facebook?: string;
   email?: string;
+  /** Section on the team page. */
+  group: "leadership" | "desks" | "teaching" | "operations";
+  /** Shown as a badge, e.g. "Founder". */
+  badge?: string;
+  /** Short tags for what this person handles. */
+  focus?: string[];
+  /** Heading for the popup message, e.g. "Message from the CEO". */
+  messageTitle: string;
+  /** Message paragraphs, first person. */
+  message: string[];
 }
 
 export interface Testimonial {

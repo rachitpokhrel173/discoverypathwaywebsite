@@ -83,16 +83,14 @@ function CheckList({ items, light = false }: { items: string[]; light?: boolean 
 function LeaderMessage({
   message,
   photo,
-  flip = false,
 }: {
   message: { author: string; role: string; paragraphs: string[] };
   photo: string;
-  flip?: boolean;
 }) {
   const [title, company] = message.role.split(" · ");
   return (
     <article className="grid gap-8 rounded-pass border border-ink/10 bg-white p-6 shadow-stamp sm:p-10 lg:grid-cols-[280px_1fr] lg:gap-12">
-      <div className={flip ? "lg:order-2" : undefined}>
+      <div>
         <div className="relative mx-auto aspect-[4/5] w-full max-w-[280px] overflow-hidden rounded-2xl bg-paper-dim">
           <Image src={photo} alt={message.author} fill sizes="280px" className="object-cover" />
         </div>
@@ -518,7 +516,7 @@ export default function CompanyProfileView() {
           <Heading>A word from the people responsible.</Heading>
           <div className="mt-10 space-y-6">
             <LeaderMessage message={profileMessage} photo="/images/team/amit-neupane.jpg" />
-            <LeaderMessage message={profileMessageMD} photo="/images/team/suman-gautam.jpg" flip />
+            <LeaderMessage message={profileMessageMD} photo="/images/team/suman-gautam.jpg" />
           </div>
           <Link
             href="/team"

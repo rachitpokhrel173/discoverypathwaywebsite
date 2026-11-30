@@ -25,7 +25,7 @@ export const siteConfig = {
     tiktok: "https://www.tiktok.com/@discoverybanepa",
   },
   stats: {
-    visasApproved: 847,
+    visasApproved: 849,
     successRate: 97.9,
     universityPartners: 50,
     destinations: 16,

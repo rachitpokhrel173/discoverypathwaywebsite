@@ -60,7 +60,7 @@ export const profileMeta = {
 };
 
 export const profileStats: ProfileStat[] = [
-  { value: "747", sup: "+", label: "Visas approved" },
+  { value: "849", sup: "+", label: "Visas approved" },
   { value: "97.9", sup: "%", label: "Success rate" },
   { value: "50", sup: "+", label: "Institutional partners" },
   { value: "8", label: "Study destinations" },
@@ -297,7 +297,7 @@ export const profileCtaChecks: string[] = [
 /** Page 13 — signed message. Attribution matches data/team.ts. */
 export const profileMessage = {
   author: "Amit Neupane",
-  role: "Chief Executive Officer · Discovery Pathway Pvt. Ltd.",
+  role: "Founder & Chief Executive Officer · Discovery Pathway Pvt. Ltd.",
   paragraphs: [
     "Empowering students through quality education, on a wider horizon, is the mission we set out with when Discovery Pathway opened in Banepa in 2023. Understanding how competitive the environment has become, we work to put genuinely good options in front of students — options matched to their record and their budget, not to whatever is easiest to sell.",
     "A globally recognised degree changes what a career can look like. Our service is built to support that decision from the first conversation through to arrival: course and country selection, test preparation, documentation, admission, the visa file, and the practical business of settling in somewhere new.",
@@ -308,7 +308,7 @@ export const profileMessage = {
 /** Page 14 — signed message from the Managing Director. */
 export const profileMessageMD = {
   author: "Suman Kumar Gautam",
-  role: "Managing Director · Discovery Pathway Pvt. Ltd.",
+  role: "Founder & Managing Director · Discovery Pathway Pvt. Ltd.",
   paragraphs: [
     "As Managing Director, my job is less about the students I meet in person and more about the systems that decide what happens to the ones I don't — how a counsellor is trained, how a file is checked before it leaves our office, and how quickly we say no when a course or a country isn't right for someone.",
     "Since 2023 we've built that discipline deliberately. Every application that goes out under our name carries the same standard: financial documents that hold up, a study plan that matches the student's actual academic record, and a visa file with no gaps left for an officer to question. That consistency is what a five-person team competing against agencies ten times our size has to run on.",

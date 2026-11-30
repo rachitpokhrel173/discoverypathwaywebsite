@@ -126,6 +126,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       "Discovery Consultancy Banepa",
     ],
     logo: `${siteConfig.url}/images/brand/logo-full-white.png`,
+    founder: [
+      { "@type": "Person", "@id": `${siteConfig.url}/team#amit-neupane`, name: "Amit Neupane", jobTitle: "Founder & Chief Executive Officer" },
+      { "@type": "Person", "@id": `${siteConfig.url}/team#suman-gautam`, name: "Suman Kumar Gautam", jobTitle: "Founder & Managing Director" },
+    ],
     hasMap: "https://www.google.com/maps?q=27.630841,85.5190126",
     areaServed: [
       { "@type": "City", name: "Banepa" },
