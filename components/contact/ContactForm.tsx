@@ -1,12 +1,12 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { Loader2, Send, CheckCircle2 } from "lucide-react";
 import { useState } from "react";
 import { contactFormSchema, ContactFormValues } from "@/lib/validations";
-import { destinations } from "@/data/destinations";
+import DestinationSelect from "./DestinationSelect";
 
 const intakeOptions = [
   { value: "next-3-months", label: "Within 3 months" },
@@ -19,6 +19,7 @@ export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
   const {
     register,
+    control,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
@@ -119,23 +120,19 @@ export default function ContactForm() {
           <label htmlFor="destination" className="mb-1.5 block text-sm font-medium text-ink">
             Preferred Destination
           </label>
-          <select
-            id="destination"
-            {...register("destination")}
-            defaultValue=""
-            className="min-h-[44px] w-full rounded-lg border border-ink/15 bg-paper px-4 text-sm focus:border-brass focus:outline-none"
-            aria-invalid={!!errors.destination}
-          >
-            <option value="" disabled>
-              Select a destination
-            </option>
-            {destinations.map((d) => (
-              <option key={d.slug} value={d.slug}>
-                {d.flag} {d.name}
-              </option>
-            ))}
-            <option value="not-sure">Not sure yet</option>
-          </select>
+          <Controller
+            name="destination"
+            control={control}
+            render={({ field }) => (
+              <DestinationSelect
+                id="destination"
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                invalid={!!errors.destination}
+              />
+            )}
+          />
           {errors.destination && <p className="mt-1 text-xs text-red-600">{errors.destination.message}</p>}
         </div>
 

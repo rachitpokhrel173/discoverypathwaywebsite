@@ -4,7 +4,14 @@ import { useState, useMemo } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { costProfiles, accommodationMultiplier, cityTierMultiplier } from "@/data/costData";
-import { formatNumber } from "@/lib/utils";
+import { formatNumber, getCountryCode } from "@/lib/utils";
+import FlagIcon from "@/components/ui/FlagIcon";
+
+const shortNames: Record<string, string> = {
+  "south-korea": "S. Korea",
+  "united-kingdom": "UK",
+  usa: "USA",
+};
 
 type ProgramLevel = "diploma" | "bachelor" | "master";
 type Accommodation = "dormitory" | "shared" | "private";
@@ -47,8 +54,8 @@ export default function CostCalculator() {
                   countrySlug === c.slug ? "border-ink bg-ink text-paper" : "border-ink/15 text-ink hover:bg-ink/5"
                 }`}
               >
-                <span className="text-lg">{c.flag}</span>
-                {c.name.split(" ")[0]}
+                <FlagIcon countryCode={getCountryCode(c.slug)} label={c.name} className="mb-1 h-4 w-6" />
+                {shortNames[c.slug] ?? c.name}
               </button>
             ))}
           </div>
@@ -132,8 +139,8 @@ export default function CostCalculator() {
       <div className="rounded-pass bg-ink p-6 text-paper sm:p-8">
         <div className="flex items-center justify-between border-b border-dashed border-paper/20 pb-4">
           <span className="mono-label text-paper/50">Estimated Cost Receipt</span>
-          <span className="mono-label text-brass-light">
-            {country.flag} {country.name}
+          <span className="mono-label flex items-center gap-2 text-brass-light">
+            <FlagIcon countryCode={getCountryCode(country.slug)} label={country.name} className="h-3.5 w-5" /> {country.name}
           </span>
         </div>
 

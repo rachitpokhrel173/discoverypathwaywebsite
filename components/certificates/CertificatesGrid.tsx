@@ -12,8 +12,8 @@ export const credentials = [
   },
   {
     title: "ECAN Registered Consultancy",
-    detail: "Membership No. 846/2080/06/23 — Educational Consultancy Association of Nepal",
-    image: "/images/certifications/ecan-membership.jpg",
+    detail: "Membership No. 846/2080/06/23 — Educational Consultancy Association of Nepal — renewed, valid till 2084/03/31 (July 2027)",
+    image: "/images/certifications/ecan-membership-2084.jpg",
   },
   {
     title: "Far East University — Authorized Recruitment Partner",
