@@ -148,7 +148,7 @@ export const team: TeamMember[] = [
   },
   {
     id: "swikriti-sapkota",
-    name: "Swikriti Sapkota",
+    name: "Swikriti Khatiwada",
     role: "Receptionist",
     honorific: "Ma'am",
     group: "operations",
