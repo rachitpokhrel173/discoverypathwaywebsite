@@ -7,7 +7,7 @@ import CourseFinder from "@/components/tools/CourseFinder";
 export const metadata: Metadata = {
   title: "Course Finder",
   description:
-    "Filter real study-abroad programs by field, level, and budget across 8 destinations to build your shortlist in minutes.",
+    "Filter real study-abroad programs by field, level, and budget across 16+ destinations to build your shortlist in minutes.",
   alternates: { canonical: "/tools/course-finder" },
 };
 

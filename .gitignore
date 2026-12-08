@@ -13,3 +13,4 @@ out
 .DS_Store
 *.log
 tsconfig.zip
+tsconfig.tsbuildinfo

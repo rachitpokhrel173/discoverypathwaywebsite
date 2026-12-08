@@ -140,7 +140,7 @@ export default function BanepaConsultancyPage() {
               {[
                 { value: `${siteConfig.stats.successRate}%`, label: "Visa success rate" },
                 { value: `${siteConfig.stats.universityPartners}+`, label: "University partners" },
-                { value: "8", label: "Study destinations" },
+                { value: "16+", label: "Study destinations" },
                 { value: "Free", label: "Every consultation" },
               ].map((s) => (
                 <div key={s.label} className="rounded-xl bg-paper/5 p-4">

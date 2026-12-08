@@ -63,7 +63,7 @@ export const profileStats: ProfileStat[] = [
   { value: "849", sup: "+", label: "Visas approved" },
   { value: "97.9", sup: "%", label: "Success rate" },
   { value: "50", sup: "+", label: "Institutional partners" },
-  { value: "8", label: "Study destinations" },
+  { value: "16+", label: "Study destinations" },
 ];
 
 export const profileChips: ProfileChip[] = [
