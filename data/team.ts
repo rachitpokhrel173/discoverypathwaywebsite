@@ -147,14 +147,14 @@ export const team: TeamMember[] = [
     ],
   },
   {
-    id: "swikriti-sapkota",
+    id: "swikriti-khatiwada",
     name: "Swikriti Khatiwada",
     role: "Receptionist",
     honorific: "Ma'am",
     group: "operations",
     bio: "Welcomes students and parents at the Banepa office, answers phone and walk-in enquiries, and books consultations with the right member of the team.",
     focus: ["Front desk", "Enquiries", "Appointments"],
-    photo: "/images/team/swikriti-sapkota.jpg",
+    photo: "/images/team/swikriti-khatiwada.jpg",
     email: "info@discoverypathway.edu.np",
   },
   {
