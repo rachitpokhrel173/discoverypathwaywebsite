@@ -9,7 +9,7 @@ import DestinationsExplorer from "@/components/destinations/DestinationsExplorer
 export const metadata: Metadata = {
   title: "Study Destinations",
   description:
-    "Explore 16+ study destinations Discovery Pathway supports — including South Korea, Japan, Australia, the UK, Canada, the USA, Germany, and Finland — with visa type, PR pathway, and success rate at a glance.",
+    "Explore all 16 study destinations Discovery Pathway supports — South Korea, Japan, Australia, the UK, Canada, the USA, Germany, Finland, New Zealand, Ireland, France, the Netherlands, Sweden, Denmark, Malta, and Cyprus — with visa type, PR pathway, and success rate at a glance.",
   alternates: { canonical: "/destinations" },
 };
 

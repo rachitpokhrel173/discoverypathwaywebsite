@@ -14,7 +14,7 @@ import FinalCTA from "@/components/home/FinalCTA";
 export const metadata: Metadata = {
   title: "Study Abroad Consultancy in Banepa, Nepal",
   description:
-    "849+ visas approved, 97.9% success rate. Discovery Pathway guides Nepali students through admissions and visas for South Korea, Japan, Australia, the UK, Canada, the USA, Germany, and Finland.",
+    "849+ visas approved, 97.9% success rate. Discovery Pathway guides Nepali students through admissions and visas for South Korea, Japan, Australia, the UK, Canada, the USA, Germany, Finland, New Zealand, Ireland, France, the Netherlands, Sweden, Denmark, Malta, and Cyprus.",
   alternates: { canonical: "/" },
 };
 

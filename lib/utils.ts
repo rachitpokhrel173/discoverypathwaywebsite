@@ -45,6 +45,14 @@ export const countryCodeBySlug: Record<string, string> = {
   usa: "us",
   germany: "de",
   finland: "fi",
+  "new-zealand": "nz",
+  ireland: "ie",
+  france: "fr",
+  netherlands: "nl",
+  sweden: "se",
+  denmark: "dk",
+  malta: "mt",
+  cyprus: "cy",
 };
  
 export function getCountryCode(slug: string): string {

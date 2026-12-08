@@ -7,7 +7,7 @@ import CompareTable from "@/components/destinations/CompareTable";
 export const metadata: Metadata = {
   title: "Compare Study Destinations",
   description:
-    "Compare tuition, living costs, visa success rate, work rights, and PR pathways across South Korea, Japan, Australia, the UK, Canada, the USA, Germany, and Finland.",
+    "Compare tuition, living costs, visa success rate, work rights, and PR pathways across South Korea, Japan, Australia, the UK, Canada, the USA, Germany, Finland, New Zealand, Ireland, France, the Netherlands, Sweden, Denmark, Malta, and Cyprus.",
   alternates: { canonical: "/destinations/compare" },
 };
 

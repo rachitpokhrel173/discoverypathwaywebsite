@@ -14,10 +14,13 @@ export interface Destination {
     avgLivingPerMonth: string;
     prPathway: boolean;
     workRights: string;
-    visaSuccessRate: string;
+    /** Discovery Pathway's own visa success rate here. Leave out until there is a real track record. */
+    visaSuccessRate?: string;
   };
   whyStudyHere: string[];
   universities: { name: string; city: string; ranking?: string }[];
+  /** False when the listed universities are well-known options, not formal partners. Default true. */
+  universitiesArePartners?: boolean;
   popularCourses: string[];
   scholarships: { name: string; coverage: string; eligibility: string }[];
   visaRequirements: string[];

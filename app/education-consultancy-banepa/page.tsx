@@ -26,7 +26,7 @@ const PATH = "/education-consultancy-banepa";
 
 export const metadata: Metadata = {
   title: "Education Consultancy in Banepa — Government & ECAN Registered",
-  description: `Looking for a study abroad consultancy in Banepa? ${siteConfig.name} is a government-registered, ECAN-member education consultancy at ${siteConfig.address}, helping students apply to South Korea, Japan, Australia, the UK, Canada, the USA, Germany and Finland.`,
+  description: `Looking for a study abroad consultancy in Banepa? ${siteConfig.name} is a government-registered, ECAN-member education consultancy at ${siteConfig.address}, helping students apply to South Korea, Japan, Australia, the UK, Canada, the USA, Germany, Finland, New Zealand, Ireland, France, the Netherlands, Sweden, Denmark, Malta and Cyprus.`,
   alternates: { canonical: PATH },
   openGraph: {
     title: `Education Consultancy in Banepa | ${siteConfig.name}`,
@@ -46,7 +46,7 @@ const faqs = [
   {
     question: `Which countries does ${siteConfig.name} help students go to?`,
     answer:
-      "South Korea (D-2 and D-4 visas), Japan, Australia (Subclass 500), the United Kingdom, Canada, the USA, Germany and Finland. The consultancy is an authorised recruitment partner of Far East University and an authorised representative of Gimhae University in South Korea.",
+      "South Korea (D-2 and D-4 visas), Japan, Australia (Subclass 500), the United Kingdom, Canada, the USA, Germany, Finland, New Zealand, Ireland, France, the Netherlands, Sweden, Denmark, Malta and Cyprus. The consultancy is an authorised recruitment partner of Far East University and an authorised representative of Gimhae University in South Korea.",
   },
   {
     question: "Are there IELTS and language classes in Banepa?",
@@ -121,7 +121,7 @@ export default function BanepaConsultancyPage() {
             <p className="mt-5 text-base leading-relaxed text-paper/70 sm:text-lg">
               {siteConfig.name} is a government-registered, ECAN-member study abroad consultancy on
               Tindobato Margh, Banepa-8. We help students from all over Nepal apply to universities in South Korea, Japan,
-              Australia, the UK, Canada, the USA, Germany and Finland. Students from Banepa, Dhulikhel,
+              Australia, the UK, Canada, the USA, Germany, Finland, New Zealand, Ireland, France, the Netherlands, Sweden, Denmark, Malta and Cyprus. Students from Banepa, Dhulikhel,
               Panauti and across Kavrepalanchok can do every step locally, without travelling to Kathmandu.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">

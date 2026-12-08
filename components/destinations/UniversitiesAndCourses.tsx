@@ -9,7 +9,11 @@ export default function UniversitiesAndCourses({ destination }: { destination: D
     <section className="section-pad bg-paper-dim">
       <Container className="grid gap-12 lg:grid-cols-2">
         <div>
-          <SectionHeading eyebrow="Partner institutions" title="Universities we place students at" />
+          {destination.universitiesArePartners === false ? (
+            <SectionHeading eyebrow="Popular universities" title="Where students commonly apply" />
+          ) : (
+            <SectionHeading eyebrow="Partner institutions" title="Universities we place students at" />
+          )}
           <ul className="mt-6 divide-y divide-ink/10 border-t border-ink/10">
             {destination.universities.map((u) => (
               <li key={u.name} className="flex items-center gap-3 py-4">

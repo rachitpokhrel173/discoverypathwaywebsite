@@ -29,7 +29,7 @@ export async function generateMetadata({
 
   return {
     title: `Study in ${destination.name} — Visa, Universities & Costs`,
-    description: `${destination.tagline} ${destination.visaType} guidance, ${destination.quickFacts.avgTuitionPerYear} tuition range, and a ${destination.quickFacts.visaSuccessRate} success rate through Discovery Pathway.`,
+    description: `${destination.tagline} ${destination.visaType} guidance and a ${destination.quickFacts.avgTuitionPerYear} tuition range${destination.quickFacts.visaSuccessRate ? `, with a ${destination.quickFacts.visaSuccessRate} success rate` : ""} through Discovery Pathway.`,
     alternates: { canonical: `/destinations/${destination.slug}` },
     openGraph: {
       title: `Study in ${destination.name} | Discovery Pathway`,

@@ -22,13 +22,15 @@ export default function WhyStudyHere({ destination }: { destination: Destination
         <div className="rounded-pass border border-ink/10 bg-paper-dim p-7">
           <p className="mono-label mb-5 text-ink-60">At a Glance</p>
           <div className="space-y-5">
-            <div className="flex items-start gap-3">
-              <TrendingUp size={18} className="mt-0.5 shrink-0 text-brass-dark" />
-              <div>
-                <p className="text-sm font-semibold text-ink">Visa Success Rate</p>
-                <p className="text-sm text-ink-60">{destination.quickFacts.visaSuccessRate} for well-prepared applicants</p>
+            {destination.quickFacts.visaSuccessRate && (
+              <div className="flex items-start gap-3">
+                <TrendingUp size={18} className="mt-0.5 shrink-0 text-brass-dark" />
+                <div>
+                  <p className="text-sm font-semibold text-ink">Visa Success Rate</p>
+                  <p className="text-sm text-ink-60">{destination.quickFacts.visaSuccessRate} for well-prepared applicants</p>
+                </div>
               </div>
-            </div>
+            )}
             <div className="flex items-start gap-3">
               <Wallet size={18} className="mt-0.5 shrink-0 text-brass-dark" />
               <div>

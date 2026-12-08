@@ -1,4 +1,5 @@
 import { Destination } from "@/types";
+import { moreDestinations } from "./destinationsMore";
 
 export const destinations: Destination[] = [
   {
@@ -575,6 +576,7 @@ export const destinations: Destination[] = [
       },
     ],
   },
+  ...moreDestinations,
 ];
 
 export function getDestinationBySlug(slug: string): Destination | undefined {

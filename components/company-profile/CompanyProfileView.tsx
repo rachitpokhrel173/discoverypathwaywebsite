@@ -203,7 +203,7 @@ export default function CompanyProfileView() {
               </p>
               <p>
                 Our counsellors guide students into universities and colleges across South Korea, Japan, Australia, the
-                United Kingdom, Canada, the United States, Germany and Finland. Several have visited the campuses they
+                United Kingdom, Canada, the United States, Germany, Finland, New Zealand, Ireland, France, the Netherlands, Sweden, Denmark, Malta and Cyprus. Several have visited the campuses they
                 recommend, and IELTS, PTE and Japanese classes run in-house rather than being outsourced.
               </p>
               <p>

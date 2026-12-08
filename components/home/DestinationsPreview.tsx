@@ -9,6 +9,9 @@ import FlagIcon from "@/components/ui/FlagIcon";
 import { destinations } from "@/data/destinations";
 
 export default function DestinationsPreview() {
+  // South Korea's large tile fills 4 grid cells: 4 + 11 small tiles + the "more" tile = 4 full rows.
+  const shown = destinations.slice(0, 12);
+  const more = destinations.slice(12);
   return (
     <section className="section-pad bg-paper-dim">
       <Container>
@@ -24,7 +27,7 @@ export default function DestinationsPreview() {
         </div>
 
         <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          {destinations.map((d, i) => (
+          {shown.map((d, i) => (
             <motion.div
               key={d.slug}
               initial={{ opacity: 0, scale: 0.92 }}
@@ -64,6 +67,25 @@ export default function DestinationsPreview() {
               </Link>
             </motion.div>
           ))}
+          {more.length > 0 && (
+            <Link
+              href="/destinations"
+              className="group flex min-h-[160px] flex-col justify-between rounded-pass border-2 border-dashed border-brass/40 bg-brass/5 p-5 transition-all hover:border-brass hover:shadow-stamp"
+            >
+              <div className="flex -space-x-2">
+                {more.map((d) => (
+                  <FlagIcon key={d.slug} countryCode={d.countryCode} label={d.name} className="h-7 w-10 ring-2 ring-paper" />
+                ))}
+              </div>
+              <div>
+                <h3 className="font-display text-lg text-ink">+{more.length} more</h3>
+                <p className="mt-1 flex items-center gap-1 text-xs text-ink-60">
+                  {more.map((d) => d.name).join(", ")}
+                  <ArrowUpRight size={14} className="shrink-0 transition-transform group-hover:translate-x-0.5" />
+                </p>
+              </div>
+            </Link>
+          )}
         </div>
       </Container>
     </section>

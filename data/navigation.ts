@@ -7,7 +7,8 @@ export interface NavLink {
 export interface NavSection {
   label: string;
   href?: string;
-  columns?: { heading: string; links: NavLink[] }[];
+  /** compact: show the column's links as a tight two-column list (no descriptions). */
+  columns?: { heading: string; links: NavLink[]; compact?: boolean }[];
 }
 
 export const primaryNav: NavSection[] = [
@@ -26,11 +27,20 @@ export const primaryNav: NavSection[] = [
       },
       {
         heading: "More Destinations",
+        compact: true,
         links: [
-          { label: "Canada", href: "/destinations/canada", description: "Strong PR pipeline" },
-          { label: "United States", href: "/destinations/usa", description: "F-1 Visa" },
-          { label: "Germany", href: "/destinations/germany", description: "Low-tuition public unis" },
-          { label: "Finland", href: "/destinations/finland", description: "Nordic education" },
+          { label: "Canada", href: "/destinations/canada" },
+          { label: "United States", href: "/destinations/usa" },
+          { label: "New Zealand", href: "/destinations/new-zealand" },
+          { label: "Ireland", href: "/destinations/ireland" },
+          { label: "Germany", href: "/destinations/germany" },
+          { label: "France", href: "/destinations/france" },
+          { label: "Netherlands", href: "/destinations/netherlands" },
+          { label: "Finland", href: "/destinations/finland" },
+          { label: "Sweden", href: "/destinations/sweden" },
+          { label: "Denmark", href: "/destinations/denmark" },
+          { label: "Malta", href: "/destinations/malta" },
+          { label: "Cyprus", href: "/destinations/cyprus" },
         ],
       },
       {

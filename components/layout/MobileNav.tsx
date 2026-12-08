@@ -104,7 +104,7 @@ export default function MobileNav({ onClose }: { onClose: () => void }) {
                       {item.columns.map((col) => (
                         <div key={col.heading} className="mb-3">
                           <p className="mono-label mb-2 text-ink-60">{col.heading}</p>
-                          <ul className="space-y-1">
+                          <ul className={col.compact ? "grid grid-cols-2 gap-x-4" : "space-y-1"}>
                             {col.links.map((link) => (
                               <li key={link.href}>
                                 <Link

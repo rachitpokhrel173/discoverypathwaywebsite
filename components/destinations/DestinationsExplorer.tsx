@@ -64,7 +64,7 @@ export default function DestinationsExplorer() {
               key={d.slug}
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
+              transition={{ duration: 0.4, delay: (i % 4) * 0.05 }}
             >
               <Link
                 href={`/destinations/${d.slug}`}
@@ -86,8 +86,10 @@ export default function DestinationsExplorer() {
                     <span className="text-ink">{d.visaType}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>SUCCESS</span>
-                    <span className="text-route">{d.quickFacts.visaSuccessRate}</span>
+                    <span>{d.quickFacts.visaSuccessRate ? "SUCCESS" : "WORK RIGHTS"}</span>
+                    <span className={d.quickFacts.visaSuccessRate ? "text-route" : "text-ink"}>
+                      {d.quickFacts.visaSuccessRate ?? d.quickFacts.workRights}
+                    </span>
                   </div>
                   <div className="flex justify-between">
                     <span>PR PATHWAY</span>

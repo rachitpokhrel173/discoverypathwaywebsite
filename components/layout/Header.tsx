@@ -130,16 +130,39 @@ export default function Header() {
                       exit={{ opacity: 0, y: 8 }}
                       transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                       className={cn(
-                        "absolute left-1/2 top-full mt-2 -translate-x-1/2 rounded-pass border border-ink/10 bg-paper p-6 shadow-panel",
+                        "absolute top-full mt-2 rounded-pass border border-ink/10 bg-paper p-6 shadow-panel",
                         // Size the panel to its content: a one-column menu shouldn't be 640px of empty space.
-                        item.columns.length > 2 ? "w-[640px]" : item.columns.length === 2 ? "w-[540px]" : "w-[440px]"
+                        // A menu with a compact two-column list is wider, so anchor it to the left edge.
+                        item.columns.some((c) => c.compact)
+                          ? "left-0 w-[760px]"
+                          : cn(
+                              "left-1/2 -translate-x-1/2",
+                              item.columns.length > 2 ? "w-[640px]" : item.columns.length === 2 ? "w-[540px]" : "w-[440px]"
+                            )
                       )}
                     >
-                      <div className={cn("grid gap-6", item.columns.length > 2 ? "grid-cols-3" : item.columns.length === 2 && "grid-cols-2")}>
+                      <div
+                        className={cn(
+                          "grid gap-6",
+                          item.columns.some((c) => c.compact)
+                            ? "grid-cols-[1fr_1.6fr_1fr]"
+                            : item.columns.length > 2
+                              ? "grid-cols-3"
+                              : item.columns.length === 2 && "grid-cols-2"
+                        )}
+                      >
                         {item.columns.map((col) => (
                           <div key={col.heading}>
                             <p className="mono-label mb-3 text-ink-60">{col.heading}</p>
-                            <ul className={cn((item.columns?.length ?? 0) > 1 ? "space-y-3" : "grid grid-cols-2 gap-x-6 gap-y-3")}>
+                            <ul
+                              className={cn(
+                                col.compact
+                                  ? "grid grid-cols-2 gap-x-4 gap-y-1"
+                                  : (item.columns?.length ?? 0) > 1
+                                    ? "space-y-3"
+                                    : "grid grid-cols-2 gap-x-6 gap-y-3"
+                              )}
+                            >
                               {col.links.map((link) => (
                                 <li key={link.href}>
                                   <Link

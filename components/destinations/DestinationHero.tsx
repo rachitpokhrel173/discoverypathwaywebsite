@@ -7,7 +7,9 @@ export default function DestinationHero({ destination }: { destination: Destinat
     { label: "Visa Type", value: destination.visaType },
     { label: "Intakes", value: destination.intakes.join(" / ") },
     { label: "Avg. Tuition/Yr", value: destination.quickFacts.avgTuitionPerYear },
-    { label: "Success Rate", value: destination.quickFacts.visaSuccessRate },
+    destination.quickFacts.visaSuccessRate
+      ? { label: "Success Rate", value: destination.quickFacts.visaSuccessRate }
+      : { label: "Work Rights", value: destination.quickFacts.workRights },
   ];
 
   return (

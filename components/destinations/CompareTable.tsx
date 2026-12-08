@@ -11,7 +11,7 @@ const rows: { label: string; get: (d: Destination) => React.ReactNode }[] = [
   { label: "Intakes", get: (d) => d.intakes.join(", ") },
   { label: "Avg. Tuition / Year", get: (d) => d.quickFacts.avgTuitionPerYear },
   { label: "Avg. Living / Month", get: (d) => d.quickFacts.avgLivingPerMonth },
-  { label: "Visa Success Rate", get: (d) => d.quickFacts.visaSuccessRate },
+  { label: "Visa Success Rate", get: (d) => d.quickFacts.visaSuccessRate ?? "—" },
   { label: "Work Rights", get: (d) => d.quickFacts.workRights },
   {
     label: "PR Pathway",
