@@ -19,7 +19,7 @@ export function useCountUp(target: number, duration = 1400, decimals = 0) {
           started.current = true;
           const start = performance.now();
           const tick = (now: number) => {
-            const progress = Math.min((now - start) / duration, 1);
+            const progress = Math.min(Math.max((now - start) / duration, 0), 1);
             const eased = 1 - Math.pow(1 - progress, 3);
             setValue(Math.round(target * eased * factor) / factor);
             if (progress < 1) requestAnimationFrame(tick);

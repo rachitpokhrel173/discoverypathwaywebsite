@@ -61,12 +61,12 @@ export default function Hero() {
       <Container className="relative grid gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-6">
         {/* ——— Left: message ——— */}
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }}>
-          <span className="mono-label mb-6 inline-flex items-center gap-2 rounded-full border border-paper/20 bg-paper/5 px-4 py-2 text-paper/80 backdrop-blur">
+          <span className="mono-label mb-6 inline-flex items-center gap-2 rounded-2xl border border-paper/20 bg-paper/5 px-4 py-2 leading-relaxed text-paper/80 backdrop-blur sm:rounded-full">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-sky" />
             </span>
-            ECAN-registered · Banepa, Nepal
+            Government registered · ECAN-registered · Banepa, Kavrepalanchok, Nepal
           </span>
 
           <h1 className="text-4xl leading-[1.08] text-paper sm:text-5xl lg:text-6xl">
