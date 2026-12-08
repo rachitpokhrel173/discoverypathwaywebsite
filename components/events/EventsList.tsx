@@ -1,12 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Calendar, MapPin, Clock } from "lucide-react";
 import { events } from "@/data/events";
 
 export default function EventsList() {
   const [tab, setTab] = useState<"upcoming" | "past">("upcoming");
-  const filtered = events.filter((e) => (tab === "upcoming" ? !e.isPast : e.isPast));
+  // An event also counts as past once its date has gone by, so nothing old is left
+  // under "Upcoming". "now" is set after the page loads, to match the server render first.
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => setNow(Date.now()), []);
+  const isPast = (e: (typeof events)[number]) =>
+    e.isPast || (now !== null && new Date(`${e.date}T23:59:59`).getTime() < now);
+  const filtered = events.filter((e) => (tab === "upcoming" ? !isPast(e) : isPast(e)));
 
   return (
     <div>
@@ -25,14 +31,26 @@ export default function EventsList() {
       </div>
 
       {filtered.length === 0 ? (
-        <p className="py-16 text-center text-ink-60">No {tab} events right now.</p>
+        <p className="py-16 text-center text-ink-60">
+          {tab === "upcoming" ? (
+            <>
+              No upcoming events scheduled right now.{" "}
+              <a href="/contact" className="font-semibold text-brass-dark underline underline-offset-2">
+                Book a free consultation
+              </a>{" "}
+              instead.
+            </>
+          ) : (
+            "No past events yet."
+          )}
+        </p>
       ) : (
         <div className="space-y-5">
           {filtered.map((e) => (
             <div
               key={e.id}
               className={`flex flex-col gap-4 rounded-pass border p-6 sm:flex-row sm:items-center sm:justify-between ${
-                e.isPast ? "border-ink/10 bg-paper-dim opacity-70" : "border-brass/40 bg-paper"
+                isPast(e) ? "border-ink/10 bg-paper-dim opacity-70" : "border-brass/40 bg-paper"
               }`}
             >
               <div>
@@ -52,7 +70,7 @@ export default function EventsList() {
                   </span>
                 </div>
               </div>
-              {!e.isPast && (
+              {!isPast(e) && (
                 <a
                   href="/contact"
                   className={`btn-secondary shrink-0 ${!e.registrationOpen ? "pointer-events-none opacity-50" : ""}`}

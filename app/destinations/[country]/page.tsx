@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogImage } from "@/lib/ogImage";
 import { notFound } from "next/navigation";
 import { destinations, getDestinationBySlug } from "@/data/destinations";
 import Container from "@/components/ui/Container";
@@ -34,7 +35,7 @@ export async function generateMetadata({
     openGraph: {
       title: `Study in ${destination.name} | Discovery Pathway`,
       description: destination.tagline,
-      images: [{ url: destination.heroImage }],
+      images: [{ url: ogImage(destination.heroImage) }],
     },
   };
 }

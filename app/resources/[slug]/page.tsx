@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogImage } from "@/lib/ogImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Clock, ArrowLeft } from "lucide-react";
@@ -29,7 +30,7 @@ export async function generateMetadata({
       title: post.title,
       description: post.excerpt,
       type: "article",
-      images: [{ url: post.coverImage }],
+      images: [{ url: ogImage(post.coverImage) }],
     },
   };
 }
@@ -50,7 +51,7 @@ export default async function ResourcePostPage({
     "@type": "Article",
     headline: post.title,
     description: post.excerpt,
-    image: `${siteConfig.url}${post.coverImage}`,
+    image: `${siteConfig.url}${ogImage(post.coverImage)}`,
     datePublished: post.publishedAt,
     dateModified: post.publishedAt,
     mainEntityOfPage: {
