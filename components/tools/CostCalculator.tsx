@@ -11,6 +11,7 @@ const shortNames: Record<string, string> = {
   "south-korea": "S. Korea",
   "united-kingdom": "UK",
   usa: "USA",
+  "new-zealand": "NZ",
 };
 
 type ProgramLevel = "diploma" | "bachelor" | "master";
@@ -147,17 +148,17 @@ export default function CostCalculator() {
         {/* Keyed so Google Translate re-translates fresh nodes instead of showing stale values */}
         <div key={`${level}-${years}-${Math.round(breakdown.total)}`}>
         <div className="mt-6 space-y-4 font-mono text-sm">
-          <div className="flex justify-between">
+          <div className="flex items-start justify-between gap-4">
             <span className="text-paper/60">Tuition ({level}, ×{years}yr)</span>
-            <span>NPR {formatNumber(breakdown.totalTuition)}</span>
+            <span className="shrink-0 whitespace-nowrap">NPR {formatNumber(breakdown.totalTuition)}</span>
           </div>
-          <div className="flex justify-between">
+          <div className="flex items-start justify-between gap-4">
             <span className="text-paper/60">Living Costs (×{years}yr)</span>
-            <span>NPR {formatNumber(Math.round(breakdown.totalLiving))}</span>
+            <span className="shrink-0 whitespace-nowrap">NPR {formatNumber(Math.round(breakdown.totalLiving))}</span>
           </div>
-          <div className="flex justify-between">
+          <div className="flex items-start justify-between gap-4">
             <span className="text-paper/60">Visa, Insurance &amp; Flight (one-time)</span>
-            <span>NPR {formatNumber(breakdown.oneTime)}</span>
+            <span className="shrink-0 whitespace-nowrap">NPR {formatNumber(breakdown.oneTime)}</span>
           </div>
         </div>
 

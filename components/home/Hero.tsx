@@ -61,12 +61,18 @@ export default function Hero() {
       <Container className="relative grid gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-6">
         {/* ——— Left: message ——— */}
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }}>
-          <span className="mono-label mb-6 inline-flex items-center gap-2 rounded-2xl border border-paper/20 bg-paper/5 px-4 py-2 leading-relaxed text-paper/80 backdrop-blur sm:rounded-full">
-            <span className="relative flex h-2 w-2">
+          <span className="mono-label mb-6 inline-flex items-start gap-2.5 rounded-2xl border border-paper/20 bg-paper/5 px-4 py-2 leading-relaxed text-paper/80 backdrop-blur sm:items-center sm:rounded-full">
+            <span className="relative mt-[0.45em] flex h-2 w-2 shrink-0 sm:mt-0">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-sky" />
             </span>
-            Government registered · ECAN-registered · Banepa, Kavrepalanchok, Nepal
+            {/* Phones: two tidy lines (status / location). Wider screens: one line. */}
+            <span className="flex flex-col sm:flex-row sm:flex-wrap sm:gap-x-1.5">
+              <span className="whitespace-nowrap">Government registered · ECAN-registered</span>
+              <span className="whitespace-nowrap">
+                <span className="hidden sm:inline">· </span>Banepa, Kavrepalanchok, Nepal
+              </span>
+            </span>
           </span>
 
           <h1 className="text-4xl leading-[1.08] text-paper sm:text-5xl lg:text-6xl">

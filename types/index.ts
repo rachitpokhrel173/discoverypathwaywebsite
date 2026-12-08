@@ -59,7 +59,8 @@ export interface Testimonial {
   country: string;
   university: string;
   quote: string;
-  photo: string;
+  /** Optional photo, e.g. /images/testimonials/name.jpg. Initials are shown without one. */
+  photo?: string;
   rating: number;
   videoUrl?: string;
   featured?: boolean;

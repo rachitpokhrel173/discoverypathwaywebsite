@@ -1,11 +1,14 @@
 "use client";
 
+import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, BadgeCheck, Quote, Star } from "lucide-react";
 import Container from "@/components/ui/Container";
 import FlagIcon from "@/components/ui/FlagIcon";
 import { testimonials } from "@/data/testimonials";
+import { siteConfig } from "@/lib/utils";
 import type { Testimonial } from "@/types";
 
 const countryCodes: Record<string, string> = {
@@ -32,6 +35,13 @@ function initials(name: string) {
 }
 
 function Avatar({ t, index, size = "h-11 w-11 text-sm" }: { t: Testimonial; index: number; size?: string }) {
+  if (t.photo) {
+    return (
+      <span className={`relative shrink-0 overflow-hidden rounded-full ${size}`}>
+        <Image src={t.photo} alt={t.name} fill sizes="56px" className="object-cover" />
+      </span>
+    );
+  }
   return (
     <span
       aria-hidden
@@ -59,6 +69,9 @@ export default function StoriesSection() {
   const rest = testimonials.filter((t) => t.id !== featured.id);
   const average = testimonials.reduce((sum, t) => sum + t.rating, 0) / testimonials.length;
   const featuredCode = countryCodes[featured.country];
+  // Phones show the first few reviews; the rest open with a button.
+  const MOBILE_LIMIT = 3;
+  const [showAll, setShowAll] = useState(false);
 
   return (
     <section className="section-pad relative overflow-hidden bg-paper">
@@ -133,7 +146,7 @@ export default function StoriesSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.45, delay: (i % 3) * 0.08 }}
-                className="mb-5 break-inside-avoid rounded-pass border border-ink/10 bg-paper-dim p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brass/30 hover:shadow-lg"
+                className={`mb-5 break-inside-avoid rounded-pass border ${!showAll && i >= MOBILE_LIMIT ? "hidden sm:block" : ""} border-ink/10 bg-paper-dim p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brass/30 hover:shadow-lg`}
               >
                 <Stars n={t.rating} className="fill-brass text-brass" />
                 <blockquote className="mt-3 text-[0.95rem] leading-relaxed text-ink/85">&ldquo;{t.quote}&rdquo;</blockquote>
@@ -150,10 +163,24 @@ export default function StoriesSection() {
           })}
         </div>
 
-        <div className="mt-6 flex justify-center">
+        {!showAll && rest.length > MOBILE_LIMIT && (
+          <button type="button" onClick={() => setShowAll(true)} className="btn-secondary w-full sm:hidden">
+            Show all {rest.length} reviews
+          </button>
+        )}
+
+        <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link href="/success-stories" className="btn-secondary">
             Read more success stories <ArrowRight size={16} />
           </Link>
+          <a
+            href={siteConfig.googleReviewsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-secondary"
+          >
+            <Star size={16} className="fill-brass text-brass" /> See our Google reviews
+          </a>
         </div>
       </Container>
     </section>

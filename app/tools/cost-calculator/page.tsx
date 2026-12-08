@@ -7,7 +7,7 @@ import CostCalculator from "@/components/tools/CostCalculator";
 export const metadata: Metadata = {
   title: "Study Abroad Cost Calculator",
   description:
-    "Estimate your total cost of studying abroad — tuition, living expenses, and one-time fees — across South Korea, Japan, Australia, the UK, Canada, the USA, Germany, and Finland.",
+    "Estimate your total cost of studying abroad — tuition, living expenses, and one-time fees — across all 16 destinations, from South Korea and Japan to Europe, Australia and North America.",
   alternates: { canonical: "/tools/cost-calculator" },
 };
 
