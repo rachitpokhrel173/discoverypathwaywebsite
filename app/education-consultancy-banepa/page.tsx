@@ -46,7 +46,7 @@ const faqs = [
   {
     question: `Which countries does ${siteConfig.name} help students go to?`,
     answer:
-      "South Korea (D-2 and D-4 visas), Japan, Australia (Subclass 500), the United Kingdom, Canada, the USA, Germany, Finland, New Zealand, Ireland, France, the Netherlands, Sweden, Denmark, Malta and Cyprus. The consultancy is an authorised recruitment partner of Far East University and an authorised representative of Gimhae University in South Korea.",
+      "South Korea (D-2 and D-4 visas), Japan, Australia (Subclass 500), the United Kingdom, Canada, the USA, Germany, Finland, New Zealand, Ireland, France, the Netherlands, Sweden, Denmark, Malta and Cyprus. The consultancy is an authorised recruitment partner of Far East University and an authorised representative of Gimhae University in South Korea, and holds a letter of authorization from Seoul Christian University.",
   },
   {
     question: "Are there IELTS and language classes in Banepa?",
@@ -83,7 +83,7 @@ const credentials = [
   {
     icon: Building2,
     title: "Korean university partner",
-    text: "Authorised recruitment partner of Far East University and authorised representative of Gimhae University.",
+    text: "Authorised recruitment partner of Far East University and Seoul Christian University, and authorised representative of Gimhae University.",
   },
   {
     icon: TrendingUp,

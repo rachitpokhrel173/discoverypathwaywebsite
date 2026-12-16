@@ -7,7 +7,7 @@ import CertificatesGrid from "@/components/certificates/CertificatesGrid";
 export const metadata: Metadata = {
   title: "Certificates & Registration",
   description:
-    "Discovery Pathway's official credentials — government registration, ECAN membership, authorized university partnerships with Far East University and Gimhae University, and certified counselor training. Licensed education consultancy in Banepa, Nepal.",
+    "Discovery Pathway's official credentials — government registration, ECAN membership, authorized university partnerships with Far East University, Gimhae University and Seoul Christian University, and certified counselor training. Licensed education consultancy in Banepa, Nepal.",
   alternates: { canonical: "/certificates" },
 };
 

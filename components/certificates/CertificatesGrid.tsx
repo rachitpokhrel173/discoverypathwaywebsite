@@ -26,6 +26,11 @@ export const credentials = [
     image: "/images/certifications/gimhae-authorized-representative.jpg",
   },
   {
+    title: "Seoul Christian University — Letter of Authorization",
+    detail: "Authorized to recruit Nepali students for Korean & English Language Programs, Undergraduate, Master and Doctoral courses — valid December 11, 2026 to December 10, 2027",
+    image: "/images/certifications/seoul-christian-university-authorization.jpg",
+  },
+  {
     title: "Authorised British Council IELTS Registration Centre",
     detail: "Official IELTS Registration Centre for the British Council Nepal — valid until December 2026",
     image: "/images/certifications/british-council-ielts-centre.jpg",

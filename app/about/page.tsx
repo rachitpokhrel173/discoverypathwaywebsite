@@ -44,7 +44,7 @@ export default function AboutPage() {
             <strong className="text-ink">50+ university partnerships</strong> in South Korea, Japan, Australia, the
             UK, the USA, Canada, Germany, and Finland. We are an authorized British Council IELTS
             registration centre and IDP's top-performing partner for Banepa, and we hold direct
-            representation agreements with Far East University and Gimhae University in South Korea. See
+            representation agreements with Far East University, Gimhae University and Seoul Christian University in South Korea. See
             all of our{" "}
             <Link href="/certificates" className="underline text-brass-dark hover:text-ink">
               registration and partnership certificates

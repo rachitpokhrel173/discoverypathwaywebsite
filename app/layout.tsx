@@ -60,6 +60,7 @@ export const metadata: Metadata = {
     "study in South Korea from Nepal",
     "Korean language classes Banepa",
     "Gimhae University Nepal",
+    "Seoul Christian University Nepal",
     "Japan student visa Nepal",
     "study in Japan from Nepal",
     "Japanese language classes Banepa",
@@ -202,6 +203,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         credentialCategory: "University Partnership",
         name: "Gimhae University — Authorized Representative",
         recognizedBy: { "@type": "CollegeOrUniversity", name: "Gimhae University" },
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        credentialCategory: "University Partnership",
+        name: "Seoul Christian University — Authorized Recruitment Agent",
+        recognizedBy: { "@type": "CollegeOrUniversity", name: "Seoul Christian University" },
       },
       {
         "@type": "EducationalOccupationalCredential",
