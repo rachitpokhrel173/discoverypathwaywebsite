@@ -50,3 +50,25 @@ export function whatsappMessageFor(pathname: string | null): string {
   if (path.startsWith("/ielts-practice") || path.startsWith("/classes")) return `${hi} I'd like to know about your classes.`;
   return `${hi} I'd like to know about studying abroad.`;
 }
+
+/**
+ * Turn a phone number as students type it ("98XXXXXXXX", "+977-98...", "0098...") into
+ * the digits wa.me expects. Nepali mobiles (10 digits starting with 9) get the 977 prefix.
+ */
+export function toWhatsAppNumber(phone: string): string {
+  let digits = phone.replace(/\D/g, "");
+  if (digits.startsWith("00")) digits = digits.slice(2);
+  if (digits.length === 10 && digits.startsWith("9")) digits = `977${digits}`;
+  return digits;
+}
+
+/** wa.me link that opens a chat with a student's number, with a message ready to send. */
+export function whatsappTo(phone: string, message: string) {
+  return `https://wa.me/${toWhatsAppNumber(phone)}?text=${encodeURIComponent(message)}`;
+}
+
+/** The message staff send to ask a happy student for a Google review. */
+export function reviewRequestMessage(name: string, occasion: string, reviewUrl: string) {
+  const first = name.trim().split(/\s+/)[0] || "there";
+  return `Namaste ${first}! ${occasion} 🎉\n\nIf Discovery Pathway helped you, could you leave us a quick Google review? It takes one minute and helps other students in Kavre find us:\n${reviewUrl}\n\nThank you!\nDiscovery Pathway, Banepa`;
+}

@@ -3,6 +3,8 @@ import { bookingSchema, sessionTypes, meetingModes } from "@/lib/validations";
 import { isBookableDate, formatDateLong, formatTime12 } from "@/lib/booking";
 import { sendEnquiryEmail } from "@/lib/email";
 import { rateLimited } from "@/lib/rateLimit";
+import { whatsappTo, reviewRequestMessage } from "@/lib/whatsapp";
+import { siteConfig } from "@/lib/utils";
 
 export async function POST(request: NextRequest) {
   try {
@@ -46,7 +48,23 @@ export async function POST(request: NextRequest) {
         ["Email", data.email || "-"],
         ["Destination", data.destination || "-"],
         ["Note", data.note || "-"],
-        ["Next step", "Call or WhatsApp the student to confirm this slot."],
+        ["Next step", "Confirm the slot with the student. After the session, send the review request."],
+      ],
+      links: [
+        {
+          label: "Confirm on WhatsApp",
+          href: whatsappTo(
+            data.phone,
+            `Namaste ${data.fullName.trim().split(/\s+/)[0]}! This is Discovery Pathway, Banepa. Your ${session.label.toLowerCase()} on ${when} (${mode.label.toLowerCase()}) is confirmed. See you then!`
+          ),
+        },
+        {
+          label: "After the session: ask for a Google review",
+          href: whatsappTo(
+            data.phone,
+            reviewRequestMessage(data.fullName, "Thank you for visiting Discovery Pathway.", siteConfig.googleReviewsUrl)
+          ),
+        },
       ],
     });
 

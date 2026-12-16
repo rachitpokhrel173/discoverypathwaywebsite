@@ -14,6 +14,8 @@ import DestinationTestimonials from "@/components/destinations/DestinationTestim
 import DestinationFAQ from "@/components/destinations/DestinationFAQ";
 import RelatedResources from "@/components/destinations/RelatedResources";
 import DestinationCTA from "@/components/destinations/DestinationCTA";
+import WhyApplyWithUs from "@/components/destinations/WhyApplyWithUs";
+import { getLocalProof } from "@/data/localProof";
 
 export function generateStaticParams() {
   return destinations.map((d) => ({ country: d.slug }));
@@ -46,8 +48,12 @@ export default async function DestinationDetailPage({
   params: Promise<{ country: string }>;
 }) {
   const { country } = await params;
-  const destination = getDestinationBySlug(country);
-  if (!destination) notFound();
+  const found = getDestinationBySlug(country);
+  if (!found) notFound();
+
+  // Put "Is there a <country> consultancy in Banepa?" first in the visible FAQ and its schema.
+  const { faq } = getLocalProof(found.slug, found.name);
+  const destination = { ...found, faqs: [faq, ...found.faqs.filter((f) => f.question !== faq.question)] };
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -74,6 +80,7 @@ export default async function DestinationDetailPage({
       </div>
       <DestinationHero destination={destination} />
       <WhyStudyHere destination={destination} />
+      <WhyApplyWithUs destination={destination} />
       <UniversitiesAndCourses destination={destination} />
       <ScholarshipsSection destination={destination} />
       <VisaChecklist destination={destination} />

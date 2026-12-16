@@ -16,11 +16,14 @@ export async function sendEnquiryEmail({
   subject,
   rows,
   replyTo,
+  links = [],
 }: {
   heading: string;
   subject: string;
   rows: [string, string][];
   replyTo?: string;
+  /** One-click action buttons under the table (e.g. "Confirm on WhatsApp"). */
+  links?: { label: string; href: string }[];
 }): Promise<EmailResult> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
@@ -38,8 +41,14 @@ export async function sendEnquiryEmail({
           `<tr><td style="font-weight:bold;vertical-align:top">${escapeHtml(k)}</td><td style="white-space:pre-wrap">${escapeHtml(v)}</td></tr>`
       )
       .join("") +
-    `</table>`;
-  const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
+    `</table>` +
+    links
+      .map(
+        (l) =>
+          `<p style="margin:14px 0 0"><a href="${escapeHtml(l.href)}" style="display:inline-block;background:#2453A5;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:bold">${escapeHtml(l.label)}</a></p>`
+      )
+      .join("");
+  const text = [...rows.map(([k, v]) => `${k}: ${v}`), ...links.map((l) => `${l.label}: ${l.href}`)].join("\n");
 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",

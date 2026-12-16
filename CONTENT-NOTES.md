@@ -21,7 +21,7 @@ Germany as destinations. Delete the sentence.
 An absolute claim that is unverifiable and reads as a red flag to regulators and
 admissions offices. The new page states 97.9% visa success, matching `siteConfig`.
 
-**4. Attribution mismatch.**
+**4. Attribution mismatch.** ✅ *Decided (Dec 2026): Amit Neupane is CEO, Suman Kumar Gautam is Managing Director. The website already matches; fix the PDF signature to CEO.*
 The PDF letter is signed by **Amit Neupane** as *Managing Director*, but
 `data/team.ts` lists him as **Chief Executive Officer** and **Suman Kumar Gautam**
 as Managing Director. I used CEO on page 13. Decide which is right and make the
@@ -31,7 +31,7 @@ PDF, `team.ts` and this page agree.
 
 ## B. Two facts I had to choose between
 
-**Email.** The PDF gives `discoverypathway2023@gmail.com`; `siteConfig.email` gives
+**Email.** ✅ *Decided (Dec 2026): show info@discoverypathway.edu.np.* The PDF gives `discoverypathway2023@gmail.com`; `siteConfig.email` gives
 `info@discoverypathway.edu.np`. The page renders `siteConfig.email`, so it stays in
 sync with the rest of the site. Change `siteConfig` if the Gmail address is the one
 you actually monitor.

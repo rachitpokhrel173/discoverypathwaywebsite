@@ -21,7 +21,8 @@ export const siteConfig = {
   address: "Tindobato Margh, Banepa-8, Kavrepalanchok, Nepal",
   /** Google Maps listing for the office ("Discovery Pathway Pvt. Ltd."). */
   mapUrl: "https://maps.app.goo.gl/fMrWnFMxoRQWJLds6",
-  /** Where "See our Google reviews" points. The Maps listing shows the reviews;
+  /** Where "See our Google reviews" points, and what the review QR poster (/staff/reviews) opens.
+   *  Best: the direct "write a review" link from Google Business Profile → "Ask for reviews". The Maps listing shows the reviews;
    *  swap in the direct reviews link from Google Business Profile if you have it. */
   googleReviewsUrl: "https://maps.app.goo.gl/fMrWnFMxoRQWJLds6",
   /** Embeddable map pinned on the office. */
