@@ -5,6 +5,12 @@ import { sendEnquiryEmail } from "@/lib/email";
 import { rateLimited } from "@/lib/rateLimit";
 import { whatsappTo, reviewRequestMessage } from "@/lib/whatsapp";
 import { siteConfig } from "@/lib/utils";
+import { destinations } from "@/data/destinations";
+
+function destinationLabel(slug: string | undefined) {
+  if (!slug || slug === "not-sure") return null;
+  return destinations.find((d) => d.slug === slug) ?? null;
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -34,38 +40,43 @@ export async function POST(request: NextRequest) {
     const session = sessionTypes.find((s) => s.value === data.sessionType)!;
     const mode = meetingModes.find((m) => m.value === data.mode)!;
     const when = `${formatDateLong(data.date)}, ${formatTime12(data.time)} (Nepal time)`;
+    const dest = destinationLabel(data.destination);
+    const firstName = data.fullName.trim().split(/\s+/)[0];
 
     const sent = await sendEnquiryEmail({
-      heading: "New booking request",
-      subject: `Booking: ${session.short}, ${when}: ${data.fullName}`,
+      subject: `Booking: ${session.short}, ${formatDateLong(data.date)} ${formatTime12(data.time)}, ${data.fullName}`,
+      eyebrow: "New booking request",
+      title: session.label,
+      highlight: `${formatDateLong(data.date)} · ${formatTime12(data.time)} Nepal time`,
+      badges: [mode.label, `${session.minutes} minutes`, ...(dest ? [dest.name] : [])],
       replyTo: data.email || undefined,
       rows: [
-        ["Booking", session.label],
-        ["When", when],
-        ["How", mode.label],
-        ["Name", data.fullName],
-        ["Phone / WhatsApp", data.phone],
-        ["Email", data.email || "-"],
-        ["Destination", data.destination || "-"],
-        ["Note", data.note || "-"],
-        ["Next step", "Confirm the slot with the student. After the session, send the review request."],
+        { label: "Student", value: data.fullName },
+        { label: "Phone / WhatsApp", value: data.phone, href: `tel:${data.phone.replace(/[^\d+]/g, "")}` },
+        ...(data.email ? [{ label: "Email", value: data.email, href: `mailto:${data.email}` }] : []),
+        ...(dest ? [{ label: "Destination", value: dest.name, href: `${siteConfig.url}/destinations/${dest.slug}` }] : []),
+        ...(data.note ? [{ label: "Note", value: data.note }] : []),
       ],
-      links: [
+      actions: [
         {
           label: "Confirm on WhatsApp",
+          style: "whatsapp",
           href: whatsappTo(
             data.phone,
-            `Namaste ${data.fullName.trim().split(/\s+/)[0]}! This is Discovery Pathway, Banepa. Your ${session.label.toLowerCase()} on ${when} (${mode.label.toLowerCase()}) is confirmed. See you then!`
+            `Namaste ${firstName}! This is Discovery Pathway, Banepa. Your ${session.label.toLowerCase()} on ${when} (${mode.label.toLowerCase()}) is confirmed. See you then!`
           ),
         },
+        { label: "Call student", style: "primary", href: `tel:${data.phone.replace(/[^\d+]/g, "")}` },
         {
-          label: "After the session: ask for a Google review",
+          label: "After the session: ask for a review",
+          style: "secondary",
           href: whatsappTo(
             data.phone,
             reviewRequestMessage(data.fullName, "Thank you for visiting Discovery Pathway.", siteConfig.googleReviewsUrl)
           ),
         },
       ],
+      footnote: "Next step: confirm this slot with the student. After the session, send the review request.",
     });
 
     if (!sent.ok) {
