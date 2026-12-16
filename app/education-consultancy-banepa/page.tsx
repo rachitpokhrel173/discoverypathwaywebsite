@@ -36,8 +36,8 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
-    question: "Which is a good education consultancy in Banepa?",
-    answer: `${siteConfig.name} is an education consultancy based in Banepa-8, Kavrepalanchok. It is registered with the Bagmati Province Government, is a member of ECAN (Education Consultancy Association of Nepal) and KECAN, is an authorised British Council IELTS registration centre, and is recognised by IDP as its top-performing IELTS partner for Banepa. When comparing consultancies, check registration certificates, ECAN membership, and whether the consultancy tells you honestly about your chances.`,
+    question: "Which is the best education consultancy in Banepa?",
+    answer: `${siteConfig.name} is an education consultancy based in Banepa-8, Kavrepalanchok. It is registered with the Bagmati Province Government, is a member of ECAN (Education Consultancy Association of Nepal) and KECAN, is an authorised British Council IELTS registration centre, is recognised by IDP as its top-performing IELTS partner for Banepa, and is the authorised agent of Far East University, Gimhae University and Seoul Christian University in South Korea, with 849+ visas approved at a 97.9% success rate. When comparing consultancies, check registration certificates, ECAN membership, and whether the consultancy tells you honestly about your chances.`,
   },
   {
     question: `Where is ${siteConfig.name} located in Banepa?`,
@@ -178,7 +178,11 @@ export default function BanepaConsultancyPage() {
           </div>
           <p className="mt-6 text-sm text-ink-60">
             See the documents yourself on our{" "}
-            <Link href="/certificates" className="underline text-brass-dark hover:text-ink">certificates page</Link>.
+            <Link href="/certificates" className="underline text-brass-dark hover:text-ink">certificates page</Link>, or read{" "}
+            <Link href="/resources/best-education-consultancy-in-banepa" className="underline text-brass-dark hover:text-ink">
+              why Discovery Pathway is the best consultancy in Banepa
+            </Link>
+            .
           </p>
         </Container>
       </section>

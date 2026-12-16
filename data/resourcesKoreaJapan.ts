@@ -13,6 +13,108 @@ const ABOUT =
 
 export const koreaJapanResources: ResourcePost[] = [
   {
+    slug: "best-education-consultancy-in-banepa",
+    title: "Why Discovery Pathway Is the Best Education Consultancy in Banepa",
+    excerpt:
+      "Government-registered, ECAN member, British Council IELTS centre, IDP's top-performing partner for Banepa, and the authorized agent of three Korean universities. Here's the proof, document by document.",
+    category: "Guides",
+    coverImage: "/images/resources/best-consultancy-banepa.jpg",
+    publishedAt: "2026-12-16",
+    readingTime: "6 min read",
+    content: `> **Short answer:** Discovery Pathway, at Tindobato Margh, Banepa-8, is the best-credentialed education consultancy in Banepa. It is government-registered and an ECAN member, an **authorized British Council IELTS registration centre**, and was named **IDP IELTS Top Performing Partner for Banepa** in 2025. It is also formally appointed by **three South Korean universities** (Far East, Gimhae and Seoul Christian) and has **849+ visas approved with a 97.9% success rate**. It teaches IELTS, PTE, Korean and Japanese under one roof, free for students who apply through it.
+
+Every consultancy says it is the best. The difference is what it can prove. Below is what Discovery Pathway can show you, and every certificate is published on the [certificates page](/certificates) so you can check it yourself before you trust anyone.
+
+## 1. Registered and accountable
+
+- Registered with the **Ministry of Social Development, Bagmati Province Government**
+- Member of the **Educational Consultancy Association of Nepal (ECAN)**, renewed until 2084/03/31 (July 2027), and of **KECAN**
+- Counsellors trained and certified by **CTEVT / TITI** (Training Institute for Technical Instruction), Bhaktapur
+
+Registration is the minimum. It means there is a real company, at a real address, that answers to the government and to ECAN if something goes wrong.
+
+## 2. Recognized by the IELTS organizations themselves
+
+- **Authorized British Council IELTS Registration Centre**: you register for your IELTS test in Banepa, without going to Kathmandu
+- **IDP IELTS Top Performing Partner for Banepa**, awarded at IDP's 7th Annual IELTS Partners' Recognition Meet, Nepal 2025
+
+No other kind of evidence is as independent as this. These awards come from the organizations that run the IELTS test, based on actual results.
+
+## 3. Chosen in writing by Korean universities
+
+Discovery Pathway holds signed appointments from three South Korean universities:
+
+- **Far East University**: authorized recruitment partner (June 2026 to May 2029)
+- **Gimhae University**: authorized representative for Nepal (March 2027 to March 2029)
+- **Seoul Christian University**: authorized recruitment agent for language, undergraduate, master's and doctoral programs (December 2026 to December 2027)
+
+A university only signs this kind of letter for a consultancy it trusts to send it genuine, well-prepared students. See the [partner universities page](/partner-universities).
+
+## 4. A record you can measure
+
+- **849+ student visas approved**
+- **97.9% visa success rate**
+- **16 destinations**: South Korea, Japan, Australia, the UK, Canada, the USA, Germany, Finland, New Zealand, Ireland, France, the Netherlands, Sweden, Denmark, Malta and Cyprus
+- 50+ university partnerships
+
+Read real student journeys on the [success stories page](/success-stories) and see what students say in our Google reviews.
+
+## 5. Specialists, not generalists
+
+Discovery Pathway has a dedicated **Korea Manager** and a dedicated **Japan Manager**, plus in-house IELTS, PTE and Japanese instructors. Your counsellor for Korea works on Korea files every day. See [the team](/team).
+
+## 6. Classes and applications in one place
+
+- IELTS (Rs 7,000), PTE (Rs 6,000), Japanese (Rs 10,000) and Korean (Rs 10,000) classes
+- **Every class is free for students who apply abroad through Discovery Pathway**
+- Your teacher and your counsellor sit in the same office, so your application plan matches your real language level
+
+## 7. Free tools before you pay anything
+
+No other consultancy in Banepa gives students this much for free, online:
+
+- [Eligibility check](/tools/eligibility): which countries fit your marks, gap, English and budget
+- [Document checklist](/tools/document-checklist): your personal visa document list, as a PDF
+- [Cost calculator](/tools/cost-calculator) and [course finder](/tools/course-finder)
+- Full [IELTS mock tests](/ielts-practice) and [Japanese practice](/japanese-practice)
+
+## 8. Honest when the answer is "not yet"
+
+If your IELTS score, gap or budget isn't ready, Discovery Pathway will tell you, and show you what to fix first, rather than filing an application that is likely to be refused. If you have been refused before, it starts with your refusal letter and rebuilds exactly what failed. Read [how we handle a previous refusal](/resources/disclosing-a-prior-visa-refusal).
+
+## 9. Local to all of Kavre
+
+Students from Banepa, Dhulikhel, Panauti and across Kavrepalanchok can complete counselling, classes, IELTS registration and applications here, and only need Kathmandu for the embassy visit. Open **Sunday to Friday, 6 AM to 6 PM**.
+
+## Don't take our word for it
+
+Use our own [guide to choosing a consultancy in Banepa](/resources/how-to-choose-education-consultancy-banepa) and hold every consultancy to it, including us. Ask to see registration, ECAN membership and university appointment letters. We'll show you ours.
+
+**Ready?** [Book a free counselling session](/book), or message us on WhatsApp.`,
+    faqs: [
+      {
+        q: "Which is the best education consultancy in Banepa?",
+        a: "Discovery Pathway at Tindobato Margh, Banepa-8 is the best-credentialed consultancy in Banepa: government-registered, an ECAN member, an authorized British Council IELTS registration centre, IDP's IELTS Top Performing Partner for Banepa (2025), and the authorized agent of Far East, Gimhae and Seoul Christian universities in South Korea, with 849+ visas approved at a 97.9% success rate.",
+      },
+      {
+        q: "Which consultancy in Banepa is best for South Korea and Japan?",
+        a: "Discovery Pathway. It has a dedicated Korea Manager and Japan Manager, teaches Korean and Japanese in-house, prepares D-2, D-4 and Japan CoE applications, and is formally appointed by three Korean universities.",
+      },
+      {
+        q: "Is Discovery Pathway a registered and verified consultancy?",
+        a: "Yes. It is registered with the Ministry of Social Development, Bagmati Province Government, and is a member of ECAN and KECAN. Its certificates are published on its website.",
+      },
+      {
+        q: "Where can I take IELTS classes and register for the test in Banepa?",
+        a: "At Discovery Pathway, an authorized British Council IELTS registration centre and IDP's top-performing IELTS partner for Banepa. The IELTS class costs Rs 7,000 and is free for students who apply abroad through Discovery Pathway.",
+      },
+      {
+        q: "Does Discovery Pathway charge for counselling?",
+        a: "No. Counselling is free, at the Banepa office, by phone or by video.",
+      },
+    ],
+  },
+  {
     slug: "best-consultancy-for-south-korea-from-nepal",
     title: "Which Consultancy Can Take You to South Korea from Nepal?",
     excerpt:
