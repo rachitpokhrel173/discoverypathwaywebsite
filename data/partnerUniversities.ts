@@ -1,4 +1,8 @@
-/** South Korean universities that have formally appointed Discovery Pathway. Each one has a certificate on /certificates. */
+/**
+ * South Korean universities that have formally appointed Discovery Pathway.
+ * Some appointment letters are public (shown on /certificates); others are confidential
+ * and are only shown to students at the office: leave certificateImage out for those.
+ */
 export interface PartnerUniversity {
   slug: string;
   name: string;
@@ -6,8 +10,9 @@ export interface PartnerUniversity {
   logo?: string;
   role: string;
   /** Exactly as written on the appointment document. */
-  validity: string;
-  certificateImage: string;
+  validity?: string;
+  /** Public certificate image. Omit when the document is confidential. */
+  certificateImage?: string;
   visa: string;
   programs: string[];
   entry: string;
@@ -16,6 +21,54 @@ export interface PartnerUniversity {
 }
 
 export const partnerUniversities: PartnerUniversity[] = [
+  {
+    slug: "gachon-university",
+    name: "Gachon University",
+    location: "Seongnam-si, Gyeonggi-do (Seoul metropolitan area), South Korea",
+    role: "Recognized International Student Recruitment Agency / Partner",
+    validity: "2 years from October 28, 2026",
+    visa: "D-2 (degree)",
+    programs: ["Undergraduate degrees (4 years), e.g. Business Administration", "Master's degrees (2 years), e.g. Business Administration"],
+    entry: "Generally IELTS 6.0, GPA 60%+, study gap of 5 years or less",
+    facts: [
+      "Certificate of International Student Recruitment issued by Gachon University's Office of International Affairs",
+      "Master's tuition about KRW 5,243,000 per semester, with scholarships (confirm for your intake)",
+    ],
+    summary:
+      "Gachon University's Office of International Affairs has recognized Discovery Pathway Pvt. Ltd. as a recruitment agency and partner for international students. Gachon is in the Seoul metropolitan area, close to Seoul by subway.",
+  },
+  {
+    slug: "jeonju-university",
+    name: "Jeonju University",
+    location: "Jeonju-si, Jeollabuk-do, South Korea",
+    role: "Delegated Recruitment Agent",
+    validity: "Delegation period November 1, 2026 to October 30, 2028",
+    visa: "D-4 (language) and D-2 (degree)",
+    programs: ["Language Education Institute (Korean)", "Undergraduate degrees, e.g. Business Administration", "Graduate programs"],
+    entry: "Undergraduate: generally IELTS 5.5+, GPA 3.2/4.0 (3.0 for the regional visa), gap of 3 years or less",
+    facts: [
+      "Delegated to promote the university, recruit students and handle admission and study-visa procedures",
+      "Undergraduate tuition about KRW 3,915,000 per semester; 40% off for all freshmen, more with higher IELTS (confirm for your intake)",
+    ],
+    summary:
+      "Jeonju University's Office of International Affairs has delegated Discovery Pathway to recruit students for its language education institute, undergraduate and graduate programs, and to handle the admission and study-visa procedures.",
+  },
+  {
+    slug: "tongmyong-university",
+    name: "Tongmyong University",
+    location: "Busan, South Korea",
+    logo: "/images/partners/tongmyong_Uni.jpg",
+    role: "Official Partner University",
+    visa: "D-2 (degree, regional visa)",
+    programs: ["Global Business", "Tech Management & Innovation", "Digital Design & Marketing"],
+    entry: "IELTS 5.5+ or TOEFL 80+",
+    facts: [
+      "Classes 3–4 days a week",
+      "Tuition about KRW 3,000,000 per semester; IELTS-based scholarships of 20–50% (confirm for your intake)",
+    ],
+    summary:
+      "Tongmyong University in Busan has chosen Discovery Pathway as a partner to recruit Nepali students for its undergraduate programs, with IELTS-based scholarships.",
+  },
   {
     slug: "far-east-university",
     name: "Far East University",

@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     question: "Which is the best education consultancy in Banepa?",
-    answer: `${siteConfig.name} is an education consultancy based in Banepa-8, Kavrepalanchok. It is registered with the Bagmati Province Government, is a member of ECAN (Education Consultancy Association of Nepal) and KECAN, is an authorised British Council IELTS registration centre, is recognised by IDP as its top-performing IELTS partner for Banepa, and is the authorised agent of Far East University, Gimhae University and Seoul Christian University in South Korea, with 849+ visas approved at a 97.9% success rate. When comparing consultancies, check registration certificates, ECAN membership, and whether the consultancy tells you honestly about your chances.`,
+    answer: `${siteConfig.name} is an education consultancy based in Banepa-8, Kavrepalanchok. It is registered with the Bagmati Province Government, is a member of ECAN (Education Consultancy Association of Nepal) and KECAN, is an authorised British Council IELTS registration centre, is recognised by IDP as its top-performing IELTS partner for Banepa, and is the authorised agent of six South Korean universities (Gachon, Jeonju, Tongmyong, Far East, Gimhae and Seoul Christian), with 849+ visas approved at a 97.9% success rate. When comparing consultancies, check registration certificates, ECAN membership, and whether the consultancy tells you honestly about your chances.`,
   },
   {
     question: `Where is ${siteConfig.name} located in Banepa?`,
@@ -46,7 +46,7 @@ const faqs = [
   {
     question: `Which countries does ${siteConfig.name} help students go to?`,
     answer:
-      "South Korea (D-2 and D-4 visas), Japan, Australia (Subclass 500), the United Kingdom, Canada, the USA, Germany, Finland, New Zealand, Ireland, France, the Netherlands, Sweden, Denmark, Malta and Cyprus. The consultancy is an authorised recruitment partner of Far East University and an authorised representative of Gimhae University in South Korea, and holds a letter of authorization from Seoul Christian University.",
+      "South Korea (D-2 and D-4 visas), Japan, Australia (Subclass 500), the United Kingdom, Canada, the USA, Germany, Finland, New Zealand, Ireland, France, the Netherlands, Sweden, Denmark, Malta and Cyprus. The consultancy is an authorised recruitment partner of Far East University and an authorised representative of Gimhae University in South Korea, and is also appointed by Gachon University, Jeonju University, Tongmyong University and Seoul Christian University.",
   },
   {
     question: "Are there IELTS and language classes in Banepa?",
@@ -83,7 +83,7 @@ const credentials = [
   {
     icon: Building2,
     title: "Korean university partner",
-    text: "Authorised recruitment partner of Far East University and Seoul Christian University, and authorised representative of Gimhae University.",
+    text: "Authorised agent of six Korean universities: Gachon, Jeonju, Tongmyong, Far East, Gimhae and Seoul Christian.",
   },
   {
     icon: TrendingUp,

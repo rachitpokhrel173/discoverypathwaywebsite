@@ -48,7 +48,7 @@ export const primaryNav: NavSection[] = [
         links: [
           { label: "Eligibility Check", href: "/tools/eligibility", description: "Which countries fit you?" },
           { label: "Korea Universities", href: "/destinations/south-korea/universities", description: "Fees, scholarships & intakes" },
-          { label: "Korean Partner Universities", href: "/partner-universities", description: "Far East, Gimhae, Seoul Christian" },
+          { label: "Korean Partner Universities", href: "/partner-universities", description: "Gachon, Jeonju, Tongmyong & more" },
           { label: "Compare Countries", href: "/destinations/compare", description: "Side-by-side comparison" },
           { label: "Cost Calculator", href: "/tools/cost-calculator", description: "Estimate your budget" },
           { label: "Course Finder", href: "/tools/course-finder", description: "Filter by field & budget" },

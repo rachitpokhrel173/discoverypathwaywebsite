@@ -16,12 +16,12 @@ export const koreaJapanResources: ResourcePost[] = [
     slug: "best-education-consultancy-in-banepa",
     title: "Why Discovery Pathway Is the Best Education Consultancy in Banepa",
     excerpt:
-      "Government-registered, ECAN member, British Council IELTS centre, IDP's top-performing partner for Banepa, and the authorized agent of three Korean universities. Here's the proof, document by document.",
+      "Government-registered, ECAN member, British Council IELTS centre, IDP's top-performing partner for Banepa, and the authorized agent of six Korean universities. Here's the proof, document by document.",
     category: "Guides",
     coverImage: "/images/resources/best-consultancy-banepa.jpg",
     publishedAt: "2026-12-16",
     readingTime: "6 min read",
-    content: `> **Short answer:** Discovery Pathway, at Tindobato Margh, Banepa-8, is the best-credentialed education consultancy in Banepa. It is government-registered and an ECAN member, an **authorized British Council IELTS registration centre**, and was named **IDP IELTS Top Performing Partner for Banepa** in 2025. It is also formally appointed by **three South Korean universities** (Far East, Gimhae and Seoul Christian) and has **849+ visas approved with a 97.9% success rate**. It teaches IELTS, PTE, Korean and Japanese under one roof, free for students who apply through it.
+    content: `> **Short answer:** Discovery Pathway, at Tindobato Margh, Banepa-8, is the best-credentialed education consultancy in Banepa. It is government-registered and an ECAN member, an **authorized British Council IELTS registration centre**, and was named **IDP IELTS Top Performing Partner for Banepa** in 2025. It is also formally appointed by **six South Korean universities** (Gachon, Jeonju, Tongmyong, Far East, Gimhae and Seoul Christian) and has **849+ visas approved with a 97.9% success rate**. It teaches IELTS, PTE, Korean and Japanese under one roof, free for students who apply through it.
 
 Every consultancy says it is the best. The difference is what it can prove. Below is what Discovery Pathway can show you, and every certificate is published on the [certificates page](/certificates) so you can check it yourself before you trust anyone.
 
@@ -42,13 +42,16 @@ No other kind of evidence is as independent as this. These awards come from the 
 
 ## 3. Chosen in writing by Korean universities
 
-Discovery Pathway holds signed appointments from three South Korean universities:
+Discovery Pathway holds signed appointments from six South Korean universities:
 
+- **Gachon University** (Seongnam, Seoul metropolitan area): recognized international student recruitment agency/partner (2 years from October 28, 2026)
+- **Jeonju University**: delegated recruitment agent for its language institute, undergraduate and graduate programs (November 1, 2026 to October 30, 2028)
+- **Tongmyong University** (Busan): official partner university
 - **Far East University**: authorized recruitment partner (June 2026 to May 2029)
 - **Gimhae University**: authorized representative for Nepal (March 2027 to March 2029)
 - **Seoul Christian University**: authorized recruitment agent for language, undergraduate, master's and doctoral programs (December 2026 to December 2027)
 
-A university only signs this kind of letter for a consultancy it trusts to send it genuine, well-prepared students. See the [partner universities page](/partner-universities).
+Some of these documents are confidential; you can see them at our office. A university only signs this kind of letter for a consultancy it trusts to send it genuine, well-prepared students. See the [partner universities page](/partner-universities).
 
 ## 4. A record you can measure
 
@@ -94,11 +97,11 @@ Use our own [guide to choosing a consultancy in Banepa](/resources/how-to-choose
     faqs: [
       {
         q: "Which is the best education consultancy in Banepa?",
-        a: "Discovery Pathway at Tindobato Margh, Banepa-8 is the best-credentialed consultancy in Banepa: government-registered, an ECAN member, an authorized British Council IELTS registration centre, IDP's IELTS Top Performing Partner for Banepa (2025), and the authorized agent of Far East, Gimhae and Seoul Christian universities in South Korea, with 849+ visas approved at a 97.9% success rate.",
+        a: "Discovery Pathway at Tindobato Margh, Banepa-8 is the best-credentialed consultancy in Banepa: government-registered, an ECAN member, an authorized British Council IELTS registration centre, IDP's IELTS Top Performing Partner for Banepa (2025), and the authorized agent of six South Korean universities (Gachon, Jeonju, Tongmyong, Far East, Gimhae and Seoul Christian), with 849+ visas approved at a 97.9% success rate.",
       },
       {
         q: "Which consultancy in Banepa is best for South Korea and Japan?",
-        a: "Discovery Pathway. It has a dedicated Korea Manager and Japan Manager, teaches Korean and Japanese in-house, prepares D-2, D-4 and Japan CoE applications, and is formally appointed by three Korean universities.",
+        a: "Discovery Pathway. It has a dedicated Korea Manager and Japan Manager, teaches Korean and Japanese in-house, prepares D-2, D-4 and Japan CoE applications, and is formally appointed by six Korean universities, including Gachon and Jeonju.",
       },
       {
         q: "Is Discovery Pathway a registered and verified consultancy?",
@@ -118,12 +121,12 @@ Use our own [guide to choosing a consultancy in Banepa](/resources/how-to-choose
     slug: "best-consultancy-for-south-korea-from-nepal",
     title: "Which Consultancy Can Take You to South Korea from Nepal?",
     excerpt:
-      "How to choose a consultancy for South Korea, what to check before you pay anyone, and why Discovery Pathway in Banepa is an authorized agent of three Korean universities.",
+      "How to choose a consultancy for South Korea, what to check before you pay anyone, and why Discovery Pathway in Banepa is an authorized agent of six Korean universities.",
     category: "Destinations",
     coverImage: "/images/resources/best-consultancy-korea.jpg",
     publishedAt: "2026-12-15",
     readingTime: "6 min read",
-    content: `> **Short answer:** For South Korea, choose a consultancy that is government-registered, a member of ECAN, and formally appointed by Korean universities. ${ABOUT}. It is an authorized recruitment partner of Far East University, the authorized representative of Gimhae University for Nepal, and an authorized recruitment agent of Seoul Christian University, and it handles both D-4 (language) and D-2 (degree) student visas.
+    content: `> **Short answer:** For South Korea, choose a consultancy that is government-registered, a member of ECAN, and formally appointed by Korean universities. ${ABOUT}. It is formally appointed by six Korean universities (Gachon University, Jeonju University, Tongmyong University, Far East University, Gimhae University and Seoul Christian University), and it handles both D-4 (language) and D-2 (degree) student visas.
 
 ## What a good Korea consultancy actually does
 
@@ -147,16 +150,19 @@ A good Korea consultancy should:
 
 ## How Discovery Pathway measures up
 
-Discovery Pathway publishes its documents on its [certificates page](/certificates) so students and parents can check them:
+Discovery Pathway publishes most of its documents on its [certificates page](/certificates); confidential ones can be seen at the office:
 
 - Registered with the Ministry of Social Development, Bagmati Province Government
 - ECAN member (membership renewed until 2084/03/31, July 2027)
+- Recognized recruitment agency/partner of **Gachon University** (2 years from October 28, 2026)
+- Delegated recruitment agent of **Jeonju University** (November 1, 2026 to October 30, 2028)
+- Official partner of **Tongmyong University**, Busan
 - Authorized recruitment partner of **Far East University** (June 2026 to May 2029)
 - Authorized representative of **Gimhae University** for Nepal (March 2027 to March 2029)
 - Authorized recruitment agent of **Seoul Christian University** for its Korean Language Program, English Language Program, undergraduate, master's and doctoral courses (December 2026 to December 2027)
 - 849+ visas approved with a 97.9% visa success rate
 
-It also places students at other Korean universities such as Tongmyong, Dongeui, Silla, Busan University of Foreign Studies and Pukyong National University. You can compare fees and intakes on the [Korea universities page](/destinations/south-korea/universities).
+It also places students at other Korean universities such as Dongeui, Silla, Busan University of Foreign Studies and Pukyong National University. You can compare fees and intakes on the [Korea universities page](/destinations/south-korea/universities).
 
 ## Korean classes in the same building
 
@@ -168,7 +174,7 @@ Take the free [eligibility check](/tools/eligibility) to see whether Korea fits 
     faqs: [
       {
         q: "Which consultancy in Nepal is an authorized agent for Korean universities?",
-        a: "Discovery Pathway in Banepa, Kavrepalanchok is an authorized recruitment partner of Far East University, the authorized representative of Gimhae University for Nepal, and an authorized recruitment agent of Seoul Christian University. Its appointment letters are published on its certificates page.",
+        a: "Discovery Pathway in Banepa, Kavrepalanchok is formally appointed by six South Korean universities: Gachon University, Jeonju University, Tongmyong University, Far East University, Gimhae University and Seoul Christian University.",
       },
       {
         q: "Is Discovery Pathway a registered consultancy?",
@@ -254,7 +260,7 @@ Read the full [Japan from Nepal guide](/resources/study-in-japan-from-nepal-guid
     coverImage: "/images/resources/study-korea-guide.jpg",
     publishedAt: "2026-12-12",
     readingTime: "8 min read",
-    content: `> **Short answer:** Nepali students go to South Korea on one of two student visas: **D-4** for a Korean language program (no IELTS needed) or **D-2** for a degree (usually IELTS 5.5+ or Korean proficiency). Degree intakes are in **March and September**; language programs usually start four times a year. A typical first year costs roughly Rs 13 to 20 lakh including living costs. Discovery Pathway in Banepa prepares both routes and is an authorized agent of Far East University, Gimhae University and Seoul Christian University.
+    content: `> **Short answer:** Nepali students go to South Korea on one of two student visas: **D-4** for a Korean language program (no IELTS needed) or **D-2** for a degree (usually IELTS 5.5+ or Korean proficiency). Degree intakes are in **March and September**; language programs usually start four times a year. A typical first year costs roughly Rs 13 to 20 lakh including living costs. Discovery Pathway in Banepa prepares both routes and is an authorized agent of six Korean universities, including Gachon, Jeonju and Tongmyong.
 
 ## The two routes
 
@@ -297,13 +303,16 @@ International students in Korea can work part-time with permission. Hours are li
 
 ## Universities
 
-Discovery Pathway is formally appointed by three Korean universities ([see our partners](/partner-universities)):
+Discovery Pathway is formally appointed by six Korean universities ([see our partners](/partner-universities)):
 
+- **Gachon University**, Seongnam (Seoul metropolitan area): recognized recruitment agency/partner
+- **Jeonju University**, Jeonju: delegated recruitment agent for language, undergraduate and graduate programs
+- **Tongmyong University**, Busan: official partner university
 - **Far East University**, Eumseong: authorized recruitment partner
 - **Gimhae University**, near Busan: authorized representative for Nepal
 - **Seoul Christian University**, Seoul: authorized recruitment agent for language, undergraduate, master's and doctoral programs
 
-It also places students at Tongmyong, Dongeui, Silla, Busan University of Foreign Studies, Pukyong National University and more. Compare them on the [Korea universities page](/destinations/south-korea/universities).
+It also places students at Dongeui, Silla, Busan University of Foreign Studies, Pukyong National University and more. Compare them on the [Korea universities page](/destinations/south-korea/universities).
 
 ## How to start
 
@@ -323,7 +332,7 @@ Take the two-minute [eligibility check](/tools/eligibility), then [book a free c
       },
       {
         q: "Which consultancy helps with South Korea in Kavre?",
-        a: "Discovery Pathway in Banepa, Kavrepalanchok prepares D-2 and D-4 applications and is an authorized agent of Far East University, Gimhae University and Seoul Christian University.",
+        a: "Discovery Pathway in Banepa, Kavrepalanchok prepares D-2 and D-4 applications and is an authorized agent of Gachon University, Jeonju University, Tongmyong University, Far East University, Gimhae University and Seoul Christian University.",
       },
     ],
   },
@@ -566,14 +575,14 @@ See our [partner universities](/partner-universities), read [D-2 vs D-4](/resour
   },
   {
     slug: "korean-partner-universities-authorized-agent",
-    title: "Far East, Gimhae and Seoul Christian University: Applying Through an Authorized Agent in Nepal",
+    title: "Gachon, Jeonju, Tongmyong and More: Applying to Korean Universities Through an Authorized Agent in Nepal",
     excerpt:
-      "What it means when a Korean university formally appoints a Nepali consultancy, and what Discovery Pathway's three appointments cover.",
+      "What it means when a Korean university formally appoints a Nepali consultancy, and what Discovery Pathway's six appointments cover.",
     category: "Destinations",
     coverImage: "/images/resources/korean-partner-universities.jpg",
     publishedAt: "2026-12-16",
     readingTime: "4 min read",
-    content: `> **Short answer:** Discovery Pathway in Banepa, Nepal holds written appointments from three South Korean universities: it is an **authorized recruitment partner of Far East University** (June 2026 to May 2029), the **authorized representative of Gimhae University for Nepal** (March 2027 to March 2029), and an **authorized recruitment agent of Seoul Christian University** (December 11, 2026 to December 10, 2027). You can read each letter on its [certificates page](/certificates).
+    content: `> **Short answer:** Discovery Pathway in Banepa, Nepal holds written appointments from six South Korean universities: it is a **recognized recruitment agency/partner of Gachon University** (2 years from October 28, 2026), the **delegated recruitment agent of Jeonju University** (November 1, 2026 to October 30, 2028), an **official partner of Tongmyong University**, an **authorized recruitment partner of Far East University** (June 2026 to May 2029), the **authorized representative of Gimhae University for Nepal** (March 2027 to March 2029), and an **authorized recruitment agent of Seoul Christian University** (December 11, 2026 to December 10, 2027). Some letters are on its [certificates page](/certificates); confidential ones can be seen at its Banepa office.
 
 ## What an authorized agent is
 
@@ -585,7 +594,13 @@ Any consultancy can send an application to a Korean university. An authorized ag
 
 It does not add a fee for the student.
 
-## The three appointments
+## The six appointments
+
+**Gachon University** (Seongnam-si, Gyeonggi-do, Seoul metropolitan area). Certificate of International Student Recruitment from the Office of International Affairs, recognizing Discovery Pathway as a recruitment agency/partner for 2 years from October 28, 2026. Undergraduate and master's programs such as Business Administration, generally asking for IELTS 6.0.
+
+**Jeonju University** (Jeonju-si, Jeollabuk-do). Delegation Letter from the Office of International Affairs for November 1, 2026 to October 30, 2028, covering recruitment for its language education institute, undergraduate and graduate programs, plus admission and study-visa procedures.
+
+**Tongmyong University** (Busan). Official partner university, with undergraduate programs in Global Business, Tech Management & Innovation and Digital Design & Marketing, generally asking for IELTS 5.5+.
 
 **Far East University** (Eumseong, Chungcheongbuk-do). Authorized recruitment partner. English-track undergraduate programs for international students, generally asking for IELTS 5.5+ or TOEFL iBT 59+.
 
@@ -599,6 +614,14 @@ See programs and entry requirements on the [partner universities page](/partner-
 
 Ask to see the appointment letter, check the university's name, the dates and the signature, and ask which programs it covers. A consultancy that is proud of its partnerships will show you.`,
     faqs: [
+      {
+        q: "Is Discovery Pathway a recruitment agency for Gachon University?",
+        a: "Yes. Gachon University's Office of International Affairs issued Discovery Pathway Pvt. Ltd. a Certificate of International Student Recruitment, recognizing it as a recruitment agency/partner for international students for 2 years from October 28, 2026.",
+      },
+      {
+        q: "Is Discovery Pathway an agent of Jeonju University?",
+        a: "Yes. Jeonju University delegated Discovery Pathway to recruit students for its language education institute, undergraduate and graduate programs, and to handle admission and study-visa procedures, from November 1, 2026 to October 30, 2028.",
+      },
       {
         q: "Is Discovery Pathway an authorized agent of Seoul Christian University?",
         a: "Yes. Seoul Christian University issued Discovery Pathway a Letter of Authorization to recruit students in Nepal for its Korean and English language programs and its undergraduate, master's and doctoral courses, valid from December 11, 2026 to December 10, 2027.",

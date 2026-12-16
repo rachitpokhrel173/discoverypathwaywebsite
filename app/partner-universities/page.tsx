@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarCheck, FileBadge2, GraduationCap, MapPin, ShieldCheck } from "lucide-react";
+import { CalendarCheck, FileBadge2, GraduationCap, Lock, MapPin, ShieldCheck } from "lucide-react";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Breadcrumbs from "@/components/shared/Breadcrumbs";
@@ -10,16 +10,16 @@ import { partnerUniversities } from "@/data/partnerUniversities";
 import { siteConfig } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Partner Universities in South Korea: Far East, Gimhae & Seoul Christian",
+  title: "Partner Universities in South Korea: Gachon, Jeonju, Tongmyong, Far East, Gimhae & Seoul Christian",
   description:
-    "Discovery Pathway in Banepa, Nepal is an authorized recruitment partner of Far East University, the authorized representative of Gimhae University and an authorized agent of Seoul Christian University. See programs, entry requirements and the official appointment letters.",
+    "Six South Korean universities have formally appointed Discovery Pathway in Banepa, Nepal to recruit Nepali students: Gachon University, Jeonju University, Tongmyong University, Far East University, Gimhae University and Seoul Christian University. See programs, entry requirements and appointment dates.",
   alternates: { canonical: "/partner-universities" },
 };
 
 const faqs = [
   {
     q: "Which Korean universities is Discovery Pathway an official agent for?",
-    a: "Discovery Pathway is an authorized recruitment partner of Far East University (June 2026 to May 2029), the authorized representative for Nepal of Gimhae University (March 2027 to March 2029) and an authorized recruitment agent of Seoul Christian University (December 11, 2026 to December 10, 2027). Each appointment letter is published on the certificates page.",
+    a: "Six: Gachon University (recognized recruitment agency, 2 years from October 28, 2026), Jeonju University (delegated agent, November 1, 2026 to October 30, 2028), Tongmyong University (official partner), Far East University (authorized recruitment partner, June 2026 to May 2029), Gimhae University (authorized representative for Nepal, March 2027 to March 2029) and Seoul Christian University (authorized recruitment agent, December 11, 2026 to December 10, 2027).",
   },
   {
     q: "Does applying through an authorized agent cost more?",
@@ -27,7 +27,11 @@ const faqs = [
   },
   {
     q: "Can I apply to other Korean universities through Discovery Pathway too?",
-    a: "Yes. Besides these three formal appointments we place students at many other Korean universities, including Tongmyong, Dongeui, Silla, Busan University of Foreign Studies and Pukyong National University. See the full Korea university list for fees and intakes.",
+    a: "Yes. Besides these six formal appointments we place students at many other Korean universities, including Dongeui, Silla, Busan University of Foreign Studies, Pukyong National University and Sungshin Women's University. See the full Korea university list for fees and intakes.",
+  },
+  {
+    q: "Can I see the appointment letters?",
+    a: "Yes. The Far East, Gimhae and Seoul Christian letters are published on the certificates page. The Gachon, Jeonju and Tongmyong documents are confidential, so we show them to students in person at our Banepa office.",
   },
   {
     q: "I don't have IELTS. Can I still go to Korea?",
@@ -60,7 +64,7 @@ export default function PartnerUniversitiesPage() {
           <SectionHeading
             eyebrow="Official appointments · South Korea"
             title="Universities that chose us to represent them in Nepal."
-            description="Three South Korean universities have formally appointed Discovery Pathway to recruit Nepali students. Each appointment is in writing, with dates, and you can read every letter yourself."
+            description={`${partnerUniversities.length} South Korean universities have formally appointed Discovery Pathway to recruit Nepali students. Every appointment is in writing. Some letters are public; confidential ones can be seen at our Banepa office.`}
           />
         </div>
 
@@ -92,7 +96,7 @@ export default function PartnerUniversitiesPage() {
                   <div className="rounded-lg bg-paper-dim p-4">
                     <dt className="mono-label flex items-center gap-1.5 text-ink-60"><ShieldCheck size={14} /> Our role</dt>
                     <dd className="mt-1 text-sm font-semibold text-ink">{u.role}</dd>
-                    <dd className="text-xs text-ink-60">{u.validity}</dd>
+                    {u.validity && <dd className="text-xs text-ink-60">{u.validity}</dd>}
                   </div>
                   <div className="rounded-lg bg-paper-dim p-4">
                     <dt className="mono-label flex items-center gap-1.5 text-ink-60"><GraduationCap size={14} /> Visa & entry</dt>
@@ -117,15 +121,31 @@ export default function PartnerUniversitiesPage() {
                   <Link href={`/book?destination=south-korea&note=${encodeURIComponent(`Interested in ${u.name}`)}`} className="btn-primary">
                     <CalendarCheck size={18} /> Apply to {u.name.split(" ")[0]}
                   </Link>
-                  <Link href="/certificates" className="btn-secondary">
-                    <FileBadge2 size={18} /> See the appointment letter
-                  </Link>
+                  {u.certificateImage ? (
+                    <Link href="/certificates" className="btn-secondary">
+                      <FileBadge2 size={18} /> See the appointment letter
+                    </Link>
+                  ) : (
+                    <span className="inline-flex min-h-[44px] items-center gap-2 text-sm text-ink-60">
+                      <Lock size={16} /> Appointment letter on file: ask to see it at our office
+                    </span>
+                  )}
                 </div>
               </div>
 
-              <Link href="/certificates" className="group relative hidden aspect-[3/4] overflow-hidden rounded-lg border border-ink/10 bg-paper-dim lg:block">
-                <Image src={u.certificateImage} alt={`${u.name} appointment letter for Discovery Pathway`} fill sizes="260px" className="object-cover object-top transition-transform group-hover:scale-[1.03]" />
-              </Link>
+              {u.certificateImage ? (
+                <Link href="/certificates" className="group relative hidden aspect-[3/4] overflow-hidden rounded-lg border border-ink/10 bg-paper-dim lg:block">
+                  <Image src={u.certificateImage} alt={`${u.name} appointment letter for Discovery Pathway`} fill sizes="260px" className="object-cover object-top transition-transform group-hover:scale-[1.03]" />
+                </Link>
+              ) : (
+                <div className="hidden aspect-[3/4] flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed border-ink/15 bg-paper-dim p-6 text-center lg:flex">
+                  <ShieldCheck size={36} className="text-brass" />
+                  <p className="font-display text-lg text-ink">Official appointment</p>
+                  <p className="text-xs leading-relaxed text-ink-60">
+                    Issued by {u.name}. The document is confidential and can be viewed at our Banepa office.
+                  </p>
+                </div>
+              )}
             </article>
           ))}
         </div>
