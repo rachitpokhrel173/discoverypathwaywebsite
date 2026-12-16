@@ -8,6 +8,7 @@ import StickyConsultCTA from "@/components/layout/StickyConsultCTA";
 import ScrollToTop from "@/components/layout/ScrollToTop";
 import GoogleTranslate from "@/components/layout/GoogleTranslate";
 import MotionProvider from "@/components/layout/MotionProvider";
+import { GoogleTagManagerScript, GoogleTagManagerNoScript } from "@/components/layout/GoogleTagManager";
 import { siteConfig } from "@/lib/utils";
 import "./globals.css";
 
@@ -61,6 +62,11 @@ export const metadata: Metadata = {
     "Korean language classes Banepa",
     "Gimhae University Nepal",
     "Seoul Christian University Nepal",
+    "Korea consultancy Nepal",
+    "Japan consultancy Nepal",
+    "Korea Japan consultancy Banepa",
+    "study in Korea without IELTS",
+    "Japan language school Nepal",
     "Japan student visa Nepal",
     "study in Japan from Nepal",
     "Japanese language classes Banepa",
@@ -250,6 +256,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${fraunces.variable} ${inter.variable} ${plexMono.variable}`}>
       <head>
+        <GoogleTagManagerScript />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -260,6 +267,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <GoogleTagManagerNoScript />
         <MotionProvider>
           <a
             href="#main-content"
@@ -268,7 +276,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Skip to main content
           </a>
           <Header />
-          <main id="main-content" className="pt-[var(--header-height)]">
+          <main id="main-content" className="pt-[var(--header-height)] print:pt-0">
             {children}
           </main>
           <Footer />

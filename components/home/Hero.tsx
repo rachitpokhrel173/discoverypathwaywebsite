@@ -91,7 +91,7 @@ export default function Hero() {
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/contact" className="btn-primary shadow-lg shadow-brass/30">
+            <Link href="/book" className="btn-primary shadow-lg shadow-brass/30">
               Book Free Consultation <ArrowRight size={16} />
             </Link>
             <Link href="/destinations" className="btn-ghost-inverse">

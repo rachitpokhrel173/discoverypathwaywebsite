@@ -46,10 +46,13 @@ export const primaryNav: NavSection[] = [
       {
         heading: "Tools",
         links: [
+          { label: "Eligibility Check", href: "/tools/eligibility", description: "Which countries fit you?" },
           { label: "Korea Universities", href: "/destinations/south-korea/universities", description: "Fees, scholarships & intakes" },
+          { label: "Korean Partner Universities", href: "/partner-universities", description: "Far East, Gimhae, Seoul Christian" },
           { label: "Compare Countries", href: "/destinations/compare", description: "Side-by-side comparison" },
           { label: "Cost Calculator", href: "/tools/cost-calculator", description: "Estimate your budget" },
           { label: "Course Finder", href: "/tools/course-finder", description: "Filter by field & budget" },
+          { label: "Document Checklist", href: "/tools/document-checklist", description: "Your visa documents, as a PDF" },
         ],
       },
     ],
@@ -101,6 +104,9 @@ export const footerLinks = {
   services: [
     { label: "Destinations", href: "/destinations" },
     { label: "Korea Universities", href: "/destinations/south-korea/universities" },
+    { label: "Korean Partner Universities", href: "/partner-universities" },
+    { label: "Eligibility Check", href: "/tools/eligibility" },
+    { label: "Document Checklist", href: "/tools/document-checklist" },
     { label: "Visa & Application Process", href: "/process" },
     { label: "IELTS, PTE, Japanese & Korean Classes", href: "/classes" },
     { label: "Cost Calculator", href: "/tools/cost-calculator" },
@@ -119,6 +125,7 @@ export const footerLinks = {
     { label: "About Us", href: "/about" },
     { label: "Education Consultancy in Banepa", href: "/education-consultancy-banepa" },
     { label: "Our Team", href: "/team" },
+    { label: "Book a Session", href: "/book" },
     { label: "Contact", href: "/contact" },
     { label: "Privacy Policy", href: "/privacy-policy" },
     { label: "Terms of Service", href: "/terms" },

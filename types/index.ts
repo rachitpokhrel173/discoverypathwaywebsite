@@ -106,4 +106,8 @@ export interface ResourcePost {
   publishedAt: string;
   readingTime: string;
   content: string;
+  /** Last substantive update (defaults to publishedAt). */
+  updatedAt?: string;
+  /** Short question-and-answer pairs, shown as "Quick answers" and published as FAQPage data. */
+  faqs?: { q: string; a: string }[];
 }

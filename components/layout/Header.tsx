@@ -62,7 +62,7 @@ export default function Header() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 h-[var(--header-height)] bg-paper/90 backdrop-blur-md transition-shadow duration-300",
+          "fixed inset-x-0 top-0 z-50 h-[var(--header-height)] bg-paper/90 backdrop-blur-md transition-shadow duration-300 print:hidden",
           scrolled && "shadow-[0_1px_0_rgba(14,27,43,0.08)]"
         )}
       >
@@ -212,7 +212,7 @@ export default function Header() {
               <Phone size={16} />
               <span className="mono-label">{siteConfig.phone}</span>
             </a>
-            <Link href="/contact" className="btn-primary hidden sm:inline-flex">
+            <Link href="/book" className="btn-primary hidden sm:inline-flex">
               Book Free Consultation
             </Link>
             <button

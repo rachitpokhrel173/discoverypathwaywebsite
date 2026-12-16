@@ -39,7 +39,8 @@ const suggestions: SearchResult[] = [
   { title: "Korea Universities", description: "Fees, scholarships & application dates", href: "/destinations/south-korea/universities", type: "Popular" },
   { title: "Cost Calculator", description: "Estimate your study abroad budget", href: "/tools/cost-calculator", type: "Popular" },
   { title: "Visa & Application Process", description: "Every step from consultation to departure", href: "/process", type: "Popular" },
-  { title: "Book Free Consultation", description: "Visit us in Banepa or talk on WhatsApp", href: "/contact", type: "Popular" },
+  { title: "Book Free Consultation", description: "Pick a day and time online", href: "/book", type: "Popular" },
+  { title: "Eligibility Check", description: "Which countries fit your marks and budget?", href: "/tools/eligibility", type: "Popular" },
 ];
 
 export default function SearchOverlay({ onClose }: { onClose: () => void }) {

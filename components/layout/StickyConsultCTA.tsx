@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MessageCircle, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import { siteConfig } from "@/lib/utils";
+import WhatsAppButton from "@/components/layout/WhatsAppButton";
 
 // Phones only: one bottom bar holds every quick action (book, WhatsApp, call),
 // so floating buttons don't pile up over the page.
@@ -20,7 +21,7 @@ export default function StickyConsultCTA() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const onContactPage = pathname === "/contact";
+  const onContactPage = pathname === "/contact" || pathname === "/book";
 
   return (
     <AnimatePresence>
@@ -30,28 +31,19 @@ export default function StickyConsultCTA() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-ink/10 bg-paper/95 px-4 py-3 backdrop-blur-md sm:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-ink/10 bg-paper/95 px-4 py-3 backdrop-blur-md sm:hidden print:hidden"
           style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
         >
           {!onContactPage && (
-            <Link href="/contact" className="btn-primary min-w-0 flex-1">
+            <Link href="/book" className="btn-primary min-w-0 flex-1">
               Book Free Consultation
             </Link>
           )}
-          <a
-            href={`https://wa.me/${siteConfig.whatsapp}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Chat on WhatsApp"
-            className={
-              onContactPage
-                ? "btn-secondary flex-1"
-                : "flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-route text-paper"
-            }
-          >
-            <MessageCircle size={20} />
-            {onContactPage && "WhatsApp"}
-          </a>
+          <WhatsAppButton
+            variant="bar"
+            label={onContactPage ? "WhatsApp" : undefined}
+            className={onContactPage ? "flex-1" : "w-12 px-0"}
+          />
           <a
             href={`tel:${siteConfig.phone}`}
             aria-label="Call Discovery Pathway"

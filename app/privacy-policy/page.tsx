@@ -44,6 +44,13 @@ export default function PrivacyPolicyPage() {
               consent as part of the application process. We do not sell personal information to third
               parties for marketing purposes.
             </p>
+            <p className="mt-3">
+              This website uses Google Tag Manager and Google Analytics to understand how visitors use it (for example, which pages
+              are read most and which tools are used). Google Analytics sets cookies and collects anonymous
+              usage data such as pages visited, device type and approximate location. It does not receive
+              the contents of forms you submit. You can opt out with your browser&rsquo;s privacy settings or
+              Google&rsquo;s analytics opt-out add-on.
+            </p>
           </section>
           <section>
             <h2 className="mb-3 text-xl text-ink">4. Data Retention</h2>

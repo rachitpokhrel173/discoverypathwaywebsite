@@ -145,7 +145,7 @@ export default function MobileNav({ onClose }: { onClose: () => void }) {
 
         <div className="space-y-3 border-t border-ink/10 p-5">
           <LanguageSwitcher variant="inline" className="pb-1" />
-          <Link href="/contact" onClick={onClose} className="btn-primary w-full">
+          <Link href="/book" onClick={onClose} className="btn-primary w-full">
             Book Free Consultation
           </Link>
           <div className="flex gap-3">

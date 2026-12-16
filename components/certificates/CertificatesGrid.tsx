@@ -7,7 +7,7 @@ import { ShieldCheck, X, ZoomIn } from "lucide-react";
 export const credentials = [
   {
     title: "Government Registered Consultancy",
-    detail: "Permit No. xx/xxx/xxx — Ministry of Social Development, Bagmati Province Government",
+    detail: "Registered with the Ministry of Social Development, Bagmati Province Government — permit details available for verification at our office",
     image: "/images/certifications/government-registration.jpg",
   },
   {

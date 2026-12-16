@@ -2,11 +2,18 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Calculator, Compass, ArrowUpRight } from "lucide-react";
+import { Calculator, Compass, ArrowUpRight, ListChecks, ClipboardCheck } from "lucide-react";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 
 const tools = [
+  {
+    icon: ClipboardCheck,
+    title: "Eligibility Check",
+    description: "Eight quick questions about your marks, English and budget. See which countries fit you and what to do next.",
+    href: "/tools/eligibility",
+    cta: "Check my eligibility",
+  },
   {
     icon: Calculator,
     title: "Cost Calculator",
@@ -20,6 +27,13 @@ const tools = [
     description: "Filter real programs by field of study, country, and budget to find your shortlist in minutes.",
     href: "/tools/course-finder",
     cta: "Find my course",
+  },
+  {
+    icon: ListChecks,
+    title: "Document Checklist",
+    description: "Your personal visa document list for your country and situation. Tick items off and save it as a PDF.",
+    href: "/tools/document-checklist",
+    cta: "Build my checklist",
   },
 ];
 

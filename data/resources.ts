@@ -1,6 +1,7 @@
 import { ResourcePost } from "@/types";
+import { koreaJapanResources } from "./resourcesKoreaJapan";
 
-export const resources: ResourcePost[] = [
+const generalResources: ResourcePost[] = [
   {
     slug: "disclosing-a-prior-visa-refusal",
     title: "How to Disclose a Prior Visa Refusal Without Sinking Your Next Application",
@@ -251,9 +252,14 @@ This is the question that separates consultancies. A consultancy that has a real
 
 ## What we'd tell you to verify about us, specifically
 
-We're registered under the Bagmati Province Government, an ECAN member, an authorized British Council IELTS registration centre, and hold direct representation agreements with Far East University and Gimhae University — every one of these is documented on our [certificates page](/certificates), not just claimed in a sales pitch. That's the standard we think every consultancy should be held to, including us.`,
+We're registered under the Bagmati Province Government, an ECAN member, an authorized British Council IELTS registration centre, and hold direct representation agreements with Far East University, Gimhae University and Seoul Christian University — every one of these is documented on our [certificates page](/certificates), not just claimed in a sales pitch. That's the standard we think every consultancy should be held to, including us.`,
   },
 ];
+
+/** All articles, newest first. */
+export const resources: ResourcePost[] = [...koreaJapanResources, ...generalResources].sort((a, b) =>
+  b.publishedAt.localeCompare(a.publishedAt)
+);
 
 export function getResourceBySlug(slug: string): ResourcePost | undefined {
   return resources.find((r) => r.slug === slug);

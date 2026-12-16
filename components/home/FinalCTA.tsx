@@ -12,7 +12,7 @@ export default function FinalCTA() {
           Your consultation is free. Your future shouldn&rsquo;t wait.
         </h2>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Link href="/contact" className="btn-secondary border-transparent bg-ink text-paper hover:bg-ink/85 hover:text-paper">
+          <Link href="/book" className="btn-secondary border-transparent bg-ink text-paper hover:bg-ink/85 hover:text-paper">
             Book Free Consultation <ArrowRight size={16} />
           </Link>
           <a href={`tel:${siteConfig.phone}`} className="btn-secondary border-paper/40 text-paper hover:border-paper hover:bg-paper hover:text-ink">

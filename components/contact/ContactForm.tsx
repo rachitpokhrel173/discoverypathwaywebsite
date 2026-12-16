@@ -7,6 +7,7 @@ import { Loader2, Send, CheckCircle2 } from "lucide-react";
 import { useState } from "react";
 import { contactFormSchema, ContactFormValues } from "@/lib/validations";
 import DestinationSelect from "./DestinationSelect";
+import { trackEvent } from "@/lib/analytics";
 
 const intakeOptions = [
   { value: "next-3-months", label: "Within 3 months" },
@@ -41,6 +42,7 @@ export default function ContactForm() {
         return;
       }
 
+      trackEvent("generate_lead", { form: "contact", destination: data.destination });
       toast.success(json.message);
       setSubmitted(true);
       reset();
