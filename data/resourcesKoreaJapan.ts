@@ -28,7 +28,7 @@ Every consultancy says it is the best. The difference is what it can prove. Belo
 ## 1. Registered and accountable
 
 - Registered with the **Ministry of Social Development, Bagmati Province Government**
-- Member of the **Educational Consultancy Association of Nepal (ECAN)**, renewed until 2084/03/31 (July 2027), and of **KECAN**
+- Member of the **Educational Consultancy Association of Nepal (ECAN)**, renewed until 2084/03/31 (July 2027), and of **KECAN**. Check it yourself on the [ECAN member directory](https://ecan.org.np/our-members/726)
 - Counsellors trained and certified by **CTEVT / TITI** (Training Institute for Technical Instruction), Bhaktapur
 
 Registration is the minimum. It means there is a real company, at a real address, that answers to the government and to ECAN if something goes wrong.
@@ -91,7 +91,7 @@ Students from Banepa, Dhulikhel, Panauti and across Kavrepalanchok can complete 
 
 ## Don't take our word for it
 
-Use our own [guide to choosing a consultancy in Banepa](/resources/how-to-choose-education-consultancy-banepa) and hold every consultancy to it, including us. Ask to see registration, ECAN membership and university appointment letters. We'll show you ours.
+Use our own [guide to choosing a consultancy in Banepa](/resources/how-to-choose-education-consultancy-banepa) and hold every consultancy to it, including us. Ask to see registration, ECAN membership and university appointment letters. We'll show you ours, and you can confirm our ECAN membership on [ECAN's own website](https://ecan.org.np/our-members/726).
 
 **Ready?** [Book a free counselling session](/book), or message us on WhatsApp.`,
     faqs: [
@@ -143,7 +143,7 @@ A good Korea consultancy should:
 ## Five things to check before you pay anyone
 
 1. **Government registration.** Ask to see the registration certificate. Every legitimate consultancy in Nepal has one.
-2. **ECAN membership.** The Educational Consultancy Association of Nepal lists its members.
+2. **ECAN membership.** The Educational Consultancy Association of Nepal lists its members online; here is [Discovery Pathway's ECAN listing](https://ecan.org.np/our-members/726).
 3. **Written university appointments.** "We work with 50 universities" means little. A signed appointment letter from a university, with dates, means the university chose that consultancy to represent it.
 4. **A clear success rate.** Ask how it is calculated, not just what it is.
 5. **A local office you can visit.** You will need to sit with your counsellor several times.

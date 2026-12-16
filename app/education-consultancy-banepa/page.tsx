@@ -178,7 +178,11 @@ export default function BanepaConsultancyPage() {
           </div>
           <p className="mt-6 text-sm text-ink-60">
             See the documents yourself on our{" "}
-            <Link href="/certificates" className="underline text-brass-dark hover:text-ink">certificates page</Link>, or read{" "}
+            <Link href="/certificates" className="underline text-brass-dark hover:text-ink">certificates page</Link>, verify our membership on the{" "}
+            <a href={siteConfig.ecanProfileUrl} target="_blank" rel="noopener noreferrer" className="underline text-brass-dark hover:text-ink">
+              ECAN member directory
+            </a>
+            , or read{" "}
             <Link href="/resources/best-education-consultancy-in-banepa" className="underline text-brass-dark hover:text-ink">
               why Discovery Pathway is the best consultancy in Banepa
             </Link>

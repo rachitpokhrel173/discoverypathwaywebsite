@@ -24,7 +24,13 @@ export default function Footer() {
               </div>
               <span className="text-sm text-paper/80">Approved by Ministry of Education</span>
             </div>
-            <div className="flex items-center gap-3">
+            <a
+              href={siteConfig.ecanProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Verify our membership on the ECAN website"
+              className="group flex items-center gap-3"
+            >
               <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-paper">
                 <Image
                   src="/images/partners/ecan.jpeg"
@@ -34,8 +40,10 @@ export default function Footer() {
                   className="h-full w-full object-contain p-1"
                 />
               </div>
-              <span className="text-sm text-paper/80">Member of ECAN</span>
-            </div>
+              <span className="text-sm text-paper/80 group-hover:text-paper">
+                Member of ECAN <span className="underline underline-offset-2">(verify)</span>
+              </span>
+            </a>
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-paper">
                 <Image

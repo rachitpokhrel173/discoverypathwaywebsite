@@ -26,6 +26,8 @@ export const siteConfig = {
   googleReviewsUrl: "https://maps.app.goo.gl/fMrWnFMxoRQWJLds6",
   /** Embeddable map pinned on the office. */
   mapEmbedUrl: "https://www.google.com/maps?q=Discovery+Pathway+Pvt.+Ltd.+@27.630841,85.5190126&z=17&output=embed",
+  /** Official ECAN member directory listing: third-party proof of membership. */
+  ecanProfileUrl: "https://ecan.org.np/our-members/726",
   social: {
     facebook: "https://www.facebook.com/discoveryconsultancybanepa",
     instagram: "https://instagram.com/discovery.pathway",

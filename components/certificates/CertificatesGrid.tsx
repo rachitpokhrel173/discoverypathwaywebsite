@@ -4,7 +4,14 @@ import { useState } from "react";
 import Image from "next/image";
 import { ShieldCheck, X, ZoomIn } from "lucide-react";
 
-export const credentials = [
+export const credentials: {
+  title: string;
+  detail: string;
+  image: string;
+  /** Third-party page where anyone can check this credential. */
+  verifyUrl?: string;
+  verifyLabel?: string;
+}[] = [
   {
     title: "Government Registered Consultancy",
     detail: "Registered with the Ministry of Social Development, Bagmati Province Government — permit details available for verification at our office",
@@ -14,6 +21,8 @@ export const credentials = [
     title: "ECAN Registered Consultancy",
     detail: "Membership No. 846/2080/06/23 — Educational Consultancy Association of Nepal — renewed, valid till 2084/03/31 (July 2027)",
     image: "/images/certifications/ecan-membership-2084.jpg",
+    verifyUrl: "https://ecan.org.np/our-members/726",
+    verifyLabel: "Verify on the ECAN member directory",
   },
   {
     title: "Far East University — Authorized Recruitment Partner",
@@ -121,6 +130,16 @@ export default function CertificatesGrid() {
                 />
               </div>
               <p className="mt-3 text-sm text-ink-60">{active.detail}</p>
+              {active.verifyUrl && (
+                <a
+                  href={active.verifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brass-dark underline underline-offset-2 hover:text-ink"
+                >
+                  <ShieldCheck size={16} /> {active.verifyLabel ?? "Verify"} ↗
+                </a>
+              )}
             </div>
           </div>
         </div>

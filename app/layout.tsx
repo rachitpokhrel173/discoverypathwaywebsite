@@ -187,7 +187,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         closes: "18:00",
       },
     ],
-    sameAs: [siteConfig.social.facebook, siteConfig.social.instagram, siteConfig.social.tiktok],
+    sameAs: [siteConfig.social.facebook, siteConfig.social.instagram, siteConfig.social.tiktok, siteConfig.ecanProfileUrl],
+    memberOf: {
+      "@type": "Organization",
+      name: "Educational Consultancy Association of Nepal (ECAN)",
+      url: "https://ecan.org.np",
+    },
     hasCredential: [
       {
         "@type": "EducationalOccupationalCredential",
@@ -199,6 +204,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         "@type": "EducationalOccupationalCredential",
         credentialCategory: "Professional Membership",
         name: "ECAN Registered Consultancy",
+        url: siteConfig.ecanProfileUrl,
         recognizedBy: { "@type": "Organization", name: "Education Consultancy Association of Nepal (ECAN)" },
       },
       {
