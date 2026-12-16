@@ -43,21 +43,8 @@ export const primaryNav: NavSection[] = [
           { label: "Cyprus", href: "/destinations/cyprus" },
         ],
       },
-      {
-        heading: "Tools",
-        links: [
-          { label: "Eligibility Check", href: "/tools/eligibility", description: "Which countries fit you?" },
-          { label: "Korea Universities", href: "/destinations/south-korea/universities", description: "Fees, scholarships & intakes" },
-          { label: "Korean Partner Universities", href: "/partner-universities", description: "Gachon, Jeonju, Tongmyong & more" },
-          { label: "Compare Countries", href: "/destinations/compare", description: "Side-by-side comparison" },
-          { label: "Cost Calculator", href: "/tools/cost-calculator", description: "Estimate your budget" },
-          { label: "Course Finder", href: "/tools/course-finder", description: "Filter by field & budget" },
-          { label: "Document Checklist", href: "/tools/document-checklist", description: "Your visa documents, as a PDF" },
-        ],
-      },
     ],
   },
-  { label: "Process", href: "/process" },
   { label: "Classes", href: "/classes" },
   {
     label: "Resources",
@@ -70,6 +57,18 @@ export const primaryNav: NavSection[] = [
           { label: "Success Stories", href: "/success-stories", description: "Real student journeys" },
           { label: "Events & Seminars", href: "/events", description: "Upcoming & past" },
           { label: "FAQ", href: "/faq", description: "Searchable answers" },
+        ],
+      },
+      {
+        heading: "Tools",
+        links: [
+          { label: "Eligibility Check", href: "/tools/eligibility", description: "Which countries fit you?" },
+          { label: "Korea Universities", href: "/destinations/south-korea/universities", description: "Fees, scholarships & intakes" },
+          { label: "Korean Partner Universities", href: "/partner-universities", description: "Gachon, Jeonju, Tongmyong & more" },
+          { label: "Compare Countries", href: "/destinations/compare", description: "Side-by-side comparison" },
+          { label: "Cost Calculator", href: "/tools/cost-calculator", description: "Estimate your budget" },
+          { label: "Course Finder", href: "/tools/course-finder", description: "Filter by field & budget" },
+          { label: "Document Checklist", href: "/tools/document-checklist", description: "Your visa documents, as a PDF" },
         ],
       },
       {

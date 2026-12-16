@@ -134,7 +134,7 @@ export default function Header() {
                         // Size the panel to its content: a one-column menu shouldn't be 640px of empty space.
                         // A menu with a compact two-column list is wider, so anchor it to the left edge.
                         item.columns.some((c) => c.compact)
-                          ? "left-0 w-[760px]"
+                          ? cn("left-0", item.columns.length > 2 ? "w-[760px]" : "w-[580px]")
                           : cn(
                               "left-1/2 -translate-x-1/2",
                               item.columns.length > 2 ? "w-[640px]" : item.columns.length === 2 ? "w-[540px]" : "w-[440px]"
@@ -145,7 +145,9 @@ export default function Header() {
                         className={cn(
                           "grid gap-6",
                           item.columns.some((c) => c.compact)
-                            ? "grid-cols-[1fr_1.6fr_1fr]"
+                            ? item.columns.length > 2
+                              ? "grid-cols-[1fr_1.6fr_1fr]"
+                              : "grid-cols-[1fr_1.6fr]"
                             : item.columns.length > 2
                               ? "grid-cols-3"
                               : item.columns.length === 2 && "grid-cols-2"
